@@ -1,0 +1,7 @@
+# lens enum-indep, run 2026-11-30-2246. Produced by code/enum (C, this lens) + code/aggregate.py; cross-checked by
+# code/burnside.py (Burnside over classes of S_t x S_7 + labelled DP) and code/brute.py (naive, t = 3, 4).
+# hashsum = sum over canonical tuples of (i0 + 120 i1 + ... + 120^6 i6) mod 2^64, base 120 for every t.
+# t	no_source_orbits	labelled_no_source	hashsum_no_source_mod_2^64	all_orbits	labelled_all
+3	7	21000	96253023196800	132	279936
+4	11800	688128000	735949580137852080	84825	4586471424
+5	149502716	77158029312000	1924990257215964952	703593825	358318080000000

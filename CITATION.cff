@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Dominating sets in majority tournaments: 5 <= F(3) <= 10 and F(4) >= 6"
+type: article
+authors:
+  - family-names: Moros
+    given-names: Pavlos
+    affiliation: "Independent researcher, San Francisco, CA, USA"
+    orcid: "https://orcid.org/0009-0004-8130-5304"
+version: "2026-11 review draft (v1.0)"
+license: CC-BY-4.0
+keywords:
+  - majority tournament
+  - dominating set
+  - domination number
+  - k-majority tournament
+  - voting
+  - computer-assisted proof
+abstract: >-
+  Every election with five voters has a set of at most 10 candidates such that every other candidate loses a
+  majority vote to one of them, and some five-voter elections need 5; the previous bounds were 12 and 4. With F(k)
+  the least size that always suffices for 2k-1 voters, this is 5 <= F(3) <= 10. The upper bound comes from
+  F(k) <= C(2k-1,k) for every k, a one-page proof by hand that removes the additive constant from Fidler's
+  recursion; it gives F(4) <= 35. The lower bounds F(3) >= 5 and F(4) >= 6 are computer-assisted: an exhaustive
+  check of one explicit election with 800 candidates, and 149,502,716 exact rational certificates checked by
+  programs. Programs, certificates and commands are included.

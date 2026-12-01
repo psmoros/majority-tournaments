@@ -1,0 +1,2 @@
+target_id,cell,value,table_value,table_fetched_utc,file,sha256
+majority-tournament-f3,F(3) lower bound (computer-assisted proof: exact certificates for all 4095 orbits of four-point order types),5,4,2026-11-30T08:14:54Z,object/certs4.json.gz,cfc550c4cf8be995c4e45b3d9bcfefeb953215a990d7f301333463abc41040c8

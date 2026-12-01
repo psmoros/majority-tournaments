@@ -1,0 +1,39 @@
+SOURCES of the files in check/ and data/
+
+Three authors wrote the code in this folder; the first and second enumerator authors wrote their programs
+separately, each from the definitions:
+- "first enumerator" author: wrote the orbit enumeration in Python/numpy, the exact-certificate pipeline that
+  produced data/orbits4.txt and data/certs4.json, the fractions-only verifier, a second enumeration method in C
+  (union-find, no canonical-form function) and a definition-level evaluation of V at the extremal point.
+- "second enumerator" author: wrote an independent orbit enumeration in C (brute-force canonicalisation of all
+  24^5 tuples), a completeness verifier in C, and the orbit-list comparison script.
+- package assembler: wrote check/eval_V.py and data/extremal_config.txt (the point is copied from the "primal"
+  field of the first arg-max orbit of data/certs4.json).
+
+All copied files except check/verify_certs.py are byte-identical to their authors' versions (no edits, not even of
+paths); check/verify_certs.py was edited once by the lead, as recorded in its row below (no path edits were
+needed; every program takes its input and output paths as command-line arguments, and compare_orbits.py is always
+called with both paths given, so its built-in default path is never used).
+
+sha256                                                            file                         author / role
+05c48f03883f2b6be0112836dcbc1ace62f8b9c76d59a8f6b8edd5b33d838b87  check/verify_certs.py        first enumerator author; fractions-only verifier (stdlib only); EDITED once by the lead
+    (5 lines added before the RESULT line: the run now FAILS if the max certified bound over all closures is not < 1;
+    before, it only printed 'c* < 1: ...'; original sha256 f62add6cb60fb663dabace4682ed113adfa263c79477b023331f31144da96922)
+bb0ceefb564ac0e023c28f55c3cbb6c58c13600bc568f3ed654717ebe3ddf571  check/enumerate_orbits.py    first enumerator (Python + numpy)
+d978fae4e158473772c7f39e36f7f12a553e24e24e27b6fb0d102f9491ca24b8  check/enum_uf.c              first enumerator author; union-find orbit enumeration (C)
+01aae168a4391939135a3d66f0b6fe767496977a5267529b98bbb11f4321434c  check/exact_config_check.py  first enumerator author; V at the stored optimum, from the definition
+721e27e0b5d713c1941ffbb50d1745c2962c6463b093ac7a738bc646741e53e0  check/enum_orbits.c          second enumerator (C)
+76ea6276b1649fdb20687f0ee34d09f2e3b851cc89e3dd464e1a2ed88440a142  check/verify_complete.c      second enumerator author; completeness verifier (C)
+f36de01723b39e60b0fce2de310040a690cf4607ace53a317959116cbdae61ea  check/compare_orbits.py      second enumerator author; re-canonicalising comparison of two orbit lists
+762b24e2c49d1fa5593ba2b7103a5352b9c93c0f3de63a4ec15415d9bfbd57fe  check/eval_V.py              package assembler; V from the definition at given points (stdlib only)
+
+ae5e53329d9943d2cf5a045a69a3585506744912345d939e16963570e233837b  data/orbits4.txt             first enumerator author (orbit list with flags and exact bounds)
+0193f9c0abcc70d4aa3135c3b26dfeb4fd040168d6769c69f16f91e2c3e2b3dc  data/certs4.json             first enumerator author (exact certificates; derived from float LP solutions, then made exact in rational arithmetic; only the exact file is used)
+2d78276d64bb5eb6ce67d185585d558c03592d32ab31034d2f21d2466771e460  data/orbits4_c.txt           second enumerator (output of check/enum_orbits.c)
+c39bf6664a1f8bf81b5a25da3bb22e0d1f84f549e24ab9971e67f7ebde80b38b  data/extremal_config.txt     package assembler
+
+Not included: the LP solver scripts that produced the certificates (they need numpy/scipy and are not part of any
+decision; the certificates are checked exactly by check/verify_certs.py regardless of how they were found).
+
+Added in folder 2026-11-30-1814 (supplementary, not part of any decision):
+c2f5d4ee867a12c9f0ded36a699eedde57548bdf3ac0e906c74b0dc8f17dcf8a  check/d3_numeric.py          lens repro-fresh of folder 2026-11-30-1814; D3 statistic (HiGHS, NUMERICAL) and an exact lower bound

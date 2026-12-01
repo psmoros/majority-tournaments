@@ -1,0 +1,2 @@
+target_id,cell,value,table_value,table_fetched_utc,file,sha256
+majority-tournament-f3,"F(3) upper bound (written proof: Fidler's recursion without the +1; F(k) <= C(2k-1,k))",10,12,2026-11-30T22:51:28Z,object/PROOF.md,2406e548dbe7a162f5207c2a5ec450ceadeb441e33b874b2b660978365c854e7

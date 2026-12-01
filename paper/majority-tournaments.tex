@@ -1,0 +1,675 @@
+% majority_tournaments_v10.tex (v9 in amsart with affiliation under the name, no ORCID line, two figures)
+% was v9 (v8 + fixes from four cold readers; mathematics of the proofs unchanged) (v6 restyled after the Riis-Moros joint paper and the elegance rubric) -- public-facing version of the lane note f3_note_v5.tex (ops session, 2026-11-30).
+% Mathematics unchanged from v5; changes: title, author block, archive paths instead of workspace paths,
+% numbered conditions in Lemma c4h4, symmetric-group notation, credit/AI statement. Not yet approved by the author.
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathreplacing}
+\usepackage[margin=0.85in,headheight=14pt,footskip=24pt]{geometry}
+\usepackage{url}
+\usepackage{float}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small Review draft, 30 November 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\emergencystretch=3em
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[C]{\small Review draft, 30 November 2026}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{statementC}{Statement C4$(c)$}
+\newtheorem*{statementH}{Statement H4$(c)$}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\idx}{\mathrm{idx}}
+\newcommand{\step}[2]{\medskip\noindent\textbf{#1} (\emph{#2}).\ }
+
+\title{Dominating sets in majority tournaments: $5\le F(3)\le 10$ and $F(4)\ge 6$}
+\author{Pavlos Moros}
+\date{}
+\makeatletter
+\g@addto@macro\@setauthors{\par\vskip 5pt{\centering\footnotesize Independent researcher, San Francisco, CA, USA\par}}
+\makeatother
+
+\begin{document}
+
+\begin{abstract}
+Every election with five voters has a set of at most $10$ candidates such that every other candidate loses a
+majority vote to one of them, and some five-voter elections need $5$; the previous bounds were $12$ and $4$. In
+the notation of Alon, Brightwell, Kierstead, Kostochka and Winkler, where $F(k)$ is the least $s$ such that every
+election with $2k-1$ voters has such a \emph{dominating set} of at most $s$ candidates, this is $5\le F(3)\le 10$.
+
+The upper bound comes from $F(k)\le\binom{2k-1}{k}$, which holds for every $k$. A one-page proof by hand removes
+the additive constant from Fidler's recursion. For seven voters it gives $F(4)\le 35$, where Fidler had $44$; for
+$k\ge5$ a smaller bound follows from a remark of Charikar, Ramakrishnan and Wang. The lower bound $F(3)\ge5$ is an
+exhaustive computer check of one explicit election with $800$ candidates. We also show $F(4)\ge6$, where $4$
+followed from earlier work; this proof uses the simplex-net method of Alon et al.\ and rests on $149{,}502{,}716$
+exact rational certificates, each checked by a program. Programs, certificates and commands are in the
+accompanying archive.
+\end{abstract}
+
+\maketitle
+\thispagestyle{plain}
+
+
+\section{Introduction}
+
+Voters rank a set of candidates, and candidate $u$ \emph{beats} $v$ when a majority of the voters rank $u$ above
+$v$. A candidate who beats all the others, a Condorcet winner, need not exist. Is there always a small set of candidates such that every
+other candidate is beaten by one of them? Alon, Brightwell, Kierstead, Kostochka and Winkler \cite{ABKKW} showed
+that there is, of a size that depends on the number of voters but not on the number of candidates. A Condorcet
+winner is such a set of size one; the question is how far from that an election can be. This note improves the
+known bounds for five and for seven voters.
+
+Let $W$ be a finite set and $>_1,\dots,>_{2k-1}$ linear orders on $W$. The \emph{$k$-majority tournament} $T$
+they realise has an arc $u\to v$ iff $|\{i: u>_i v\}|\ge k$. In the words of Fidler \cite{Fidler} (abstract):
+``A $k$-majority tournament is realized by $2k-1$ linear orders on the set of vertices, where a vertex $u$
+dominates $v$ if $u$ precedes $v$ in at least $k$ of the orders.'' A set $D\subseteq W$ is \emph{dominating} if
+every $v\notin D$ has some $d\in D$ with $d\to v$, and $\gamma(T)$ is the least size of a dominating set.
+Following \cite{ABKKW}, $F(k)$ is the supremum of $\gamma(T)$ over all $k$-majority tournaments. (Reversing all
+orders reverses every arc, so the opposite domination convention gives the same $F(k)$.)
+
+Alon, Brightwell, Kierstead, Kostochka and Winkler \cite{ABKKW} showed that $F(k)$ is finite, that $F(k)=O(k\log
+k)$, that $F(2)=3$, and that $F(3)\ge4$. In the authors' words (preprint of \cite{ABKKW}, dated June 9, 2004,
+Section~3): ``We have not been able to determine the value of $F(3)$, but the following result shows that
+$F(3)\ge4$.'' Their proof uses a finite net of the simplex together with clones of the quadratic residue
+tournament on seven vertices; Section~\ref{sec:f4} uses the same method. Fidler \cite{Fidler} introduced
+asymmetric bipartite majority tournaments, proved a recursion for one-sided domination in them, and derived
+$F(3)\le 12$ \cite[Corollary~2]{Fidler} and the bounds $F(k)\le 3,12,44,160,587,2177$ for $k=2,\dots,7$
+\cite[Table~1]{Fidler}; he wrote \cite[Section~4, item~2]{Fidler}: ``It is now known that $4\le F(3)\le 12$.''
+Ai and Yi \cite{AiYi} (arXiv preprint, v2) prove $F(k)=\Theta(k\log k)$ and show that $F$ is non-decreasing
+\cite[Section~5]{AiYi}. Charikar, Ramakrishnan and Wang \cite{CRW} study approximately dominating sets in
+elections; their Remark~1 gives explicit bounds for small committee sizes, and, applied with $2k-1$ voters, it
+implies explicit upper bounds on $F(k)$ (Remark~\ref{rem:crw}).
+
+\needspace{8\baselineskip}
+\medskip\noindent\textbf{Results.}
+
+\begin{theorem}[Theorem~\ref{thm:B} and Corollary~\ref{cor:binom}]\label{thm:upper}
+For every $k\ge1$, every $k$-majority tournament has a dominating set of at most $\binom{2k-1}{k}$ vertices.
+Hence $F(3)\le 10$ and $F(4)\le 35$.
+\end{theorem}
+
+\begin{theorem}[Section~\ref{sec:f3}; computer-assisted]\label{thm:f3}
+$F(3)\ge 5$.
+\end{theorem}
+
+\begin{theorem}[Section~\ref{sec:f4}; computer-assisted]\label{thm:f4}
+Some $4$-majority tournament has no dominating set of size at most $5$. Hence $F(4)\ge 6$, and $F(k)\ge 6$ for
+every $k\ge4$.
+\end{theorem}
+
+\begin{corollary}
+$5\le F(3)\le 10$ and $6\le F(4)\le 35$.
+\end{corollary}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.72cm,y=0.8cm]
+  \foreach \y/\lab in {1/{before}, 0/{this note}} {
+    \draw[gray] (1,\y) -- (13,\y);
+    \foreach \n in {1,...,13} \draw[gray] (\n,\y+0.08) -- (\n,\y-0.08);
+    \node[left] at (0.6,\y) {\small \lab};
+  }
+  \foreach \n in {1,...,13} \node[below] at (\n,-0.15) {\scriptsize \n};
+  \draw[line width=3pt,gray] (4,1) -- (12,1);
+  \draw[line width=3pt] (5,0) -- (10,0);
+  \node[above] at (8,1.1) {\scriptsize $4\le F(3)\le 12$ \cite{ABKKW,Fidler}};
+  \node[above] at (7.5,0.1) {\scriptsize $5\le F(3)\le 10$};
+\end{tikzpicture}
+\caption{Five voters: the range known for $F(3)$ before, and the range proved here.}
+\label{fig:range}
+\end{figure}
+
+\needspace{4\baselineskip}
+\medskip\noindent\textbf{The ideas.} \emph{Upper bound.} Work with two classes of candidates, one of which must dominate the other. Cut the first
+voter's list at the last position up to which each class can still be dominated cheaply by the other. What remains
+is an instance with one voter fewer, and the maximality of the cut rules out the unwanted outcome there. Fidler's
+proof \cite{Fidler} has this shape but adds one vertex at every cut; without it the bounds obey Pascal's rule. All
+the ingredients except this step are Fidler's. \emph{Lower bounds.} For $F(3)\ge5$ we give one explicit
+profile on $800$ candidates in which every four candidates have a common beater (a fifth candidate who
+beats all four), so that no four candidates dominate; this is checked exhaustively. For $F(4)\ge6$ we follow the proof of $F(3)\ge4$ in \cite{ABKKW} with seven voters: a net of
+the simplex, blown up by the $800$-candidate profile, has a common beater for every five vertices, provided a
+statement about finitely many order types holds; each type is settled by an exact rational certificate.
+
+\needspace{4\baselineskip}
+\medskip\noindent\textbf{By hand and by computer.} Theorem~\ref{thm:upper} has a complete written proof
+(Section~\ref{sec:upper}) and uses no computation. Theorems~\ref{thm:f3} and~\ref{thm:f4} are
+\emph{computer-assisted}: their deductions are written out, and each rests on one finite statement decided by
+programs; Sections~\ref{sec:f3} and~\ref{sec:f4} say what is checked and by which programs.
+Table~\ref{tab:bounds} in Section~\ref{sec:table} collects the bounds.
+
+\needspace{4\baselineskip}
+\medskip\noindent\textbf{Supplementary archive.} Programs, certificates and full proof texts are in the folder
+\path{anc/} of the repository archived with this note; the paths below are relative to it. It holds \path{upper-bound/} (Section~\ref{sec:upper}), \path{f4-lower/}
+(Sections~\ref{sec:f3} and~\ref{sec:f4}), \path{f3-net/} (a second proof of $F(3)\ge5$, not needed here)
+and \path{extras/}. Each of the first three has a file \path{RUN_IT_YOURSELF.md} with the commands.
+
+\section{Upper bound}\label{sec:upper}
+
+This section proves Theorem~\ref{thm:upper}: Fidler's recursion without its additive constant, and then the
+passage from bipartite tournaments to $F(k)$.
+
+\subsection{Definitions (Fidler)}
+We follow \cite[Section~1.1]{Fidler}. For disjoint vertex sets, $X\to Y$ means that every $y\in Y$ has some
+$x\in X$ with $(x,y)$ an edge; $X\to\emptyset$ always holds, and $\emptyset$ dominates only $\emptyset$. In a
+linear order (list) $L$ on $V$, $L(u)$ is the index of $u$ ($1,\dots,|V|$), and $u$ \emph{beats} $v$ in $L$ if
+$L(u)<L(v)$. Lists may coincide.
+
+\begin{definition}[{\cite[Definition~1]{Fidler}}]
+A \emph{$(t,m)$-asymmetric bipartite majority tournament} (ABMT) consists of $m$ lists $L_1,\dots,L_m$ on a set
+$V$, an integer $1\le t\le m$, and a disjoint ordered pair $(A,B)$ with $V=A\cup B$; for $u\in A$, $v\in B$ the
+edge is $(u,v)$ if $u$ beats $v$ in at least $t$ lists, and $(v,u)$ otherwise. Only edges between $A$ and $B$
+exist.
+\end{definition}
+
+\noindent\emph{Fact S} \cite[note after Definition~1]{Fidler}: the $(t,m)$-ABMT $(A,B)$ is the $(m-t+1,m)$-ABMT
+$(B,A)$ on the same lists, since for $a\in A$, $b\in B$, ``$a$ beats $b$ in at most $t-1$ lists'' iff ``$b$
+beats $a$ in at least $m-t+1$ lists''.
+
+\begin{definition}[{\cite[Definition~2]{Fidler}}]
+Let $n=|V|$ and $\idx=L_1(\cdot)$. Given integers $n_A,n_B\ge0$, an index $d\in\{1,\dots,n\}$ is
+\emph{$A$-feasible} if some $C\subseteq A$ with $|C|\le n_A$ and $\idx(x)\ge d$ for all $x\in C$ satisfies $C\to
+\{y\in B:\idx(y)<d\}$; \emph{$B$-feasible} is defined symmetrically with $n_B$. The \emph{$(n_A,n_B)$ domination
+scheme} $(\delta_A,\delta_B)$ consists of the greatest $A$-feasible and the greatest $B$-feasible index. ($d=1$
+is both, via the empty set, so the scheme exists.)
+\end{definition}
+
+\subsection{The theorem}
+
+\begin{theorem}\label{thm:B}
+For all $1\le t\le m$, every $(t,m)$-ABMT $(A,B)$ on lists $L_1,\dots,L_m$ has $C\subseteq A$ with
+$|C|\le\binom{m}{t}$ and $C\to B$, or $D\subseteq B$ with $|D|\le\binom{m}{t-1}$ and $D\to A$.
+\end{theorem}
+
+Fidler \cite[Proposition~1 and Theorem~2]{Fidler} proved the same statement with $\binom mt$ and $\binom m{t-1}$
+replaced by $F^*(t,m)$ and $F^*(m-t+1,m)$, for every $F^*$ with $F^*(1,m)=m$, $F^*(m,m)=1$, $F^*(2,m)=\binom m2$,
+$F^*(m-1,m)=2m-3$ and $F^*(t,m)=1+F^*(t,m-1)+F^*(t-1,m-1)$ for $t>2$, $m>t+1$. Theorem~\ref{thm:B} removes the
+``$1+$'' at every level. This includes the case $t=m-1$, where Fidler's $2m-3$ comes from the same recursion and
+becomes $m$; removing the ``$1+$'' from the last step alone would give $F(3)\le5+6=11$. Without the ``$1+$'' the
+recursion is Pascal's rule, so the bound is $\binom mt$.
+
+\noindent\emph{Idea of the proof.} Cut the first list at the two indices of the domination scheme. For the
+vertices of one side above a cut and those of the other side below it, every cross pair is already decided in the
+first list, so that list can be dropped; this leaves a smaller instance, to which induction applies. Induction
+returns a small dominating set on one side or on the other. One of the two, together with the scheme's own witness,
+finishes the proof; the other would extend the scheme past its maximum, which is impossible
+(Figure~\ref{fig:caseI}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.95cm,y=0.9cm]
+  \fill[gray!18] (0.2,0.62) rectangle (4.85,1.38);
+  \fill[gray!18] (5.15,-0.38) rectangle (11.6,0.38);
+  \node[left] at (0,1) {$A$};
+  \node[left] at (0,0) {$B$};
+  \foreach \x in {0.5,1.5,3,4.5,7.5,9,10.5} \fill (\x,1) circle (2pt);
+  \foreach \x in {1,2.2,3.7,5.8,6.6,8.2,9.7,11.2} \draw[fill=white] (\x,0) circle (2pt);
+  \draw[dashed] (5,-0.55) -- (5,1.75) node[above] {\small $\delta_B$};
+  \draw[dashed] (7.1,-0.55) -- (7.1,1.75) node[above] {\small $\delta_A$};
+  \foreach \x in {7.5,9} \draw (\x,1) circle (5pt);
+  \node[above] at (8.25,1.2) {\small $C_A$};
+  \foreach \x in {1.5,4.5} \draw (\x,1) circle (5pt);
+  \node[above] at (3,1.38) {\small $A'$ (with $A_3$ circled)};
+  \draw[decorate,decoration={brace,mirror,amplitude=5pt}] (0.8,-0.6) -- (6.8,-0.6) node[midway,below=6pt] {\small $B_1$: dominated by $C_A$};
+  \node[below] at (9.6,-0.42) {\small $B'$: dominated by $A_3$};
+  \draw[->,gray] (0.2,-1.75) -- (11.8,-1.75) node[right,black] {\small index in $L_1$};
+\end{tikzpicture}
+\caption{Case I of the proof of Theorem~\ref{thm:B}, with the vertices placed by their index in the first list.
+The witness $C_A$ dominates $B_1$, which contains every vertex of $B$ up to $\delta_B$. Every vertex of $A'$ precedes
+every vertex of $B'$ in $L_1$, so $L_1$ can be dropped for these pairs (shaded); induction then gives
+$A_3\subseteq A'$ dominating $B'$. Case II is the mirror image.}
+\label{fig:caseI}
+\end{figure}
+
+\begin{proof}
+We use induction on $m$; let $\mathcal T(m)$ be the statement of the theorem for all $1\le t\le m$. Three binomial
+identities are used:
+\[
+\binom mt=\binom{m-1}t+\binom{m-1}{t-1},\qquad \binom{m-1}{m-t-1}=\binom{m-1}{t},\qquad
+\binom{m-1}{m-t}=\binom{m-1}{t-1}.
+\]
+
+\step{Step 0}{empty sides} If $B=\emptyset$ take $C=\emptyset$; if $A=\emptyset$ take $D=\emptyset$. Assume
+$A,B\neq\emptyset$.
+
+\step{Step 1}{$t=1$; Fidler, Theorem~1, case~1} Let $a_i$ be the top vertex of $A$ in $L_i$ and
+$C=\{a_1,\dots,a_m\}$, so $|C|\le m=\binom m1$. If $C\not\to B$, some $b\in B$ is beaten by no $a_i$; as $t=1$,
+$a_i$ beats $b$ in no list, so $b$ beats $a_i$ in $L_i$ and hence beats all of $A$ in $L_i$, for every $i$. Then
+each $a\in A$ beats $b$ in $0<t$ lists, so $(b,a)$ is an edge and $D=\{b\}\to A$, $|D|=1=\binom m0$.
+
+\step{Step 2}{$t=m$} By Fact S the $(m,m)$-ABMT $(A,B)$ is the $(1,m)$-ABMT $(B,A)$; Step~1 gives $D\subseteq B$,
+$|D|\le m=\binom m{m-1}$, $D\to A$, or $C\subseteq A$, $|C|\le1=\binom mm$, $C\to B$.
+
+\medskip\noindent
+So $\mathcal T(1)$ and $\mathcal T(2)$ hold. From now on let $m\ge3$, $2\le t\le m-1$, and assume $\mathcal T(m-1)$.
+
+\step{Step 3}{the scheme} Put $n_A=\binom{m-1}{t}$, $n_B=\binom{m-1}{t-2}$ and let $(\delta_A,\delta_B)$ be the
+$(n_A,n_B)$ domination scheme in $L_1$. Fix witnesses
+\begin{align*}
+C_A&\subseteq A, & |C_A|&\le n_A, & C_A&\to B_1:=\{y\in B:\idx(y)<\delta_A\},\\
+D_B&\subseteq B, & |D_B|&\le n_B, & D_B&\to A_2:=\{y\in A:\idx(y)<\delta_B\}.
+\end{align*}
+
+\medskip\noindent\textbf{Claim M} (\emph{maximality}).
+\begin{quote}\setlength{\parindent}{0pt}\setlength{\parskip}{2pt}
+(M$_B$) No $D\subseteq B$ with $|D|\le n_B$ and $\idx(x)>\delta_B$ for all $x\in D$
+dominates $A':=\{y\in A:\idx(y)\le\delta_B\}$.
+
+(M$_A$) No $C\subseteq A$ with $|C|\le n_A$ and $\idx(x)>\delta_A$
+for all $x\in C$ dominates $B'':=\{y\in B:\idx(y)\le\delta_A\}$.
+\end{quote}
+\emph{Proof of Claim M.} If $\delta_B<n$, such a $D$ would
+make $\delta_B+1$ $B$-feasible, as $A'=\{y\in A:\idx(y)<\delta_B+1\}$, contradicting maximality. If
+$\delta_B=n$, then $D=\emptyset$ while $A'=A\ne\emptyset$. (M$_A$) is the mirror image.
+
+\step{Step 4}{case split} Consider two cases.
+\begin{quote}\setlength{\parindent}{0pt}\setlength{\parskip}{2pt}
+\textbf{Case I:} every $y\in B$ with $\idx(y)\le\delta_B$ has $\idx(y)<\delta_A$.
+
+\textbf{Case II:} every $y\in A$ with $\idx(y)\le\delta_A$ has $\idx(y)<\delta_B$.
+\end{quote}
+One of them holds: if Case I fails, some $y\in B$
+has $\delta_A\le\idx(y)\le\delta_B$. If $\delta_A<\delta_B$, Case II holds at once. If $\delta_A=\delta_B$, the
+vertex of index $\delta_A$ is $y\in B$, so every vertex of $A$ with index $\le\delta_A$ has index $<\delta_B$:
+Case II holds. (If both hold, either branch may be used.)
+
+\step{Step 5}{Case I gives a set in $A$} Let
+\[
+A'=\{y\in A:\idx(y)\le\delta_B\}\qquad\text{and}\qquad B'=\{y\in B:\idx(y)>\delta_B\};
+\]
+every $u\in A'$ beats every $w\in B'$ in $L_1$. Let $G$ be the
+$(t-1,m-1)$-ABMT $(A',B')$ on the lists induced by $A'\cup B'$ from $L_2,\dots,L_m$. For $u\in A'$, $w\in B'$:
+$(u,w)$ is an edge of the original ABMT iff $u$ beats $w$ in at least $t$ of $L_1,\dots,L_m$ iff (as $u$ beats
+$w$ in $L_1$) in at least $t-1$ of $L_2,\dots,L_m$ iff $(u,w)$ is an edge of $G$. So domination between subsets
+of $A'$ and $B'$ is the same in $G$ and in the original.
+
+\needspace{4\baselineskip}\noindent By $\mathcal T(m-1)$ for $G$, one of the following holds:\nopagebreak
+\begin{quote}\setlength{\parindent}{0pt}\setlength{\parskip}{2pt}
+(i) some $A_3\subseteq A'$,
+$|A_3|\le\binom{m-1}{t-1}$, has $A_3\to B'$;
+
+(ii) some $D\subseteq B'$, $|D|\le\binom{m-1}{t-2}=n_B$, has
+$D\to A'$.
+\end{quote}
+Every member of such a $D$ has index $>\delta_B$, so (ii) contradicts (M$_B$); hence (i). Now
+$B=\{y\in B:\idx(y)\le\delta_B\}\cup B'$; the former set lies in $B_1$ by the Case I condition, and $C_A\to B_1$.
+So $C_A\cup A_3\subseteq A$ dominates $B$, and
+\[
+|C_A\cup A_3|\le\binom{m-1}t+\binom{m-1}{t-1}=\binom mt.
+\]
+
+\step{Step 6}{Case II gives a set in $B$; mirror of Step~5} Let
+\[
+A''=\{y\in A:\idx(y)>\delta_A\}\qquad\text{and}\qquad B''=\{y\in B:\idx(y)\le\delta_A\};
+\]
+every $w\in B''$ beats every $u\in A''$ in $L_1$. Let $H$ be the
+$(m-t,m-1)$-ABMT $(B'',A'')$ (with $B''$ as the left side) on the lists induced from $L_2,\dots,L_m$; $1\le m-t\le m-2$. For
+$w\in B''$, $u\in A''$: $(w,u)$ is an edge of the original iff (Fact S) $w$ beats $u$ in at least $m-t+1$ of
+$L_1,\dots,L_m$ iff in at least $m-t$ of $L_2,\dots,L_m$ iff $(w,u)$ is an edge of $H$.
+
+\needspace{4\baselineskip}\noindent By $\mathcal T(m-1)$ for $H$,
+one of the following holds:\nopagebreak
+\begin{quote}\setlength{\parindent}{0pt}\setlength{\parskip}{2pt}
+(i) some $B_3\subseteq B''$, $|B_3|\le\binom{m-1}{m-t}=\binom{m-1}{t-1}$, has $B_3\to A''$;
+
+(ii) some
+$C\subseteq A''$, $|C|\le\binom{m-1}{m-t-1}=\binom{m-1}t=n_A$, has $C\to B''$.
+\end{quote}
+Here (ii) contradicts (M$_A$), so (i) holds. Now
+$A=\{y\in A:\idx(y)\le\delta_A\}\cup A''$; the former set lies in $A_2$ by the Case II condition, and $D_B\to A_2$.
+So $D_B\cup B_3\subseteq B$ dominates $A$, and
+\[
+|D_B\cup B_3|\le\binom{m-1}{t-2}+\binom{m-1}{t-1}=\binom m{t-1}.
+\]
+
+\medskip\noindent
+Steps 1--2 cover $t\in\{1,m\}$ and Steps 3--6 cover $2\le t\le m-1$, so $\mathcal T(m)$ holds.
+\end{proof}
+
+\begin{remark}[where Fidler pays the $+1$]
+In Fidler's case 2(a)i ($\delta_A>\delta_B$, the vertex $v$ of index $\delta_B$ in $A$) the inner ABMT omits
+part of $B$ and $v$ is added to dominate it, giving $1+F^*(t,m-1)+F^*(t-1,m-1)$; his case 2(b) pays the mirror
+$+1$. In Step~5 the vertex $v$ stays inside the inner ABMT on the $A$ side, the inner $B$ side keeps all of
+$B'$, and the $B$-side alternative of the inner ABMT is excluded by Claim~M. Fidler's Lemma~2 is not used.
+\end{remark}
+
+\subsection{The corollary}
+
+\begin{corollary}\label{cor:binom}
+For every $k\ge1$, every $k$-majority tournament has a dominating set of at most $\binom{2k-1}k$ vertices; so
+$F(k)\le\binom{2k-1}k$.
+\end{corollary}
+
+\noindent\emph{Idea.} Double every vertex: the tournament becomes a bipartite one in which dominating the copies
+means dominating the originals.
+
+\begin{proof}
+This is Fidler's chain $F(k)\le F^*(k,2k-1)$ \cite[Lemma~1 and Eq.~(1)]{Fidler} with Theorem~\ref{thm:B}; we
+write it out. Let $T$ on $V$ be realised by lists $L_1,\dots,L_{2k-1}$ (earlier = above). Let $L_i^*$ be $L_i$
+with an extra vertex $v^*$ inserted directly after $v$, for every $v\in V$ (Fidler's 2-product), and consider the
+$(k,2k-1)$-ABMT $(V,V^*)$ on $L_1^*,\dots,L^*_{2k-1}$. For $u\ne v$, $u$ beats $v^*$ in $L_i^*$ iff $u$ beats $v$
+in $L_i$, so $(u,v^*)$ is an edge iff $u\to v$ in $T$; likewise $u^*$ beats $v$ in $L_i^*$ iff $u$ beats $v$ in
+$L_i$, so by Fact S ($m-t+1=k$) $(u^*,v)$ is an edge iff $u\to v$.
+
+Theorem~\ref{thm:B} with $(t,m)=(k,2k-1)$
+gives either $C\subseteq V$, $|C|\le\binom{2k-1}k$, $C\to V^*$: then each $v\in V\setminus C$ has $u\in C$ with
+$(u,v^*)$ an edge and $u\ne v$ (as $v\notin C$), so $u\to v$ and $C$ dominates $T$;
+
+or $D=\{u^*:u\in R\}\subseteq
+V^*$, $|D|\le\binom{2k-1}{k-1}=\binom{2k-1}k$, $D\to V$: then every $v\in V$ has $u^*\in D$ with $(u^*,v)$ an edge,
+so $u\ne v$ ($v$ beats $v^*$ in every list, so $(v^*,v)$ is not an edge) and $u\to v$, and $R$ dominates $T$.
+\end{proof}
+
+For $k=3$, $F(3)\le\binom53=10$ (Fidler's Corollary~2 gives $12$); for $k=4$, $F(4)\le35$ (Fidler's Table~1
+gives $44$). The bound is attained
+for $k=1$ and $k=2$: $\binom11=1=F(1)$ and $\binom32=3=F(2)$ \cite{ABKKW}. It is not sharp for large $k$, since
+$F(k)=\Theta(k\log k)$ \cite{AiYi} while $\binom{2k-1}k$ grows exponentially. We do not know whether
+$F(3)=10$.
+
+\begin{remark}[comparison with Charikar--Ramakrishnan--Wang]\label{rem:crw}
+In \cite{CRW} a set $S$ of candidates is \emph{$\alpha$-dominating} if every candidate outside $S$ is ranked below
+some member of $S$ by at least an $\alpha$ fraction of the voters. \cite[Remark~1]{CRW} states that a set of size
+$K$ always suffices when $\alpha\le\frac12-\delta(K)$, with $\delta(K)$ an explicit integral (in their notation:
+``$k_\alpha\le k$ for $\alpha\le\frac12-\delta(k)$'', where $k$ is the size of the set).
+With $2k-1$ voters, an $\alpha$-dominating set with $\alpha>(k-1)/(2k-1)$ is a dominating set of the
+$k$-majority tournament, so the remark implies $F(k)\le\min\{K:\delta(K)<1/(4k-2)\}$. Evaluated in exact
+rational arithmetic (\cite{CRW} prints no values of $F(k)$; programs in \path{extras/crw-check/}), this is
+$37,73,122,183,257$ for $k=3,\dots,7$. So $\binom{2k-1}k$ ($=10,35,126,462,1716$) is the smallest of these
+explicit bounds for $k=3$ and $k=4$ only; for $k\ge5$ the bound implied by \cite{CRW} is smaller. Theorem~\ref{thm:B}
+itself (one-sided domination in ABMTs) is not implied by that remark.
+\end{remark}
+
+\smallskip\noindent\emph{Finite checks (not part of the proof).} A program executing Steps~0--6 as an algorithm, asserting
+each step including Claim~M, ran on all ABMTs with $|V|\le5$, $L_1$ the identity and $L_2,\dots,L_m$ all multisets
+of permutations, every split $(A,B)$: $237{,}302$ ABMTs for $(2,3)$ and $9{,}489{,}746$ each for $(2,4)$ and
+$(3,4)$, $0$ failures; lowering $n_A$ or $n_B$ by one makes it fail at the maximality step. Two independently written
+programs check the reduction of Corollary~\ref{cor:binom} on small tournaments. Programs and commands are in
+\path{upper-bound/} (\path{RUN_IT_YOURSELF.md}).
+
+\section{$F(3)\ge5$}\label{sec:f3}
+
+This section proves Theorem~\ref{thm:f3} by one finite check of one explicit five-voter profile.
+
+A tournament $T$ on $W$ has \emph{property $S_t$} if every $t$-set $U\subseteq W$ has a \emph{common beater}
+$z\notin U$ with $z\to u$ for all $u\in U$. For a tournament, $U$ is not dominating iff some $z$ beats every
+member of $U$; hence if $|W|\ge t\ge1$ and $T$ has $S_t$, then $\gamma(T)\ge t+1$ (extend a set of size at most
+$t$ to a $t$-set and apply $S_t$).
+
+\emph{The profile $P_{800}$.} Let $G_{13}=\{a\in\Z^5:a\ge0,\ \sum_ia_i=13\}$; cyclic rotation of the coordinates
+splits its $2380$ points into $476$ orbits of size $5$. The candidates are the $800$ points of the $160$ orbits
+listed in Appendix~\ref{app:reps} (also in \path{extras/orbit_reps_n800.txt}). Voter $i$ ($i=0,\dots,4$) ranks $a$
+above $b$ iff $a_i>b_i$, or $a_i=b_i$ and $\kappa_i(a)<\kappa_i(b)$, where
+$\kappa_i(a)=815\,a_{i+1}+2257\,a_{i+2}+218\,a_{i+3}$ (indices mod $5$); this has no ties on the $800$ points. The
+five orders are also stored in \path{f4-lower/object/orders_n800.txt}, one voter per line, from the top-ranked
+candidate to the bottom, with the candidates numbered $0,\dots,799$ (the numbering plays no role).
+
+\begin{theorem}[computer-checked]\label{thm:S4}
+The $3$-majority tournament $T_{800}$ of $P_{800}$ has property $S_4$: each of the
+$\binom{800}4=16{,}938{,}959{,}800$ four-sets has a common beater. Hence $\gamma(T_{800})\ge5$ and $F(3)\ge5$.
+\end{theorem}
+
+The check reads only the five lines of \path{orders_n800.txt}, confirms they are permutations of
+$0,\dots,799$, and loops over all four-sets without sampling or symmetry reduction. Six separately written programs, among them \path{chkdef.c}, \path{rchk2.c} and \path{chk5.c} in
+\path{f4-lower/how-we-built-it/check/}, report $0$ four-sets without a common beater; on the full grid $G_{10}$ the checkers report $1{,}920$
+such four-sets (positive control). Each check takes
+seconds to a minute. A second, independent computer-assisted proof (the net argument of \cite{ABKKW} for
+four-sets with an exactly certified constant $225/236$) is in \path{f3-net/}.
+
+\section{$F(4)\ge6$}\label{sec:f4}
+
+This section proves Theorem~\ref{thm:f4}; a longer write-up with more detail is \path{f4-lower/object/PROOF.md}. The method is that of \cite{ABKKW}, proof of
+Theorem~3: a finite net of the simplex, ``augmented'' by clones carrying a tournament with a smaller $S$-property,
+and a case split on how a set meets the clone classes. Here the net lives in $7$ coordinates with $4$-of-$7$
+majority, and the clone tournament is $T_{800}$ (property $S_4$) instead of ABKKW's quadratic residue
+tournament on seven vertices (property $S_2$). \textbf{The proof is computer-assisted}: the deduction below is
+complete, given one finite statement, C4$(99/100)$, decided by programs (Section~\ref{sec:census}).
+
+\subsection{Configurations and the statement H4}
+Let $\Delta=\{x\in\R^7:x\ge0,\ \sum_ix_i=1\}$. For points $p=(p_0,\dots,p_{t-1})\in(\R^7)^t$ put
+\[
+X(p)=\{x\in\R^7:\ x\ge0\text{ and, for every }j,\ |\{i:x_i\ge p_{j,i}\}|\ge4\}.
+\]
+A \emph{type} of $t$ points is $s=(s_0,\dots,s_6)$, each $s_i$ a linear order of the labels $\{0,\dots,t-1\}$
+from lowest to highest, with $\mathrm{rank}_i(j)\in\{0,\dots,t-1\}$ the position of $j$ in $s_i$, counted from $0$ (the lowest label has
+rank $0$). Its \emph{closure} $K_s$ is the
+set of $p\in\Delta^t$ whose coordinates obey $s$ with ties allowed. A \emph{source} of $s$ is a label $a$ such that
+for every other label $b$, $a$ is above $b$ in at least $4$ coordinates; $s$ is \emph{no-source} if it has none.
+
+\begin{statementH}
+For every $t\in\{3,4,5\}$, every no-source type $s$ of $t$ points and every $p\in K_s$, some $x\in X(p)$ has
+$\sum_ix_i\le c$.
+\end{statementH}
+
+\subsection{The net}
+For $0\le c<1$, a \emph{$c$-net} is a finite $A\subseteq\Delta$ such that every $x\ge0$ in $\R^7$ with $\sum
+x_i\le c$ has some $a\in A$ with $a_i>x_i$ for all $i$; $A$ is \emph{generic} if no two points share a value in
+any coordinate. For generic $A$, voter $i$ ranks $A$ by coordinate $i$ (larger above), and $T_A$ is the resulting
+$4$-majority tournament. A \emph{source} of a set $P\subseteq A$ is a member of $P$ that beats every other member of
+$P$ in $T_A$.
+
+\begin{lemma}[net]\label{lem:net}
+For every $0\le c<1$ there is a generic $c$-net.
+\end{lemma}
+\noindent\emph{Idea.} A fine grid, pushed into the simplex and then perturbed so that all coordinates differ.
+
+\begin{proof}
+Choose $N$ with $7/N<1-c$ and put $\theta=(1-c-7/N)/14>0$. Let $Y=\{y\in\frac1N\Z^7:y\ge0,\ \sum y_i<c+7/N\}$,
+listed as $y^1,\dots,y^M$, and $a^k=y^k+\delta_k(1,\dots,1)$ with $\delta_k=(1-\sum_iy^k_i)/7>2\theta$, so
+$a^k\in\Delta$. For $x\ge0$ with $\sum x\le c$, the point $y=\lceil Nx\rceil/N$ lies in $Y$ and its $a$ satisfies
+$a_i>x_i+2\theta$. Perturb: with $e=(1,1,1,1,1,1,-6)$ and $a^k(\varepsilon)=a^k+k\varepsilon\,e$, each coincidence
+$a^k(\varepsilon)_i=a^l(\varepsilon)_i$ ($k\ne l$) holds for exactly one $\varepsilon$; choose $\varepsilon\in(0,\theta/(6M))$ avoiding these finitely
+many values. Since $\sum_ie_i=0$ and $|k\varepsilon\,e_i|\le6M\varepsilon<\theta$, each $a^k(\varepsilon)$ has coordinate sum $1$ and all coordinates
+$>2\theta-\theta>0$, so $a^k(\varepsilon)\in\Delta$; the points are pairwise different in every coordinate; and
+$a^k(\varepsilon)_i>x_i+2\theta-\theta>x_i$ whenever $a^k$ served $x$ before.
+\end{proof}
+
+\begin{lemma}\label{lem:netprops}
+Let $A$ be a generic $c$-net. (a) If $4/7\le c<1$, every $a\in A$ is beaten in $T_A$ by some $z\in A$.
+(b) If H4$(c)$ holds and $P\subseteq A$ has $3\le|P|\le5$ and no source in $T_A$, then some $z\in A\setminus P$
+beats every member of $P$.
+\end{lemma}
+\noindent\emph{Idea.} A net point lying strictly above a low point $x$ beats every point that is at most $x$ in at
+least four coordinates.
+
+\begin{proof}
+(a) Let $I$ be a set of $4$ coordinates carrying the $4$ smallest values of $a$; then $\sum_{i\in I}a_i\le 4/7\le
+c$. Put $x_i=a_i$ on $I$ and $0$ elsewhere; the net gives $z$ with $z_i>a_i$ on $I$, so $z\to a$.
+
+(b) Label $P=\{q_0,\dots,q_{t-1}\}$ and let $s$ list the labels by increasing coordinate $i$; then
+$p=(q_0,\dots,q_{t-1})\in K_s$, and a source of $s$ would be a source of $P$ in $T_A$, so $s$ is no-source. H4$(c)$
+gives $x\in X(p)$ with $\sum x\le c$, and the net gives $z$ with $z_i>x_i$ for all $i$. For each $j$,
+$z_i>x_i\ge q_{j,i}$ on at least $4$ coordinates, so $z\to q_j$ (in particular $z\ne q_j$).
+\end{proof}
+
+\subsection{The product}
+Let $P_7$ be the five orders of $P_{800}$ followed by $(0,1,\dots,799)$ and its reverse. Adding an order and its
+reverse adds $1$ to both counts of every pair \cite[Section~5]{AiYi}, so the $4$-of-$7$ tournament of $P_7$ equals
+$T_{800}$ and has $S_4$, hence $S_m$ for $m\le4$. For generic $A\subseteq\Delta$ let $A[P_7]$ be the seven orders on
+$A\times W$ in which voter $i$ ranks $(a,w)$ above $(a',w')$ iff $a_i>a'_i$, or $a=a'$ and $w$ is above $w'$ in
+order $i$ of $P_7$. In its $4$-majority tournament $T$, for $a\ne a'$, $(a,w)\to(a',w')$ iff $a\to a'$ in $T_A$,
+and $(a,w)\to(a,w')$ iff $w\to w'$ in $T_{800}$.
+
+\begin{lemma}[product; ABKKW's case split]\label{lem:product}
+Let $A$ be generic with (a) every $a\in A$ beaten by some vertex of $T_A$, and (b) every $P\subseteq A$ with
+$3\le|P|\le5$ and no source having a common beater in $A\setminus P$. Then $T$ (on $A\times W$) has $S_5$.
+\end{lemma}
+\noindent\emph{Idea.} A five-set lies in one block, or its blocks have a source, or they have none; each case has
+its own beater.
+
+\begin{proof}
+Let $U$ be a $5$-set and $P=\{a:(a,w)\in U\text{ for some }w\}$.
+
+\emph{Case 1:} $P=\{a\}$. Take $b\to a$ from (a); any
+$(b,w_0)$ beats $U$ and is outside $U$.
+
+\emph{Case 2:} $|P|\ge2$ and $P$ has a source $a$. Then $U_a=\{w:(a,w)\in
+U\}$ has $1\le|U_a|\le4$, so some $w^*\notin U_a$ beats $U_a$ in $T_{800}$; $(a,w^*)\notin U$ beats the members
+of $U$ in the block of $a$ via $w^*$ and the others since $a$ is a source of $P$.
+
+\emph{Case 3:} $|P|\ge2$ with no
+source. A two-element set has a source, so $3\le|P|\le5$, and (b) gives $b\in A\setminus P$ beating $P$; any
+$(b,w_0)$ works.
+\end{proof}
+
+\subsection{The census}\label{sec:census}
+
+\emph{Pieces and certificates.} A \emph{piece} is $r\in\{0,\dots,t\}^7$; label $j$ is \emph{covered} in coordinate
+$i$ if $\mathrm{rank}_i(j)<r_i$, and $r$ is \emph{admissible} for $s$ if every label is covered in at least $4$
+coordinates. For $p\in K_s$ let $v_{i,0}\le\dots\le v_{i,t-1}$ be the coordinate-$i$ values of
+$p_0,\dots,p_{t-1}$, so that $p_{j,i}=v_{i,\mathrm{rank}_i(j)}$, and set $v_{i,-1}=0$. Put $x^r_i=v_{i,r_i-1}$: the
+least value that covers the $r_i$ lowest labels in coordinate $i$ (and $0$ if $r_i=0$). Then $x^r\in X(p)$ (each covered $p_{j,i}$ is at most
+$x^r_i$).
+
+\begin{lemma}[tail certificate]\label{lem:tail}
+Let $r^1,\dots,r^J$ be admissible for $s$, $\lambda_k\ge0$ with $\sum\lambda_k=1$, and $u_0,\dots,u_{t-1}\in\R$.
+Put $G_i(h)=\sum\{\lambda_k:r^k_i\ge h\}$ and $U_i(h)=\sum\{u_j:\mathrm{rank}_i(j)\ge h-1\}$. If $G_i(h)\le
+U_i(h)$ for all $i$ and $1\le h\le t$, then for every $p\in K_s$ some $k$ with $\lambda_k>0$ has $\sum_ix^{r^k}_i\le\sum_ju_j$.
+\end{lemma}
+\noindent\emph{Idea.} Each admissible piece gives a point $x^r\in X(p)$; a convex combination of these points is
+bounded, coordinate by coordinate, by a weighted sum of the points $p_j$, whose coordinates sum to $1$.
+
+\begin{proof}
+With $d_{i,q}=v_{i,q}-v_{i,q-1}\ge0$ ($v_{i,-1}=0$): $\sum_k\lambda_k\sum_ix^{r^k}_i=\sum_{i,h}d_{i,h-1}G_i(h)\le
+\sum_{i,h}d_{i,h-1}U_i(h)=\sum_ju_j\sum_ip_{j,i}=\sum_ju_j$. A weighted average is at least its least term.
+\end{proof}
+
+\begin{statementC}
+For each $t\in\{3,4,5\}$ there is a finite list $L_t$ of types such that (C4.1) every no-source type of $t$ points
+lies in the $\mathfrak S_t\times\mathfrak S_7$ orbit (relabelling points, permuting coordinates) of a member of $L_t$, and (C4.2) every
+member carries a certificate satisfying Lemma~\ref{lem:tail} with $\sum_ju_j\le c$.
+\end{statementC}
+
+\begin{lemma}\label{lem:c4h4}
+C4$(c)$ implies H4$(c)$; and C4.1 holds for $L_t$ if its members are (i) canonical, (ii) no-source, (iii) pairwise distinct, (iv) carry
+their correct orbit sizes, and (v) these sizes sum to the number $N_t$ of labelled no-source types.
+\end{lemma}
+\begin{proof}
+Relabelling and permuting coordinates map closures to closures and $X(p)$ to $X$ of the image, preserving
+coordinate sums and the no-source property; so a certificate for an orbit representative serves the whole
+orbit. Distinct canonical forms have disjoint orbits, and the size count shows they exhaust the no-source types.
+\end{proof}
+
+\begin{theorem}\label{thm:f4precise}
+Assume C4$(99/100)$ (Section~\ref{sec:census}). Then for a generic $99/100$-net $A$, the $4$-majority tournament
+of $A[P_7]$ has $S_5$, so it has no dominating set of size at most $5$. Hence $F(4)\ge6$, and $F(k)\ge6$ for all
+$k\ge4$.
+\end{theorem}
+\begin{proof}
+C4$(99/100)$ implies H4$(99/100)$ (Lemma~\ref{lem:c4h4}). Lemma~\ref{lem:net} gives $A$;
+Lemma~\ref{lem:netprops} gives (a) and (b) of Lemma~\ref{lem:product}, which gives $S_5$. The tournament has
+$800|A|\ge5$ vertices, so $\gamma\ge6$. For $k>4$ append $k-4$ pairs (order, reverse) \cite[Section~5]{AiYi}.
+\end{proof}
+
+\smallskip
+The tournament is not explicit: the net of Lemma~\ref{lem:net} for $c=99/100$ has
+$\binom{707}{7}\approx1.7\cdot10^{16}$ points.
+
+\smallskip
+\emph{Canonical forms.} Number the $t!$ orders of the labels lexicographically. A type is then a $7$-tuple of
+numbers, written in non-decreasing order because coordinates may be permuted. Relabelling the points maps a tuple
+to another tuple, and the \emph{canonical} member of an orbit is its lexicographically least tuple. The orbit size
+is the number of distinct tuples obtained by relabelling, times $7!/\prod_c\mu_c!$, where the $\mu_c$ are the
+multiplicities of the entries.
+
+\smallskip
+\emph{What was computed.} There are $N_3=21{,}000$, $N_4=688{,}128{,}000$ and $N_5=77{,}158{,}029{,}312{,}000$
+labelled no-source types, in $7$, $11{,}800$ and $149{,}502{,}716$ orbits; the $N_t$ come from a direct count, and
+the orbit counts from two separately written enumerators and from a Burnside count that does not enumerate. The
+certificates for $t=3$ ($7$ lines, largest bound $171429/200000$) and $t=4$ ($11{,}800$ lines, largest bound
+$912133/10^6$) are stored. For $t=5$ the archive stores, for each of $949$ chunks of the list, a hash, a line count
+and the total of the orbit sizes; the certificate lines themselves (about $54$~GB) are regenerated by a
+deterministic program. Floating point is used only to \emph{find} certificates. Each line carries its type and is
+checked in exact rational arithmetic (\path{verify_k4.py}, which uses only the Python standard library): every
+inequality of Lemma~\ref{lem:tail} and $\sum_ju_j\le 99/100$. A separate program checks conditions (i)--(v) of
+Lemma~\ref{lem:c4h4}, and a join step confirms that the certified types are exactly the checked ones. All
+$149{,}502{,}716$ lines pass, with every bound below $0.988$. A second exact checker, written independently in C
+(\path{extras/independent-check/}), re-verified every line: no source, canonical form, orbit size, strictly
+increasing order within a chunk, admissible pieces, weights, all inequalities and the bound; the orbit sizes over
+the $949$ chunks sum to $N_5$.
+
+\smallskip
+\emph{Where things are.} Everything is in \path{f4-lower/}; its \path{README.md} lists the files.
+
+\smallskip
+\emph{How to re-run.} Follow \path{f4-lower/RUN_IT_YOURSELF.md}. The counts and the $t=3,4$ certificates take
+seconds, the $S_4$ check of \path{orders_n800.txt} under a minute, and the full $t=5$ loop (enumerate, check
+canonicity, regenerate certificates, join, verify) about $16$ CPU-hours, parallel by chunk. A reader need not match
+any hash: any certificate file that joins the enumerated representatives and passes the exact checker proves C4.2
+for that chunk, by Lemma~\ref{lem:tail}. A random subset of chunks is a spot check, not a proof.
+
+\begin{remark}[comparison]\label{rem:novelty}
+The lower bound $F(4)\ge F(3)\ge4$ follows from \cite{ABKKW} and monotonicity \cite[Section~5]{AiYi}. The
+construction of \cite[Theorem~9]{ABKKW} gives property $S_5$ at $k=45$, far from $k=4$.
+\end{remark}
+
+\needspace{16\baselineskip}
+\section{Table of bounds}\label{sec:table}
+
+Table~\ref{tab:bounds} collects the bounds for $k\le7$.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{c|c|c|c|c|c}
+$k$ & lower bound & published lower & $\binom{2k-1}k$ & Fidler, Table~1 & from \cite[Remark~1]{CRW}\\
+\hline
+$1$ & $1$ & $1$ & $1$ & -- & -- \\
+$2$ & $3$ & $3$ \cite{ABKKW} & $3$ & $3$ & -- \\
+$3$ & $5$ (Thm~\ref{thm:f3}) & $4$ \cite{ABKKW} & $\mathbf{10}$ & $12$ & $37$\\
+$4$ & $6$ (Thm~\ref{thm:f4}) & $4$ & $\mathbf{35}$ & $44$ & $73$\\
+$5$ & $6$ & $4$ & $126$ & $160$ & $\mathbf{122}$\\
+$6$ & $6$ & $4$ & $462$ & $587$ & $\mathbf{183}$\\
+$7$ & $6$ & $4$ & $1716$ & $2177$ & $\mathbf{257}$
+\end{tabular}
+\caption{Bounds on $F(k)$. Bold: the smallest upper bound in the row among the three upper-bound columns. ``Published lower'' is to our knowledge (\cite{ABKKW} with monotonicity \cite[Section~5]{AiYi}); it does not include the computer-assisted bounds of this note. Lower bounds for
+$k\ge4$ use monotonicity \cite[Section~5]{AiYi}; the lower bounds $5$ and $6$ are computer-assisted. The last
+column is our evaluation of $\min\{K:\delta(K)<1/(4k-2)\}$; \cite{CRW} prints no values of $F(k)$.}
+\label{tab:bounds}
+\end{table}
+
+\section*{Credit and AI assistance}
+The problem, the simplex-net method and the case split of Section~\ref{sec:f4} are from \cite{ABKKW}; ABMTs, the
+domination scheme, the case skeleton of Theorem~\ref{thm:B}, the base case and the 2-product are from
+\cite{Fidler}; monotonicity of $F$ is from \cite{AiYi}. The removal of Fidler's $+1$, the profile $P_{800}$ and the
+census are new.
+
+The arguments, programs and text of this note were developed with Claude (Anthropic), running in an automated
+workflow set up and directed by the author, and were re-checked there by separate review passes and separately
+written programs. The mathematical claims and their presentation remain the author's responsibility.
+
+\begin{thebibliography}{9}
+\bibitem{AiYi} J.~Ai, X.~Yi, The maximum domination number of $k$-majority tournaments, arXiv:2607.23148v2
+(2026).
+\bibitem{ABKKW} N.~Alon, G.~Brightwell, H.~A.~Kierstead, A.~V.~Kostochka, P.~Winkler, Dominating sets in
+$k$-majority tournaments, \emph{J. Combin. Theory Ser. B} 96 (2006) 374--387. Preprint version dated June 9,
+2004 (quoted in Section~1).
+\bibitem{CRW} M.~Charikar, P.~Ramakrishnan, K.~Wang, Approximately dominating sets in elections,
+arXiv:2504.20372v3 (2025); SODA 2026.
+\bibitem{Fidler} D.~Fidler, A recurrence for bounds on dominating sets in $k$-majority tournaments,
+\emph{Electron. J. Combin.} 18 (2011) \#P166.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{The $160$ orbit representatives of $P_{800}$}\label{app:reps}
+
+Each tuple $(a_0,\dots,a_4)$ stands for its five cyclic rotations.
+
+{\footnotesize\raggedright\noindent
+(0,0,4,4,5) (0,0,4,5,4) (0,0,5,4,4) (0,0,5,5,3) (0,0,6,2,5) (0,0,6,3,4) (0,1,2,5,5) (0,1,3,3,6) (0,1,3,4,5) (0,1,3,5,4) (0,1,4,2,6) (0,1,4,3,5) (0,1,4,4,4) (0,1,4,5,3) (0,1,5,2,5) (0,1,5,3,4) (0,1,5,5,2) (0,1,6,1,5) (0,1,6,4,2) (0,2,1,4,6) (0,2,1,5,5) (0,2,1,6,4) (0,2,2,5,4) (0,2,3,2,6) (0,2,3,3,5) (0,2,3,5,3) (0,2,4,1,6) (0,2,4,2,5) (0,2,4,3,4) (0,2,4,4,3) (0,2,5,1,5) (0,2,5,4,2) (0,2,6,4,1) (0,3,0,5,5) (0,3,1,4,5) (0,3,2,2,6) (0,3,2,3,5) (0,3,2,4,4) (0,3,3,1,6) (0,3,3,2,5) (0,3,3,3,4) (0,3,3,4,3) (0,3,3,5,2) (0,3,4,0,6) (0,3,4,2,4) (0,3,4,5,1) (0,3,5,0,5) (0,3,5,1,4) (0,3,5,3,2) (0,4,0,4,5) (0,4,1,2,6) (0,4,1,3,5) (0,4,1,4,4) (0,4,1,5,3) (0,4,2,1,6) (0,4,2,2,5) (0,4,2,3,4) (0,4,2,4,3) (0,4,2,5,2) (0,4,3,0,6) (0,4,3,1,5) (0,4,3,2,4) (0,4,3,3,3) (0,4,3,4,2) (0,4,3,5,1) (0,4,4,0,5) (0,4,4,1,4) (0,4,4,2,3) (0,4,4,3,2) (0,4,4,4,1) (0,4,5,1,3) (0,4,5,2,2) (0,5,0,5,3) (0,5,1,1,6) (0,5,1,2,5) (0,5,1,3,4) (0,5,1,4,3) (0,5,1,6,1) (0,5,2,0,6) (0,5,2,1,5) (0,5,2,2,4) (0,5,2,3,3) (0,5,2,4,2) (0,5,2,5,1) (0,5,3,1,4) (0,5,3,2,3) (0,5,3,3,2) (0,5,4,1,3) (0,5,4,3,1) (0,5,5,2,1) (0,6,0,6,1) (0,6,1,1,5) (0,6,1,2,4) (0,6,1,4,2) (0,6,1,5,1) (0,6,2,3,2) (0,6,2,4,1) (0,6,3,1,3) (0,6,3,2,2) (0,6,3,3,1) (0,7,1,3,2) (1,1,1,5,5) (1,1,2,4,5) (1,1,2,5,4) (1,1,3,1,7) (1,1,3,3,5) (1,1,3,5,3) (1,1,4,2,5) (1,1,4,3,4) (1,1,4,4,3) (1,1,4,5,2) (1,1,5,1,5) (1,1,5,2,4) (1,1,5,3,3) (1,1,5,4,2) (1,1,6,1,4) (1,1,6,2,3) (1,1,6,3,2) (1,2,1,3,6) (1,2,1,4,5) (1,2,1,5,4) (1,2,2,4,4) (1,2,2,5,3) (1,2,3,2,5) (1,2,3,3,4) (1,2,3,4,3) (1,2,3,5,2) (1,2,4,1,5) (1,2,4,2,4) (1,2,4,3,3) (1,2,4,4,2) (1,2,5,1,4) (1,2,5,2,3) (1,3,1,3,5) (1,3,2,1,6) (1,3,2,2,5) (1,3,2,3,4) (1,3,2,4,3) (1,3,3,1,5) (1,3,3,2,4) (1,3,3,3,3) (1,3,3,4,2) (1,3,4,1,4) (1,3,4,2,3) (1,3,4,3,2) (1,3,5,2,2) (1,4,1,4,3) (1,4,1,5,2) (1,4,2,1,5) (1,4,2,2,4) (1,4,2,3,3) (1,4,2,4,2) (1,4,3,2,3) (1,4,3,3,2) (1,5,2,2,3) (1,6,2,2,2) (2,2,2,4,3) (2,2,3,2,4) (2,2,4,2,3) (2,3,2,3,3)
+
+}
+
+
+\end{document}
