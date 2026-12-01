@@ -7,7 +7,7 @@ authors:
     given-names: Pavlos
     affiliation: "Independent researcher, San Francisco, CA, USA"
     orcid: "https://orcid.org/0009-0004-8130-5304"
-version: "2026-11 review draft (v1.0)"
+version: "2026-11 review draft (v0.1)"
 license: CC-BY-4.0
 keywords:
   - majority tournament
@@ -24,3 +24,7 @@ abstract: >-
   recursion; it gives F(4) <= 35. The lower bounds F(3) >= 5 and F(4) >= 6 are computer-assisted: an exhaustive
   check of one explicit election with 800 candidates, and 149,502,716 exact rational certificates checked by
   programs. Programs, certificates and commands are included.
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24707864
+    description: "Zenodo concept DOI (all versions)"

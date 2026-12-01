@@ -43,4 +43,5 @@ programs in `anc/` are licensed under the MIT licence (see `LICENSE.md`).
 
 ## How to cite
 
-Please cite the Zenodo record of this repository (the DOI is added here after the first release).
+Please cite the Zenodo record, https://doi.org/10.5281/zenodo.24707864 (all versions). The paper as a PDF is in
+the record and at `paper/majority-tournaments.pdf`.
