@@ -1,0 +1,7 @@
+PROGRESS (17, 18) {'rows': 4, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0} minmargin 9.00000 elapsed 0
+PROGRESS (17, 20) {'rows': 4, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0} minmargin 9.00000 elapsed 0
+PROGRESS (17, 24) {'rows': 4, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0} minmargin 9.00000 elapsed 0
+PROGRESS (18, 20) {'rows': 4, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0} minmargin 9.00000 elapsed 0
+PROGRESS (18, 24) {'rows': 4, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0} minmargin 9.00000 elapsed 0
+PROGRESS (20, 24) {'rows': 4, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0} minmargin 9.00000 elapsed 0
+DONE N=5 blocks [4, 1] theta 3/4 stats {'rows': 4, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0} least margin 9.000000 at None elapsed 0

@@ -1,0 +1,16 @@
+PROGRESS (3, 5) {'rows': 26, 'group': 120, 'MT': 272, 'pairs': 2549, 'valid': 33, 'checks': 747, 'passed': 747, 'bad': 0} minmargin 0.12088 elapsed 1
+PROGRESS (3, 7) {'rows': 26, 'group': 120, 'MT': 385, 'pairs': 5211, 'valid': 33, 'checks': 747, 'passed': 747, 'bad': 0} minmargin 0.12088 elapsed 1
+PROGRESS (3, 12) {'rows': 26, 'group': 120, 'MT': 398, 'pairs': 5454, 'valid': 36, 'checks': 810, 'passed': 810, 'bad': 0} minmargin 0.12088 elapsed 1
+PROGRESS (3, 13) {'rows': 26, 'group': 120, 'MT': 456, 'pairs': 7562, 'valid': 48, 'checks': 1055, 'passed': 1055, 'bad': 0} minmargin 0.12088 elapsed 1
+PROGRESS (3, 15) {'rows': 26, 'group': 120, 'MT': 460, 'pairs': 7886, 'valid': 49, 'checks': 1077, 'passed': 1077, 'bad': 0} minmargin 0.12088 elapsed 1
+PROGRESS (3, 28) {'rows': 26, 'group': 120, 'MT': 460, 'pairs': 7886, 'valid': 49, 'checks': 1077, 'passed': 1077, 'bad': 0} minmargin 0.12088 elapsed 1
+PROGRESS (3, 29) {'rows': 26, 'group': 120, 'MT': 460, 'pairs': 7886, 'valid': 49, 'checks': 1077, 'passed': 1077, 'bad': 0} minmargin 0.12088 elapsed 1
+PROGRESS (3, 31) {'rows': 26, 'group': 120, 'MT': 460, 'pairs': 7886, 'valid': 49, 'checks': 1077, 'passed': 1077, 'bad': 0} minmargin 0.12088 elapsed 1
+PROGRESS (7, 11) {'rows': 26, 'group': 120, 'MT': 507, 'pairs': 11258, 'valid': 68, 'checks': 1420, 'passed': 1420, 'bad': 0} minmargin 0.07692 elapsed 1
+PROGRESS (7, 15) {'rows': 26, 'group': 120, 'MT': 513, 'pairs': 12158, 'valid': 68, 'checks': 1420, 'passed': 1420, 'bad': 0} minmargin 0.07692 elapsed 1
+PROGRESS (7, 25) {'rows': 26, 'group': 120, 'MT': 513, 'pairs': 12158, 'valid': 68, 'checks': 1420, 'passed': 1420, 'bad': 0} minmargin 0.07692 elapsed 1
+PROGRESS (7, 27) {'rows': 26, 'group': 120, 'MT': 513, 'pairs': 12158, 'valid': 68, 'checks': 1420, 'passed': 1420, 'bad': 0} minmargin 0.07692 elapsed 1
+PROGRESS (7, 31) {'rows': 26, 'group': 120, 'MT': 513, 'pairs': 12158, 'valid': 68, 'checks': 1420, 'passed': 1420, 'bad': 0} minmargin 0.07692 elapsed 1
+PROGRESS (15, 23) {'rows': 26, 'group': 120, 'MT': 515, 'pairs': 12725, 'valid': 71, 'checks': 1468, 'passed': 1468, 'bad': 0} minmargin 0.07692 elapsed 1
+PROGRESS (15, 31) {'rows': 26, 'group': 120, 'MT': 515, 'pairs': 12725, 'valid': 71, 'checks': 1468, 'passed': 1468, 'bad': 0} minmargin 0.07692 elapsed 1
+DONE N=5 blocks [1, 1, 1, 1, 1] theta 3/4 stats {'rows': 26, 'group': 120, 'MT': 515, 'pairs': 12725, 'valid': 71, 'checks': 1468, 'passed': 1468, 'bad': 0} least margin 0.076923 at ((7, 11, 19, 29, 30), (2, 2, 2, 2, 2), [7], [2], ['1/2', '1/2', '1/4', '1/4', '1/4']) elapsed 1

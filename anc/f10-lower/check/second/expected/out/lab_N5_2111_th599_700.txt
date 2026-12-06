@@ -1,0 +1,7 @@
+# fp7 structure 2,1,1,1 N=5 theta=599/700 NX=2 mode=lab rows=18 tops=24 group=6 worker=0/1 certsample=1
+# split_nodes_total 105 (prefix length 2)
+PROG split_nodes_done 25 of_seen 25 instance_orbits 15 pass 15 fail 0 undecided 0
+PROG split_nodes_done 50 of_seen 50 instance_orbits 15 pass 15 fail 0 undecided 0
+PROG split_nodes_done 75 of_seen 75 instance_orbits 15 pass 15 fail 0 undecided 0
+PROG split_nodes_done 100 of_seen 100 instance_orbits 15 pass 15 fail 0 undecided 0
+DONE structure 2,1,1,1 theta=599/700 NX=2 mode=lab worker=0/1 nodes 8701 nonsingular_rowsets 5778 c_leaves 298 valid_seen 66 instance_orbits 15 labelled_orbit_sum 66 pass 15 fail 0 undecided 0 pass_allatonce 15 extra_tests 0 extra_fail 0 no_eligible 0 lp_calls 15 adj_fallback 0

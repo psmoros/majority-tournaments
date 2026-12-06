@@ -1,0 +1,5 @@
+verify7 part 0/1 structure 3,3,1 theta=599/700 NX=0 instances_with_certificates 1 passed 1 verified_failures 0 coverage_problems 0 P_certs 1 D_certs 0
+verify7 part 0/1 structure 3,2,2 theta=599/700 NX=0 instances_with_certificates 13 passed 13 verified_failures 0 coverage_problems 0 P_certs 13 D_certs 0
+verify7 part 0/1 structure 3,2,1,1 theta=599/700 NX=0 instances_with_certificates 1151 passed 1151 verified_failures 0 coverage_problems 0 P_certs 1151 D_certs 0
+verify7 part 0/1 structure 2,2,2,1 theta=599/700 NX=0 instances_with_certificates 5830 passed 5830 verified_failures 0 coverage_problems 0 P_certs 5830 D_certs 0
+verify7 part 0/1 structure 3,1,1,1,1 theta=599/700 NX=0 instances_with_certificates 8321 passed 8321 verified_failures 0 coverage_problems 0 P_certs 8321 D_certs 0

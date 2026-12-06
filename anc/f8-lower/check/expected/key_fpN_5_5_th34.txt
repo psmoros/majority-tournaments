@@ -1,0 +1,2 @@
+DONE N=5 blocks [5] theta 3/4 stats {'rows': 0, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0}
+BAD_or_UNVERIFIED_lines 0

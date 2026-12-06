@@ -1,0 +1,29 @@
+START N=5 t=7 sizes=3,1,1 theta=599/700 minw=2 rows=10 units=27 lo=0 hi=27
+UNIT 0 done rows 3 5 filtered 4 matrices 32 pairs 82 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 72 elapsed 0
+UNIT 1 done rows 3 7 filtered 5 matrices 42 pairs 126 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 97 elapsed 0
+UNIT 2 done rows 3 9 filtered 5 matrices 42 pairs 126 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 112 elapsed 0
+UNIT 3 done rows 3 11 filtered 5 matrices 42 pairs 126 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 117 elapsed 0
+UNIT 4 done rows 3 17 filtered 5 matrices 42 pairs 126 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 120 elapsed 0
+UNIT 5 done rows 3 19 filtered 5 matrices 42 pairs 126 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 121 elapsed 0
+UNIT 6 done rows 5 6 filtered 15 matrices 53 pairs 162 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 169 elapsed 0
+UNIT 7 done rows 5 7 filtered 15 matrices 65 pairs 210 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 201 elapsed 0
+UNIT 8 done rows 5 9 filtered 15 matrices 73 pairs 230 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 225 elapsed 0
+UNIT 9 done rows 5 10 filtered 15 matrices 76 pairs 238 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 239 elapsed 0
+UNIT 10 done rows 5 11 filtered 15 matrices 77 pairs 242 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 247 elapsed 0
+UNIT 11 done rows 5 17 filtered 15 matrices 77 pairs 242 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 251 elapsed 0
+UNIT 12 done rows 5 18 filtered 15 matrices 77 pairs 242 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 253 elapsed 0
+UNIT 13 done rows 5 19 filtered 15 matrices 77 pairs 242 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 254 elapsed 0
+UNIT 14 done rows 7 9 filtered 17 matrices 83 pairs 274 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 278 elapsed 0
+UNIT 15 done rows 7 11 filtered 17 matrices 84 pairs 282 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 284 elapsed 0
+UNIT 16 done rows 7 17 filtered 17 matrices 84 pairs 282 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 288 elapsed 0
+UNIT 17 done rows 7 19 filtered 17 matrices 84 pairs 282 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 289 elapsed 0
+UNIT 18 done rows 9 10 filtered 17 matrices 84 pairs 282 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 299 elapsed 0
+UNIT 19 done rows 9 11 filtered 17 matrices 84 pairs 282 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 305 elapsed 0
+UNIT 20 done rows 9 17 filtered 17 matrices 84 pairs 282 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 309 elapsed 0
+UNIT 21 done rows 9 18 filtered 17 matrices 84 pairs 282 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 311 elapsed 0
+UNIT 22 done rows 9 19 filtered 17 matrices 84 pairs 282 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 312 elapsed 0
+UNIT 23 done rows 11 17 filtered 17 matrices 84 pairs 282 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 316 elapsed 0
+UNIT 24 done rows 11 19 filtered 17 matrices 84 pairs 282 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 317 elapsed 0
+UNIT 25 done rows 17 18 filtered 17 matrices 84 pairs 282 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 319 elapsed 0
+UNIT 26 done rows 17 19 filtered 17 matrices 84 pairs 282 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 320 elapsed 0
+DONE lo=0 hi=27 filtered 17 matrices 84 pairs 282 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 320 elapsed 0

@@ -1,0 +1,15 @@
+# fp7 structure 2,2,1,1 N=6 theta=599/700 NX=1 mode=lab rows=29 tops=36 group=4 worker=0/1 certsample=1
+# split_nodes_total 300 (prefix length 2)
+PROG split_nodes_done 25 of_seen 25 instance_orbits 100 pass 100 fail 0 undecided 0
+PROG split_nodes_done 50 of_seen 50 instance_orbits 162 pass 162 fail 0 undecided 0
+PROG split_nodes_done 75 of_seen 75 instance_orbits 179 pass 179 fail 0 undecided 0
+PROG split_nodes_done 100 of_seen 100 instance_orbits 216 pass 216 fail 0 undecided 0
+PROG split_nodes_done 125 of_seen 125 instance_orbits 232 pass 232 fail 0 undecided 0
+PROG split_nodes_done 150 of_seen 150 instance_orbits 232 pass 232 fail 0 undecided 0
+PROG split_nodes_done 175 of_seen 175 instance_orbits 239 pass 239 fail 0 undecided 0
+PROG split_nodes_done 200 of_seen 200 instance_orbits 239 pass 239 fail 0 undecided 0
+PROG split_nodes_done 225 of_seen 225 instance_orbits 239 pass 239 fail 0 undecided 0
+PROG split_nodes_done 250 of_seen 250 instance_orbits 239 pass 239 fail 0 undecided 0
+PROG split_nodes_done 275 of_seen 275 instance_orbits 239 pass 239 fail 0 undecided 0
+PROG split_nodes_done 300 of_seen 300 instance_orbits 239 pass 239 fail 0 undecided 0
+DONE structure 2,2,1,1 theta=599/700 NX=1 mode=lab worker=0/1 nodes 382255 nonsingular_rowsets 276152 c_leaves 10316 valid_seen 840 instance_orbits 239 labelled_orbit_sum 840 pass 239 fail 0 undecided 0 pass_allatonce 239 extra_tests 0 extra_fail 0 no_eligible 0 lp_calls 239 adj_fallback 0

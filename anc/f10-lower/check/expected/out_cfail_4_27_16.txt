@@ -1,0 +1,2 @@
+  FAIL case N_I=2 N_j=[2]: 109 failing cells, least slack -222747/16000000 (-0.013922) at g_a=1999/2000
+t=4 tau=27/16 K=2000: cases 10 x intervals 2000; failures 109; min slack -222747/16000000 (-0.013922) at (2, [2], Fraction(1999, 2000))

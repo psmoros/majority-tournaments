@@ -1,0 +1,2 @@
+C(4, 43/25): cases 10 x intervals 2000; failures 0; failing cases []; least cell value 143203/16000000 at N_I=2 (N_j)=(2,) g_a=1999/2000
+t=7 base arithmetic: 43/25 - 599/700 = 121/140 (< 1: True)

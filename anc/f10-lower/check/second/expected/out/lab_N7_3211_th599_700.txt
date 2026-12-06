@@ -1,0 +1,26 @@
+# fp7 structure 3,2,1,1 N=7 theta=599/700 NX=0 mode=lab rows=40 tops=48 group=2 worker=0/1 certsample=1
+# split_nodes_total 595 (prefix length 2)
+PROG split_nodes_done 25 of_seen 25 instance_orbits 142 pass 142 fail 0 undecided 0
+PROG split_nodes_done 50 of_seen 50 instance_orbits 482 pass 482 fail 0 undecided 0
+PROG split_nodes_done 75 of_seen 75 instance_orbits 718 pass 718 fail 0 undecided 0
+PROG split_nodes_done 100 of_seen 100 instance_orbits 724 pass 724 fail 0 undecided 0
+PROG split_nodes_done 125 of_seen 125 instance_orbits 839 pass 839 fail 0 undecided 0
+PROG split_nodes_done 150 of_seen 150 instance_orbits 915 pass 915 fail 0 undecided 0
+PROG split_nodes_done 175 of_seen 175 instance_orbits 937 pass 937 fail 0 undecided 0
+PROG split_nodes_done 200 of_seen 200 instance_orbits 1050 pass 1050 fail 0 undecided 0
+PROG split_nodes_done 225 of_seen 225 instance_orbits 1108 pass 1108 fail 0 undecided 0
+PROG split_nodes_done 250 of_seen 250 instance_orbits 1133 pass 1133 fail 0 undecided 0
+PROG split_nodes_done 275 of_seen 275 instance_orbits 1134 pass 1134 fail 0 undecided 0
+PROG split_nodes_done 300 of_seen 300 instance_orbits 1145 pass 1145 fail 0 undecided 0
+PROG split_nodes_done 325 of_seen 325 instance_orbits 1151 pass 1151 fail 0 undecided 0
+PROG split_nodes_done 350 of_seen 350 instance_orbits 1151 pass 1151 fail 0 undecided 0
+PROG split_nodes_done 375 of_seen 375 instance_orbits 1151 pass 1151 fail 0 undecided 0
+PROG split_nodes_done 400 of_seen 400 instance_orbits 1151 pass 1151 fail 0 undecided 0
+PROG split_nodes_done 425 of_seen 425 instance_orbits 1151 pass 1151 fail 0 undecided 0
+PROG split_nodes_done 450 of_seen 450 instance_orbits 1151 pass 1151 fail 0 undecided 0
+PROG split_nodes_done 475 of_seen 475 instance_orbits 1151 pass 1151 fail 0 undecided 0
+PROG split_nodes_done 500 of_seen 500 instance_orbits 1151 pass 1151 fail 0 undecided 0
+PROG split_nodes_done 525 of_seen 525 instance_orbits 1151 pass 1151 fail 0 undecided 0
+PROG split_nodes_done 550 of_seen 550 instance_orbits 1151 pass 1151 fail 0 undecided 0
+PROG split_nodes_done 575 of_seen 575 instance_orbits 1151 pass 1151 fail 0 undecided 0
+DONE structure 3,2,1,1 theta=599/700 NX=0 mode=lab worker=0/1 nodes 11646926 nonsingular_rowsets 8530116 c_leaves 229704 valid_seen 2284 instance_orbits 1151 labelled_orbit_sum 2284 pass 1151 fail 0 undecided 0 pass_allatonce 0 extra_tests 0 extra_fail 0 no_eligible 0 lp_calls 1151 adj_fallback 0

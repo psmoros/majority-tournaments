@@ -1,0 +1,2 @@
+START N=5 t=7 sizes=5 theta=599/700 minw=2 rows=0 units=0 lo=0 hi=0
+DONE lo=0 hi=0 filtered 0 matrices 0 pairs 0 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 0 elapsed 0

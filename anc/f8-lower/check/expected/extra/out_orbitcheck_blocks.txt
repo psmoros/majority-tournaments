@@ -1,0 +1,8 @@
+N=5 blocks [2, 1, 1, 1]: rows 18, group 6, brute-force orbits 1059, orderly tuples 1059, distinct 1059, sets equal: True
+N=5 blocks [2, 2, 1]: rows 12, group 2, brute-force orbits 287, orderly tuples 287, distinct 287, sets equal: True
+N=5 blocks [3, 1, 1]: rows 10, group 2, brute-force orbits 84, orderly tuples 84, distinct 84, sets equal: True
+N=6 blocks [2, 2, 2]: rows 20, group 6, brute-force orbits 3976, orderly tuples 3976, distinct 3976, sets equal: True
+N=6 blocks [3, 1, 1, 1]: rows 25, group 6, brute-force orbits 15327, orderly tuples 15327, distinct 15327, sets equal: True
+N=6 blocks [3, 2, 1]: rows 17, group 1, brute-force orbits 6582, orderly tuples 6582, distinct 6582, sets equal: True
+N=6 blocks [4, 1, 1]: rows 13, group 2, brute-force orbits 382, orderly tuples 382, distinct 382, sets equal: True
+N=6 blocks [2, 2, 1, 1]: rows 29, group 4, brute-force orbits 70142, orderly tuples 70142, distinct 70142, sets equal: True

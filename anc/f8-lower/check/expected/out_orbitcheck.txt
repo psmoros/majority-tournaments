@@ -1,0 +1,2 @@
+N=4: brute-force orbits 20, orderly tuples 20, distinct 20, sets equal: True
+N=5: brute-force orbits 515, orderly tuples 515, distinct 515, sets equal: True

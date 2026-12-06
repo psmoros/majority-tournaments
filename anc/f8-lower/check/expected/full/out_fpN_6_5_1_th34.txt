@@ -1,0 +1,11 @@
+PROGRESS (33, 34) {'rows': 5, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0} minmargin 9.00000 elapsed 0
+PROGRESS (33, 36) {'rows': 5, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0} minmargin 9.00000 elapsed 0
+PROGRESS (33, 40) {'rows': 5, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0} minmargin 9.00000 elapsed 0
+PROGRESS (33, 48) {'rows': 5, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0} minmargin 9.00000 elapsed 0
+PROGRESS (34, 36) {'rows': 5, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0} minmargin 9.00000 elapsed 0
+PROGRESS (34, 40) {'rows': 5, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0} minmargin 9.00000 elapsed 0
+PROGRESS (34, 48) {'rows': 5, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0} minmargin 9.00000 elapsed 0
+PROGRESS (36, 40) {'rows': 5, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0} minmargin 9.00000 elapsed 0
+PROGRESS (36, 48) {'rows': 5, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0} minmargin 9.00000 elapsed 0
+PROGRESS (40, 48) {'rows': 5, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0} minmargin 9.00000 elapsed 0
+DONE N=6 blocks [5, 1] theta 3/4 stats {'rows': 5, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0} least margin 9.000000 at None elapsed 0

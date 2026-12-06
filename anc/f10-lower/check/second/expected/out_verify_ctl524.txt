@@ -1,0 +1,1 @@
+verify7 part 0/1 structure 1,1,1,1,1,1,1 theta=131/175 NX=0 instances_with_certificates 1 passed 0 verified_failures 1 coverage_problems 0 P_certs 0 D_certs 1

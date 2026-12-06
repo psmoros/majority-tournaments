@@ -1,0 +1,3 @@
+UNVERIFIED (31, 47, 55, 59, 61, 62) (4, 4, 4, 4, 4, 4) ['67/100', '67/100', '67/100', '67/100', '67/100', '67/100'] -0.010101010101010069
+PROGRESS prefix 1/1 (31, 47, 55) stats {'prefix3': 174, 'mine': 1, 'M6': 2, 'pairs': 9216, 'valid': 4, 'passed': 3, 'unverified': 1} minmargin -0.01010 elapsed 1
+DONE part 172/174 stats {'prefix3': 174, 'mine': 1, 'M6': 2, 'pairs': 9216, 'valid': 4, 'passed': 3, 'unverified': 1} least margin -0.010101 at ((31, 47, 55, 59, 61, 62), (4, 4, 4, 4, 4, 4), ['67/100', '67/100', '67/100', '67/100', '67/100', '67/100']) elapsed 1

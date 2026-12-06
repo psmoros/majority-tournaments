@@ -1,0 +1,7 @@
+rc=0 02:24:11 DONE structure 1,1,1,1,1 theta=599/700 NX=2 mode=ord worker=0/1 nodes 747 nonsingular_rowsets 515 c_leaves 71 valid_seen 71 instance_orbits 71 labelled_orbit_sum 3684 pass 71 fail 0 undecided 0 pass_a
+rc=0 02:24:11 DONE structure 2,1,1,1 theta=599/700 NX=2 mode=ord worker=0/1 nodes 1648 nonsingular_rowsets 1059 c_leaves 66 valid_seen 15 instance_orbits 15 labelled_orbit_sum 66 pass 15 fail 0 undecided 0 pass_all
+rc=0 02:24:11 DONE structure 2,2,1 theta=599/700 NX=2 mode=ord worker=0/1 nodes 550 nonsingular_rowsets 287 c_leaves 24 valid_seen 1 instance_orbits 1 labelled_orbit_sum 1 pass 1 fail 0 undecided 0 pass_allatonce 1
+rc=0 02:24:11 DONE structure 3,1,1 theta=599/700 NX=2 mode=ord worker=0/1 nodes 193 nonsingular_rowsets 84 c_leaves 6 valid_seen 0 instance_orbits 0 labelled_orbit_sum 0 pass 0 fail 0 undecided 0 pass_allatonce 0 e
+rc=0 02:24:11 DONE structure 3,2 theta=599/700 NX=2 mode=ord worker=0/1 nodes 13 nonsingular_rowsets 0 c_leaves 0 valid_seen 0 instance_orbits 0 labelled_orbit_sum 0 pass 0 fail 0 undecided 0 pass_allatonce 0 extra
+rc=0 02:24:11 DONE structure 4,1 theta=599/700 NX=2 mode=ord worker=0/1 nodes 0 nonsingular_rowsets 0 c_leaves 0 valid_seen 0 instance_orbits 0 labelled_orbit_sum 0 pass 0 fail 0 undecided 0 pass_allatonce 0 extra_
+rc=0 02:24:11 DONE structure 5 theta=599/700 NX=2 mode=ord worker=0/1 nodes 0 nonsingular_rowsets 0 c_leaves 0 valid_seen 0 instance_orbits 0 labelled_orbit_sum 0 pass 0 fail 0 undecided 0 pass_allatonce 0 extra_te

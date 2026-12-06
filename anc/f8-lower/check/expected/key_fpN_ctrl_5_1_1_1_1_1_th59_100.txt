@@ -1,0 +1,2 @@
+DONE N=5 blocks [1, 1, 1, 1, 1] theta 59/100 stats {'rows': 26, 'group': 120, 'MT': 515, 'pairs': 12725, 'valid': 78, 'checks': 1582, 'passed': 1576, 'bad': 6}
+BAD_or_UNVERIFIED_lines 6

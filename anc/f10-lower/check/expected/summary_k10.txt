@@ -1,0 +1,36 @@
+N=5 5 DONE lo=0 hi=0 filtered 0 matrices 0 pairs 0 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 0
+N=5 4,1 DONE lo=0 hi=6 filtered 0 matrices 0 pairs 0 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 11
+N=5 3,2 DONE lo=0 hi=15 filtered 0 matrices 0 pairs 0 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 47
+N=5 3,1,1 DONE lo=0 hi=27 filtered 17 matrices 84 pairs 282 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 320
+N=5 2,2,1 DONE lo=0 hi=66 filtered 0 matrices 556 pairs 1996 valid 1 cert 0 unres 0 failcand 0 allcert 1 extrachecks 0 minslack 9 nodes 1313
+N=5 2,1,1,1 DONE lo=0 hi=45 filtered 493 matrices 1066 pairs 10841 valid 15 cert 0 unres 0 failcand 0 allcert 15 extrachecks 0 minslack 9 nodes 2551
+N=5 1,1,1,1,1 DONE lo=0 hi=19 filtered 2668 matrices 647 pairs 15148 valid 78 cert 0 unres 0 failcand 0 allcert 78 extrachecks 0 minslack 9 nodes 4222
+TOTAL N=5 structures_done 7 missing 0 matrices 2353 pairs 28267 valid 94 cert 0 allcert 94 extrachecks 0 unres 0 failcand 0
+N=6 6 DONE lo=0 hi=0 filtered 0 matrices 0 pairs 0 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 0
+N=6 5,1 DONE lo=0 hi=10 filtered 0 matrices 0 pairs 0 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 26
+N=6 4,2 DONE lo=0 hi=28 filtered 0 matrices 0 pairs 0 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 180
+N=6 4,1,1 DONE lo=0 hi=46 filtered 70 matrices 382 pairs 1712 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 1694
+N=6 3,3 DONE lo=0 hi=36 filtered 0 matrices 0 pairs 0 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 318
+N=6 3,2,1 DONE lo=0 hi=136 filtered 0 matrices 6582 pairs 34284 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 15054
+N=6 3,1,1,1 DONE lo=0 hi=86 filtered 6534 matrices 15413 pairs 280494 valid 5 cert 0 unres 0 failcand 0 allcert 5 extrachecks 0 minslack 9 nodes 36357
+N=6 2,2,2 DONE lo=0 hi=190 filtered 0 matrices 23356 pairs 146820 valid 14 cert 0 unres 0 failcand 0 allcert 14 extrachecks 0 minslack 9 nodes 43188
+N=6 2,2,1,1 DONE lo=0 hi=246 filtered 12274 matrices 139726 pairs 2967990 valid 432 cert 0 unres 0 failcand 0 allcert 432 extrachecks 0 minslack 9 nodes 223550
+N=6 2,1,1,1,1 DONE lo=0 hi=104 filtered 115285 matrices 125954 pairs 7113779 valid 2507 cert 0 unres 0 failcand 0 allcert 2507 extrachecks 0 minslack 9 nodes 306059
+N=6 1,1,1,1,1,1 DONE lo=0 hi=36 filtered 497423 matrices 57785 pairs 7378649 valid 6976 cert 6930 unres 0 failcand 0 allcert 6801 extrachecks 6930 minslack 0.106548 nodes 627031
+TOTAL N=6 structures_done 11 missing 0 matrices 369198 pairs 17923728 valid 9934 cert 6930 allcert 9759 extrachecks 6930 unres 0 failcand 0
+N=7 7 DONE lo=0 hi=0 filtered 0 matrices 0 pairs 0 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 0
+N=7 6,1 DONE lo=0 hi=15 filtered 0 matrices 0 pairs 0 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 57
+N=7 5,2 DONE lo=0 hi=45 filtered 0 matrices 0 pairs 0 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 637
+N=7 5,1,1 DONE lo=0 hi=70 filtered 258 matrices 1625 pairs 9720 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 8580
+N=7 4,3 DONE lo=0 hi=66 filtered 0 matrices 0 pairs 0 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 1843
+N=7 4,2,1 DONE lo=0 hi=231 filtered 0 matrices 63240 pairs 471912 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 151321
+N=7 4,1,1,1 DONE lo=0 hi=140 filtered 72741 matrices 194076 pairs 6220189 valid 0 cert 0 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 9 nodes 467440
+N=7 3,3,1 DONE lo=0 hi=276 filtered 0 matrices 146448 pairs 1149696 valid 1 cert 1 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 0.819643 nodes 301647
+N=7 3,2,2 DONE lo=0 hi=378 filtered 0 matrices 566736 pairs 5758320 valid 26 cert 26 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 0.0360714 nodes 985231
+N=7 3,2,1,1 DONE lo=0 hi=472 filtered 311481 matrices 4285759 pairs 179734968 valid 1151 cert 1151 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 0.0206122 nodes 6604938
+N=7 3,1,1,1,1 DONE lo=0 hi=191 filtered 3686978 matrices 4821867 pairs 632744271 valid 8772 cert 8772 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 0.0160317 nodes 10777424
+N=7 2,2,2,1 DONE lo=0 hi=1035 filtered 0 matrices 28163164 pairs 1479806636 valid 33068 cert 33068 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 0.0180357 nodes 37323045
+N=7 2,2,1,1,1 DONE lo=0 hi=596 filtered 12306357 matrices 57310602 pairs 9230647599 valid 362647 cert 362647 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 0.0131169 nodes 83924235
+N=7 2,1,1,1,1,1 DONE lo=0 hi=196 filtered 56537214 matrices 36345513 pairs 14831371895 valid 1243217 cert 1243217 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 0.00895238 nodes 104438560
+N=7 1,1,1,1,1,1,1 DONE lo=0 hi=60 filtered 239981279 matrices 15572123 pairs 14723606302 valid 2731762 cert 2731762 unres 0 failcand 0 allcert 0 extrachecks 0 minslack 0.00111111 nodes 272070084
+TOTAL N=7 structures_done 15 missing 0 matrices 147471153 pairs 41091521508 valid 4380644 cert 4380644 allcert 0 extrachecks 0 unres 0 failcand 0

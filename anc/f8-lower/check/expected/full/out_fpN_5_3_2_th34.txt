@@ -1,0 +1,16 @@
+PROGRESS (9, 10) {'rows': 6, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0} minmargin 9.00000 elapsed 0
+PROGRESS (9, 12) {'rows': 6, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0} minmargin 9.00000 elapsed 0
+PROGRESS (9, 17) {'rows': 6, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0} minmargin 9.00000 elapsed 0
+PROGRESS (9, 18) {'rows': 6, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0} minmargin 9.00000 elapsed 0
+PROGRESS (9, 20) {'rows': 6, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0} minmargin 9.00000 elapsed 0
+PROGRESS (10, 12) {'rows': 6, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0} minmargin 9.00000 elapsed 0
+PROGRESS (10, 17) {'rows': 6, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0} minmargin 9.00000 elapsed 0
+PROGRESS (10, 18) {'rows': 6, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0} minmargin 9.00000 elapsed 0
+PROGRESS (10, 20) {'rows': 6, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0} minmargin 9.00000 elapsed 0
+PROGRESS (12, 17) {'rows': 6, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0} minmargin 9.00000 elapsed 0
+PROGRESS (12, 18) {'rows': 6, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0} minmargin 9.00000 elapsed 0
+PROGRESS (12, 20) {'rows': 6, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0} minmargin 9.00000 elapsed 0
+PROGRESS (17, 18) {'rows': 6, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0} minmargin 9.00000 elapsed 0
+PROGRESS (17, 20) {'rows': 6, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0} minmargin 9.00000 elapsed 0
+PROGRESS (18, 20) {'rows': 6, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0} minmargin 9.00000 elapsed 0
+DONE N=5 blocks [3, 2] theta 3/4 stats {'rows': 6, 'group': 1, 'MT': 0, 'pairs': 0, 'valid': 0, 'checks': 0, 'passed': 0, 'bad': 0} least margin 9.000000 at None elapsed 0

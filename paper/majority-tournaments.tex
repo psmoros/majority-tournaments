@@ -1,7 +1,5 @@
-% majority_tournaments_v10.tex (v9 in amsart with affiliation under the name, no ORCID line, two figures)
-% was v9 (v8 + fixes from four cold readers; mathematics of the proofs unchanged) (v6 restyled after the Riis-Moros joint paper and the elegance rubric) -- public-facing version of the lane note f3_note_v5.tex (ops session, 2026-11-30).
-% Mathematics unchanged from v5; changes: title, author block, archive paths instead of workspace paths,
-% numbered conditions in Lemma c4h4, symmetric-group notation, credit/AI statement. Not yet approved by the author.
+% majority-tournaments-v0.2.tex -- version 0.2 (review draft, 2 December 2026) of the note; v0.1 is the review draft of
+% 30 November 2026. New in v0.2: Theorems 1.4 and 1.5 and Sections 5-7 (F(8) >= 7 and F(10) >= 8), Table 2, Appendix B.
 \documentclass[11pt]{amsart}
 \usepackage{amssymb,amsmath}
 \usepackage{needspace}
@@ -13,15 +11,17 @@
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[C]{\small Review draft, 30 November 2026}
+\fancyhead[C]{\small Review draft, 2 December 2026 (version 0.2)}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0pt}
 \emergencystretch=3em
-\fancypagestyle{plain}{\fancyhf{}\fancyhead[C]{\small Review draft, 30 November 2026}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[C]{\small Review draft, 2 December 2026 (version 0.2)}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{statementHk}{Statement H$(k,t;c)$}
 \newtheorem*{statementC}{Statement C4$(c)$}
 \newtheorem*{statementH}{Statement H4$(c)$}
 \theoremstyle{definition}
@@ -33,6 +33,13 @@
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\idx}{\mathrm{idx}}
+\newcommand{\PSW}{\mathrm{PS\text{-}W}}
+\newcommand{\FP}{\mathrm{FP}^*}
+\newcommand{\CELL}{\mathrm{CELL}}
+\newcommand{\df}{\operatorname{def}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cA}{\mathcal A}
 \newcommand{\step}[2]{\medskip\noindent\textbf{#1} (\emph{#2}).\ }
 
 \title{Dominating sets in majority tournaments: $5\le F(3)\le 10$ and $F(4)\ge 6$}
@@ -55,8 +62,14 @@ the additive constant from Fidler's recursion. For seven voters it gives $F(4)\l
 $k\ge5$ a smaller bound follows from a remark of Charikar, Ramakrishnan and Wang. The lower bound $F(3)\ge5$ is an
 exhaustive computer check of one explicit election with $800$ candidates. We also show $F(4)\ge6$, where $4$
 followed from earlier work; this proof uses the simplex-net method of Alon et al.\ and rests on $149{,}502{,}716$
-exact rational certificates, each checked by a program. Programs, certificates and commands are in the
-accompanying archive.
+exact rational certificates, each checked by a program.
+
+This version adds two lower bounds for more voters: $F(8)\ge7$ and $F(10)\ge8$, so that $F(k)\ge7$ for every
+$k\ge8$ and $F(k)\ge8$ for every $k\ge10$. The explicit bound published before, $F(k)\ge\lfloor(k+1)/2\rfloor$ by
+Ai and Yi, reaches $7$ at $k=13$ and $8$ at $k=15$. The proofs use the simplex net again, now with a fractional
+bound obtained by averaging and a rounding theorem; the loss of the rounding is controlled by finitely many
+statements about $0/1$ matrices, which are decided exhaustively by programs in exact arithmetic. Programs,
+certificates and commands are in the accompanying archive.
 \end{abstract}
 
 \maketitle
@@ -70,7 +83,7 @@ $v$. A candidate who beats all the others, a Condorcet winner, need not exist. I
 other candidate is beaten by one of them? Alon, Brightwell, Kierstead, Kostochka and Winkler \cite{ABKKW} showed
 that there is, of a size that depends on the number of voters but not on the number of candidates. A Condorcet
 winner is such a set of size one; the question is how far from that an election can be. This note improves the
-known bounds for five and for seven voters.
+known bounds for five and for seven voters, and the explicit lower bounds for $15$ to $27$ voters.
 
 Let $W$ be a finite set and $>_1,\dots,>_{2k-1}$ linear orders on $W$. The \emph{$k$-majority tournament} $T$
 they realise has an arc $u\to v$ iff $|\{i: u>_i v\}|\ge k$. In the words of Fidler \cite{Fidler} (abstract):
@@ -89,7 +102,10 @@ asymmetric bipartite majority tournaments, proved a recursion for one-sided domi
 $F(3)\le 12$ \cite[Corollary~2]{Fidler} and the bounds $F(k)\le 3,12,44,160,587,2177$ for $k=2,\dots,7$
 \cite[Table~1]{Fidler}; he wrote \cite[Section~4, item~2]{Fidler}: ``It is now known that $4\le F(3)\le 12$.''
 Ai and Yi \cite{AiYi} (arXiv preprint, v2) prove $F(k)=\Theta(k\log k)$ and show that $F$ is non-decreasing
-\cite[Section~5]{AiYi}. Charikar, Ramakrishnan and Wang \cite{CRW} study approximately dominating sets in
+\cite[Section~5]{AiYi}; the constants in their theorem are not specified, and the first version of the preprint
+\cite[Corollary~2]{AiYi1} has the explicit bound $F(k)\ge\lfloor(k+1)/2\rfloor$ for $k\ge3$. Lin, Qin, Wang and
+Xia \cite{LQWX} study committees in random elections; the proof of their Lemma~4.6 contains the fractional
+inequality that we use in Section~\ref{sec:method} (Lemma~\ref{lem:borda}(a)). Charikar, Ramakrishnan and Wang \cite{CRW} study approximately dominating sets in
 elections; their Remark~1 gives explicit bounds for small committee sizes, and, applied with $2k-1$ voters, it
 implies explicit upper bounds on $F(k)$ (Remark~\ref{rem:crw}).
 
@@ -110,9 +126,25 @@ Some $4$-majority tournament has no dominating set of size at most $5$. Hence $F
 every $k\ge4$.
 \end{theorem}
 
+\begin{theorem}[Sections~\ref{sec:method}--\ref{sec:finite}; computer-assisted]\label{thm:f8}
+Some $8$-majority tournament has no dominating set of size at most $6$. Hence $F(8)\ge 7$, and $F(k)\ge 7$ for
+every $k\ge8$.
+\end{theorem}
+
+\begin{theorem}[Sections~\ref{sec:method}--\ref{sec:finite}; computer-assisted]\label{thm:f10}
+Some $10$-majority tournament has no dominating set of size at most $7$. Hence $F(10)\ge 8$, and $F(k)\ge 8$ for
+every $k\ge10$.
+\end{theorem}
+
 \begin{corollary}
-$5\le F(3)\le 10$ and $6\le F(4)\le 35$.
+$5\le F(3)\le 10$ and $6\le F(4)\le 35$; moreover $F(k)\ge6$ for $4\le k\le7$, $F(k)\ge7$ for $k=8,9$, and
+$F(k)\ge8$ for every $k\ge10$.
 \end{corollary}
+
+Theorems~\ref{thm:f8} and~\ref{thm:f10} are new in this version of the note. The explicit lower bound published
+before is $F(k)\ge\max\{4,\lfloor(k+1)/2\rfloor\}$ (\cite{ABKKW} with monotonicity, and \cite[Corollary~2]{AiYi1});
+it is smaller than the bounds above for $3\le k\le14$, equal to $8$ for $k=15,16$, and larger from $k=17$ on
+(Table~\ref{tab:lower} in Section~\ref{sec:table}).
 
 \begin{figure}[H]
 \centering
@@ -142,19 +174,31 @@ profile on $800$ candidates in which every four candidates have a common beater 
 beats all four), so that no four candidates dominate; this is checked exhaustively. For $F(4)\ge6$ we follow the proof of $F(3)\ge4$ in \cite{ABKKW} with seven voters: a net of
 the simplex, blown up by the $800$-candidate profile, has a common beater for every five vertices, provided a
 statement about finitely many order types holds; each type is settled by an exact rational certificate.
+For $F(8)\ge7$ and $F(10)\ge8$ the net lives in $15$ and in $19$ coordinates, and a census of order types is out of
+reach. Instead, an averaging argument over Borda scores gives a \emph{fractional} common beater of small cost
+for every $t$ points at once, and a rounding theorem turns it into a genuine one at the price of a bounded loss.
+The loss is governed by a property of finite families of probability vectors that involves neither the number of
+voters nor the order types; we prove the two cases of this property that are needed by an induction that ends
+in finitely many statements about $0/1$ matrices with at most $7$ columns, and programs decide these in exact
+arithmetic. No clones are needed, because the bound holds for all order types.
 
 \needspace{4\baselineskip}
 \medskip\noindent\textbf{By hand and by computer.} Theorem~\ref{thm:upper} has a complete written proof
-(Section~\ref{sec:upper}) and uses no computation. Theorems~\ref{thm:f3} and~\ref{thm:f4} are
-\emph{computer-assisted}: their deductions are written out, and each rests on one finite statement decided by
-programs; Sections~\ref{sec:f3} and~\ref{sec:f4} say what is checked and by which programs.
-Table~\ref{tab:bounds} in Section~\ref{sec:table} collects the bounds.
+(Section~\ref{sec:upper}) and uses no computation. Theorems~\ref{thm:f3}--\ref{thm:f10} are
+\emph{computer-assisted}: their deductions are written out, and each rests on finite statements decided by
+programs (one for each of Theorems~\ref{thm:f3} and~\ref{thm:f4}, three for Theorem~\ref{thm:f8} and four for
+Theorem~\ref{thm:f10}); Sections~\ref{sec:f3}, \ref{sec:f4}, \ref{sec:psw} and~\ref{sec:finite} say what is
+checked and by which programs. Tables~\ref{tab:bounds} and~\ref{tab:lower} in Section~\ref{sec:table} collect the
+bounds.
 
 \needspace{4\baselineskip}
 \medskip\noindent\textbf{Supplementary archive.} Programs, certificates and full proof texts are in the folder
 \path{anc/} of the repository archived with this note; the paths below are relative to it. It holds \path{upper-bound/} (Section~\ref{sec:upper}), \path{f4-lower/}
 (Sections~\ref{sec:f3} and~\ref{sec:f4}), \path{f3-net/} (a second proof of $F(3)\ge5$, not needed here)
-and \path{extras/}. Each of the first three has a file \path{RUN_IT_YOURSELF.md} with the commands.
+and \path{extras/}. Each of the first three has a file \path{RUN_IT_YOURSELF.md} with the commands. The folders
+added with this version, \path{f8-lower/} (Theorem~\ref{thm:f8}) and \path{f10-lower/}
+(Theorem~\ref{thm:f10}), hold the programs in \path{check/}, their expected outputs in \path{check/expected/}, the
+commands in \path{RUN_IT_YOURSELF.md}, and a longer write-up \path{PROOF.md} of the proof with its own numbering.
 
 \section{Upper bound}\label{sec:upper}
 
@@ -614,10 +658,1118 @@ The lower bound $F(4)\ge F(3)\ge4$ follows from \cite{ABKKW} and monotonicity \c
 construction of \cite[Theorem~9]{ABKKW} gives property $S_5$ at $k=45$, far from $k=4$.
 \end{remark}
 
+\section{A criterion for $F(k)\ge t+1$}\label{sec:method}
+
+Sections~\ref{sec:method}--\ref{sec:finite} prove Theorems~\ref{thm:f8} and~\ref{thm:f10}. The method is again the
+simplex net of \cite{ABKKW}, now in $D=2k-1$ coordinates and for sets of $t$ points, with $(k,t)=(8,6)$ and
+$(10,7)$. Two things differ from Section~\ref{sec:f4}. First, the bound on the cost of beating $t$ points is proved
+for \emph{all} order types, with or without a source; so no clones and no product are needed, because a tournament
+with property $S_t$ on at least $t$ vertices has no dominating set of size at most $t$ (Section~\ref{sec:f3}).
+Second, the bound does not come from a census of order types (there are $(t!)^D$ of them). It comes from a
+fractional solution, which exists by an averaging argument (Lemma~\ref{lem:borda}), and from a rounding theorem
+(Theorem~\ref{thm:round}) that turns the fractional solution into an integral one at a bounded loss. The loss is
+controlled by a property $\PSW(t,\delta)$ of finite families of probability vectors, in which neither $k$ nor the
+order types appear. This section shows that $\PSW(t,\delta)$ with $\delta$ small enough implies $F(k)\ge t+1$
+(Theorem~\ref{thm:criterion}). Section~\ref{sec:psw} reduces $\PSW(t,1+\theta)$ to finitely many statements about
+$0/1$ matrices, and Section~\ref{sec:finite} reports the computations that decide these statements for
+$(t,\theta)=(6,3/4)$ and $(7,599/700)$.
+
+Three standard facts about convex sets are used: a point outside a closed convex set can be separated from it
+(Lemma~\ref{lem:sep}), a bounded polyhedron is the convex hull of its vertices (Lemma~\ref{lem:vert}), and a
+dimension count for vertices (Lemma~\ref{lem:relint}). They are stated and proved in Appendix~\ref{app:convex}.
+
+\subsection{Conventions}\label{sec:conv}
+Throughout Sections~\ref{sec:method}--\ref{sec:finite}, $k\ge2$ and $t\ge1$ are integers and $D=2k-1$. Inequalities
+between vectors are coordinatewise, $\one$ is an all-ones vector, and
+$\Delta_n=\{x\in\R^n:x\ge0,\ \sum_ix_i=1\}$. A \emph{type} (of $t$ points in $D$ coordinates) is
+$s=(s_1,\dots,s_D)$, each $s_i$ a linear order of the labels $\{1,\dots,t\}$; $r_{j,i}\in\{1,\dots,t\}$ is the rank
+of the label $j$ in $s_i$, the lowest label having rank $1$. (In Section~\ref{sec:f4} labels and ranks started at
+$0$, and $D$ was $7$.) The \emph{closure} of $s$ is
+\[
+K_s=\{p=(p_1,\dots,p_t):\ p_j\in\Delta_D\text{ for every }j,\text{ and }p_{j,i}\le p_{j',i}\text{ whenever }r_{j,i}<r_{j',i}\},
+\]
+and for $p\in K_s$
+\[
+X(p)=\{x\in\R^D:\ x\ge0\text{ and, for every }j,\ |\{i:x_i\ge p_{j,i}\}|\ge k\}.
+\]
+
+\begin{statementHk}
+For every type $s$ of $t$ points in $D=2k-1$ coordinates and every $p\in K_s$, some $x\in X(p)$ has $\sum_ix_i\le c$.
+\end{statementHk}
+
+\noindent If H$(k,t;c)$ holds and $c\le c'$, then H$(k,t;c')$ holds.
+
+\subsection{Nets in $D$ coordinates}
+The next two lemmas are Lemmas~\ref{lem:net} and~\ref{lem:netprops}(b) with $D$ coordinates in place of $7$ and
+without the hypothesis on sources. A net is written $\cA$ here, because $A$ will denote a matrix. For $0\le c<1$, a
+\emph{$c$-net in $D$ coordinates} is a finite set $\cA\subseteq\Delta_D$ such that every $x\in\R^D$ with $x\ge0$ and
+$\sum_ix_i\le c$ has some $a\in\cA$ with $a_i>x_i$ for all $i$; $\cA$ is \emph{generic} if no two distinct points of
+$\cA$ share a value in any coordinate. For a generic $\cA$, voter $i$ ranks $\cA$ by coordinate $i$ (larger above);
+these are $D$ linear orders, and $T_{\cA}$ is their $k$-majority tournament: $a\to b$ iff $a_i>b_i$ for at least $k$
+coordinates $i$.
+
+\begin{lemma}[net]\label{lem:netD}
+For every $0\le c<1$ there is a generic $c$-net $\cA$ in $D$ coordinates; if $c\ge\frac12$, then $|\cA|\ge D$.
+\end{lemma}
+\begin{proof}
+Choose an integer $n$ with $D/n<1-c$ and put $\eta=(1-c-D/n)/(2D)>0$. Let
+$Y=\{y\in\frac1n\Z^D:y\ge0,\ \sum_iy_i<c+D/n\}$, a finite set, listed as $y^1,\dots,y^M$. For $y\in Y$ put
+$\varepsilon_y=(1-\sum_iy_i)/D>(1-c-D/n)/D=2\eta$ and $a_y=y+\varepsilon_y\one$; then $\sum_i(a_y)_i=1$ and every
+coordinate of $a_y$ is at least $\varepsilon_y>2\eta$. Write $a^m=a_{y^m}$.
+
+\emph{Margin.} For $x\ge0$ with $\sum_ix_i\le c$ let $y_i=\lceil nx_i\rceil/n$. Then $x_i\le y_i<x_i+1/n$, so
+$y\ge0$ and $\sum_iy_i<c+D/n$; thus $y\in Y$, and $(a_y)_i=y_i+\varepsilon_y>x_i+2\eta$ for all $i$.
+
+\emph{Perturbation.} Let $d=(1,\dots,1,-(D-1))$; its coordinates sum to $0$, none of them is $0$, and
+$\max_i|d_i|=D-1$. Put $a^m(\sigma)=a^m+m\sigma d$. For fixed $i$ and $m\ne m'$ the equation
+$a^m_i+m\sigma d_i=a^{m'}_i+m'\sigma d_i$ has exactly one real solution $\sigma$, since the coefficient $(m-m')d_i$
+of $\sigma$ is not $0$; so only finitely many $\sigma$ are excluded. Choose $\sigma\in(0,\eta/((D-1)M))$ not
+excluded. Then $\sum_ia^m(\sigma)_i=1$, and $|m\sigma d_i|\le M\sigma(D-1)<\eta$, so every coordinate of
+$a^m(\sigma)$ exceeds $2\eta-\eta>0$. Hence $\cA=\{a^1(\sigma),\dots,a^M(\sigma)\}\subseteq\Delta_D$; points with
+distinct indices differ in every coordinate, so $\cA$ is generic; and for $x$ as above, with
+$y^m=\lceil nx\rceil/n$, we get $a^m(\sigma)_i>x_i+2\eta-\eta>x_i$ for all $i$. So $\cA$ is a generic $c$-net.
+
+\emph{Size.} Let $c\ge\frac12$. For each coordinate $i$, the vector $x$ with $x_i=c$ and zeros elsewhere gives a
+point $a^{(i)}\in\cA$ with $a^{(i)}_i>c\ge\frac12$; its other coordinates are below $\frac12$, as the coordinates sum
+to $1$. For $i\ne i'$, $a^{(i')}_{i'}>\frac12>a^{(i)}_{i'}$, so the $D$ points $a^{(1)},\dots,a^{(D)}$ are distinct.
+\end{proof}
+
+\begin{lemma}[net lemma]\label{lem:netlemma}
+Let $\cA$ be a generic $c$-net in $D$ coordinates and assume H$(k,t;c)$. Then every $t$-subset $P$ of $\cA$ has a
+common beater in $T_{\cA}$: some $z\in\cA\setminus P$ with $z\to a$ for every $a\in P$.
+\end{lemma}
+\begin{proof}
+Write $P=\{a_1,\dots,a_t\}$ and $p=(a_1,\dots,a_t)$, and let $s$ be the type whose order $s_i$ lists the labels by
+increasing value of coordinate $i$; these orders are strict because $\cA$ is generic. Then $p\in K_s$. By
+H$(k,t;c)$ there is $x\in X(p)$ with $\sum_ix_i\le c$, and the net gives $z\in\cA$ with $z_i>x_i$ for all $i$. For
+each $j$ the set $\{i:x_i\ge a_{j,i}\}$ has at least $k$ elements, and on it $z_i>x_i\ge a_{j,i}$. So $z$ is above
+$a_j$ in at least $k$ of the $D$ orders: $z\to a_j$, and in particular $z\ne a_j$.
+\end{proof}
+
+\begin{proposition}\label{prop:HtoF}
+Let $t\le D$ and suppose that H$(k,t;c)$ holds for some $c<1$. Then some $k$-majority tournament has property $S_t$
+and at least $t$ vertices. Hence it has no dominating set of size at most $t$, $F(k)\ge t+1$, and $F(k')\ge t+1$
+for every $k'\ge k$.
+\end{proposition}
+\begin{proof}
+Put $c'=\max(c,\frac12)<1$; H$(k,t;c')$ holds. Lemma~\ref{lem:netD} gives a generic $c'$-net $\cA$ in $D$
+coordinates with $|\cA|\ge D\ge t$, and by Lemma~\ref{lem:netlemma} the tournament $T_{\cA}$ has $S_t$. It is
+realised by $D=2k-1$ linear orders, so it is a $k$-majority tournament, and $\gamma(T_{\cA})\ge t+1$ by the remark
+at the beginning of Section~\ref{sec:f3}. For $k'>k$ append $k'-k$ pairs (order, reverse) \cite[Section~5]{AiYi}.
+\end{proof}
+
+\subsection{The fractional bound}
+For a type $s$ let $A=A(s)$ be the $t\times t$ matrix with
+\[
+A_{j,j'}=|\{i:\ r_{j',i}\ge r_{j,i}\}|,
+\]
+the number of coordinates in which $j'$ is weakly above $j$. Let $B_j=\sum_ir_{j,i}$ be the \emph{Borda score} of
+$j$, and put
+\[
+V=\frac{D(t+1)}{2t}.
+\]
+
+\begin{lemma}\label{lem:A}
+For every type $s$: \textup{(i)} $A_{j,j}=D$; \textup{(ii)} $A_{j,j'}+A_{j',j}=D$ for $j\ne j'$; \textup{(iii)}
+$\sum_jA_{j,j'}=B_{j'}$ for every $j'$; \textup{(iv)} $\sum_jB_j=Dt(t+1)/2$; \textup{(v)} for $y\in\R^t$ with
+$\one^{\top}y=1$ we have $y^{\top}Ay=\frac D2(1+|y|^2)\ge V$, with equality only if $y=\frac1t\one$.
+\end{lemma}
+\begin{proof}
+(i) is clear. (ii) For $j\ne j'$ and each $i$ exactly one of $r_{j',i}>r_{j,i}$, $r_{j,i}>r_{j',i}$ holds, so each
+coordinate is counted in exactly one of $A_{j,j'}$, $A_{j',j}$. (iii) $\sum_jA_{j,j'}=\sum_i|\{j:r_{j,i}\le
+r_{j',i}\}|=\sum_ir_{j',i}$, because the ranks in coordinate $i$ are $1,\dots,t$, each taken once. (iv) Each
+coordinate contributes $1+\dots+t$. (v) By (i) and (ii), $A+A^{\top}=D(J+I)$ with $J$ the all-ones matrix, so
+$y^{\top}Ay=\frac12y^{\top}(A+A^{\top})y=\frac D2((\one^{\top}y)^2+|y|^2)=\frac D2(1+|y|^2)$. Further
+$0\le\sum_j(y_j-\frac1t)^2=|y|^2-\frac1t$, with equality only if $y=\frac1t\one$; and $\frac D2(1+\frac1t)=V$.
+\end{proof}
+
+\begin{lemma}[Borda bound]\label{lem:borda}
+Let $s$ be a type of $t$ points in $D$ coordinates and $A=A(s)$.
+\begin{enumerate}
+\item[\textup{(a)}] There is $x\in\Delta_t$ with $Ax\ge V\one$.
+\item[\textup{(b)}] If $D(t+1)$ is odd, there is $x\in\Delta_t$ with $\min_j(Ax)_j>V$.
+\end{enumerate}
+\end{lemma}
+
+Part (a) says that the linear programme $\min\{\one^{\top}u:u\ge0,\ Au\ge k\one\}$ has value at most
+$k/V=2tk/(D(t+1))$ (take $u=(k/V)x$; conversely a feasible $u$ with $\one^{\top}u\le k/V$ gives
+$x=u/\one^{\top}u$). In this form the inequality is due to Lin, Qin, Wang and Xia \cite[proof of Lemma~4.6]{LQWX},
+who prove it with the same matrix and the minimax theorem. We give a proof from Lemma~\ref{lem:sep}, because part
+(b), which is needed for Theorem~\ref{thm:f8}, uses the same argument.
+
+\begin{proof}
+Let $C=\{Ax-z:\ x\in\Delta_t,\ z\in\R^t,\ z\ge0\}$; it is nonempty, convex and closed (Lemma~\ref{lem:closed}(ii)).
+For a real number $v$, some $x\in\Delta_t$ has $Ax\ge v\one$ if and only if $v\one\in C$.
+
+\emph{Claim.} If $v\one\notin C$, then some $y\in\Delta_t$ has $(A^{\top}y)_{j'}<v$ for every $j'$. Indeed,
+Lemma~\ref{lem:sep} gives $a\in\R^t$ with $a\cdot(v\one)>\sup_{w\in C}a\cdot w$. If some $a_j$ were negative, then for a fixed
+$x\in\Delta_t$ the points $w=Ax-\lambda e_j$ of $C$ ($e_j$ the $j$-th unit vector, $\lambda\ge0$) would have
+$a\cdot w=a\cdot Ax-\lambda a_j\to+\infty$; so $a\ge0$. Also $a\ne0$, since $0>0$ is false. Put
+$y=a/(\one^{\top}a)\in\Delta_t$. Dividing by $\one^{\top}a>0$ gives $v>y^{\top}Ax$ for every $x\in\Delta_t$, and
+$x=e_{j'}$ gives the claim.
+
+(a) Suppose $V\one\notin C$ and let $y$ be as in the claim with $v=V$. Then
+$y^{\top}Ay=\sum_{j'}(A^{\top}y)_{j'}\,y_{j'}<V$, as $y\ge0$ and $\one^{\top}y=1$. This contradicts
+Lemma~\ref{lem:A}(v).
+
+(b) The function $x\mapsto\min_j(Ax)_j$ is continuous on the closed and bounded set $\Delta_t$, so it attains its
+maximum $V^*$ at some $x^*$, and $V^*\ge V$ by (a). Suppose $V^*=V$. Then for every integer $n\ge1$ the point
+$(V+\frac1n)\one$ is not in $C$, and the claim gives $y^{(n)}\in\Delta_t$ with $(A^{\top}y^{(n)})_{j'}<V+\frac1n$
+for every $j'$. A subsequence of $(y^{(n)})$ converges to some $y\in\Delta_t$ (Bolzano--Weierstrass; $\Delta_t$ is
+closed and bounded), and $(A^{\top}y)_{j'}\le V$ for every $j'$. Hence
+$y^{\top}Ay=\sum_{j'}(A^{\top}y)_{j'}\,y_{j'}\le V$, and by Lemma~\ref{lem:A}(v) equality holds and $y=\frac1t\one$.
+Then $(A^{\top}y)_{j'}=B_{j'}/t\le V$ for every $j'$ by Lemma~\ref{lem:A}(iii), while
+$\sum_{j'}B_{j'}/t=D(t+1)/2=tV$ by Lemma~\ref{lem:A}(iv). So $B_{j'}/t=V$, that is, $B_{j'}=D(t+1)/2$, for every
+$j'$. Borda scores are integers and $D(t+1)$ is odd: a contradiction. So $V^*>V$, and $x=x^*$ will do.
+\end{proof}
+
+\begin{remark}[the parity condition]\label{rem:balanced}
+Part (b) can fail when $D(t+1)$ is even. If every Borda score of $s$ equals $D(t+1)/2$, then for every
+$x\in\Delta_t$, by Lemma~\ref{lem:A}(iii), $\sum_j(Ax)_j=\sum_{j'}B_{j'}x_{j'}=D(t+1)/2=tV$, so $\min_j(Ax)_j\le V$.
+Such types exist for $(k,t)=(10,7)$, where $D(t+1)=152$: take three orders in which the points $1,\dots,7$ have the
+ranks $(1,2,3,4,5,6,7)$, $(4,5,6,7,1,2,3)$ and $(7,5,3,1,6,4,2)$, so that every point has rank sum $12$, and eight
+pairs of an order and its reverse, each pair giving rank sum $8$ to every point; every Borda score is then
+$12+64=76$. This is why Theorem~\ref{thm:criterion} below has two cases.
+\end{remark}
+
+\subsection{The rounding theorem}\label{sec:round}
+A \emph{selection} is $J=(J_1,\dots,J_D)$ with $J_i\in\{1,\dots,t\}$ or $J_i=\ast$ (``none''). It is
+\emph{admissible} (for the type $s$) if for every label $j$ there are at least $k$ coordinates $i$ with $J_i\ne\ast$
+and $r_{J_i,i}\ge r_{j,i}$.
+
+\medskip\noindent\emph{Families, outcomes, cut sets, deficits.} A \emph{family} is $(v_i)_{i\in I}$, where $I$ is a
+finite index set and each $v_i$ is a probability vector on a finite set of $n_i\ge2$ real numbers, its
+\emph{levels} $a_{i,1}<\dots<a_{i,n_i}$, with weights $w_{i,m}=v_i(a_{i,m})>0$. Put
+\[
+h_{i,m}=\sum_{m'\ge m}w_{i,m'}\quad(1\le m\le n_i+1),\qquad\ell_{i,m}=1-h_{i,m}=\sum_{m'<m}w_{i,m'},
+\]
+so that $1=h_{i,1}>h_{i,2}>\dots>h_{i,n_i}>h_{i,n_i+1}=0$. The \emph{pseudo-items} of $i$ are the pairs $(i,m)$ with
+$2\le m\le n_i$; the family has $N=\sum_{i\in I}(n_i-1)$ pseudo-items. An \emph{outcome} is
+$\omega=(\omega_i)_{i\in I}$ with $1\le\omega_i\le n_i$; it stands for the choice of the level $a_{i,\omega_i}$ for
+every $i$. A \emph{cut set} is a set $G$ of pseudo-items that contains at most one pseudo-item $(i,m)$ for each
+$i$. The \emph{deficit} of a cut set $G$ at an outcome $\omega$ is
+\[
+\df_G(\omega)=\sum_{(i,m)\in G}\bigl(h_{i,m}-\one[\omega_i\ge m]\bigr),
+\]
+with $\df_\emptyset=0$. Here $h_{i,m}$ is the probability, under $v_i$, of a level of index at least $m$; so the
+deficit is the expected number of thresholds $(i,m)\in G$ that are reached, minus the number reached by $\omega$.
+
+\begin{definition}[$\PSW(t,\delta)$]\label{def:psw}
+Let $t\ge1$ be an integer and $\delta\ge0$. $\PSW(t,\delta)$ is the statement: for every family with $N\le t$
+pseudo-items and every $t$ cut sets $G_1,\dots,G_t$ of it (not necessarily distinct, possibly empty) there is a
+finitely supported probability law on outcomes $\omega$ with
+\[
+\Pr[\omega_i=m]=w_{i,m}\quad\text{for all }i\in I,\ 1\le m\le n_i,
+\]
+such that $\df_{G_j}(\omega)\le\delta$ for $j=1,\dots,t$ and every $\omega$ in its support. (For $I=\emptyset$ the law
+is the empty outcome.)
+\end{definition}
+
+\begin{theorem}[rounding]\label{thm:round}
+Let $s$ be a type of $t$ points in $D$ coordinates and $A=A(s)$. Let $\delta\ge0$ be such that $\PSW(t,\delta)$
+holds, let $\kappa>k-1+\delta$, and let $u\in\R^t$ with $u\ge0$, $\sum_ju_j\le1$ and $Au\ge\kappa\one$. Then there is
+a finitely supported probability law on admissible selections $J$ with $\Pr[J_i=j]=u_j$ for every coordinate $i$ and
+every label $j$. Consequently, for every $p\in K_s$ the set $X(p)$ contains a vector of coordinate sum at most
+$\sum_ju_j$.
+\end{theorem}
+
+\noindent\emph{Idea.} The vector $u$ is a fractional selection in which every coordinate chooses label $j$ with
+probability $u_j$. Among the fractional selections that give every label the same expected support, the extreme
+ones are integral in all but a few coordinates (at most $t$ pseudo-items in all). In those coordinates a law
+supplied by $\PSW(t,\delta)$ chooses levels so that no label loses more than $\delta$; and a support that
+exceeds $k-1$ and is an integer is at least $k$. Choosing a random selection with prescribed marginals follows
+\cite[proof of Lemma~4.6]{LQWX}, where the coordinates are independent and a concentration bound controls the loss;
+here the law is dependent and the loss is bounded for every outcome.
+
+\begin{proof}
+\emph{(a) Encoding.} A \emph{fractional selection} is $\xi=(\xi_1,\dots,\xi_D)$, each $\xi_i$ a probability vector
+on the levels $\{0,1,\dots,t\}$; level $0$ stands for $\ast$ and level $q\ge1$ for the label of rank $q$ in $s_i$.
+Let $\Xi$ be the set of fractional selections, a product of $D$ simplices. For a label $j$ put
+\[
+S_j(\xi)=\sum_{i=1}^D\xi_i(\{\text{levels}\ge r_{j,i}\}),
+\]
+a linear function of $\xi$. A selection $J$ is the fractional selection with all weight of $\xi_i$ on one level,
+and then $S_j(J)$ is the number of coordinates $i$ with $J_i\ne\ast$ and $r_{J_i,i}\ge r_{j,i}$ (level $0$ is never
+counted, as $r_{j,i}\ge1$). So $J$ is admissible iff $S_j(J)\ge k$ for every $j$.
+
+Let $\xi^0$ be the fractional selection in which, for every $i$, $\xi^0_i$ has weight $1-\sum_ju_j$ at level $0$
+and weight $u_j$ at the level $r_{j,i}$ of each label $j$. Then
+\[
+S_j(\xi^0)=\sum_i\ \sum_{j':\,r_{j',i}\ge r_{j,i}}u_{j'}=\sum_{j'}A_{j,j'}u_{j'}=(Au)_j\ge\kappa .
+\]
+
+\emph{(b) A polytope.} Let $Q=\{\xi\in\Xi:\ S_j(\xi)=S_j(\xi^0)\text{ for }j=1,\dots,t\}$. It is bounded, it is
+defined by finitely many linear equations and inequalities, and it contains $\xi^0$. By Lemma~\ref{lem:vert},
+$\xi^0=\sum_v\alpha_vv$ is a convex combination of finitely many vertices $v$ of $Q$.
+
+\emph{(c) Vertices are almost integral.} Let $v$ be a vertex of $Q$ and $n_i=|\mathrm{supp}\,v_i|$. Then
+$\sum_i(n_i-1)\le t$. Indeed, apply Lemma~\ref{lem:relint} to the product of the simplices on the sets
+$\mathrm{supp}\,v_i$, the point $v$ and the $t$ equations $S_j(\xi)=S_j(\xi^0)$: the points of this product that
+satisfy the equations lie in $Q$, so if $\sum_i(n_i-1)>t$, then $v$ is the midpoint of two distinct points of $Q$.
+
+\emph{(d) Rounding a vertex $v$.} Let $I=\{i:n_i\ge2\}$. If $I=\emptyset$, then $v$ is a selection with
+$S_j(v)=S_j(\xi^0)\ge\kappa>k-1$ for every $j$; as $S_j(v)$ is an integer, $S_j(v)\ge k$, and $v$ is admissible.
+Otherwise proceed as follows.
+
+\emph{(d1)} For $i\in I$ list $\mathrm{supp}\,v_i$, a set of levels in $\{0,\dots,t\}$, as
+$a_{i,1}<\dots<a_{i,n_i}$, with weights $w_{i,m}=v_i(a_{i,m})>0$. Then $(v_i)_{i\in I}$ is a family, and it has
+$N=\sum_{i\in I}(n_i-1)\le t$ pseudo-items by (c). For a label $j$ let $G_j$ be the set of the pairs $(i,m_j(i))$
+over those $i\in I$ with $a_{i,1}<r_{j,i}\le a_{i,n_i}$, where $m_j(i)=\min\{m:a_{i,m}\ge r_{j,i}\}$. Then
+$2\le m_j(i)\le n_i$, so $G_j$ is a set of pseudo-items with at most one for each $i$: a cut set.
+
+\emph{(d2)} For an outcome $\omega$ let $\hat\xi(\omega)$ be the selection with level $a_{i,\omega_i}$ in each
+coordinate $i\in I$ and the unique level of $v_i$ in each coordinate $i\notin I$. Then, for every label $j$,
+\begin{equation}\label{eq:deficit}
+S_j(\hat\xi(\omega))=S_j(v)-\df_{G_j}(\omega).
+\end{equation}
+Indeed, $S_j(\hat\xi(\omega))-S_j(v)=\sum_{i\in I}\bigl(\one[a_{i,\omega_i}\ge r_{j,i}]-v_i(\{\text{levels}\ge
+r_{j,i}\})\bigr)$, as the coordinates outside $I$ agree. Fix $i\in I$. If $r_{j,i}\le a_{i,1}$, both terms are $1$.
+If $r_{j,i}>a_{i,n_i}$, both terms are $0$. Otherwise $m=m_j(i)$ satisfies $a_{i,m-1}<r_{j,i}\le a_{i,m}$, so
+$a_{i,\omega_i}\ge r_{j,i}$ iff $\omega_i\ge m$, and $v_i(\{\text{levels}\ge r_{j,i}\})=h_{i,m}$; the term is
+$\one[\omega_i\ge m]-h_{i,m}$, which is minus the summand of $\df_{G_j}(\omega)$ at $(i,m)\in G_j$. The third case
+occurs exactly for the $i$ that contribute a pair to $G_j$.
+
+\emph{(d3)} $\PSW(t,\delta)$, applied to the family $(v_i)_{i\in I}$ and the cut sets $G_1,\dots,G_t$, gives a
+finitely supported law of outcomes $\omega$ with $\Pr[\omega_i=m]=w_{i,m}$ and $\df_{G_j}(\omega)\le\delta$ for every
+$j$ on its support. For such $\omega$, by \eqref{eq:deficit} and $S_j(v)=S_j(\xi^0)\ge\kappa$,
+\[
+S_j(\hat\xi(\omega))\ge\kappa-\delta>k-1\qquad\text{for every }j;
+\]
+the left side is an integer, so it is at least $k$, and $\hat\xi(\omega)$ is an admissible selection. Under this
+law, coordinate $i\in I$ of $\hat\xi(\omega)$ is at level $a_{i,m}$ with probability $w_{i,m}=v_i(a_{i,m})$, and
+the coordinates outside $I$ are fixed at the unique level of $v_i$. So every coordinate $i$ of $\hat\xi(\omega)$ has
+the law $v_i$.
+
+\emph{(e) Mixing.} Choose the vertex $v$ with probability $\alpha_v$ and round it as in (d). The result is a
+finitely supported law on admissible selections in which coordinate $i$ has the law $\sum_v\alpha_vv_i=\xi^0_i$;
+that is, $\Pr[J_i=j]=\xi^0_i(\text{level }r_{j,i})=u_j$.
+
+\emph{(f) Vectors of $X(p)$.} Let $p\in K_s$. For a selection $J$ put $x_i=p_{J_i,i}$, and $x_i=0$ if $J_i=\ast$.
+If $J$ is admissible, then for each $j$ and each of the at least $k$ coordinates $i$ with $J_i\ne\ast$ and
+$r_{J_i,i}\ge r_{j,i}$ we have $J_i=j$ or $r_{J_i,i}>r_{j,i}$, and in both cases $x_i=p_{J_i,i}\ge p_{j,i}$ by the
+definition of $K_s$; also $x\ge0$. So $x\in X(p)$. Under the law of (e),
+\[
+\mathbb E\Bigl[\sum_ix_i\Bigr]=\sum_i\sum_j\Pr[J_i=j]\,p_{j,i}=\sum_ju_j\sum_ip_{j,i}=\sum_ju_j ,
+\]
+as each $p_j$ lies in $\Delta_D$. A finitely supported law has an outcome that is at most its mean.
+\end{proof}
+
+\subsection{The criterion}
+
+\begin{theorem}[criterion]\label{thm:criterion}
+Let $k\ge2$, $D=2k-1$, $1\le t\le D$ and $V=D(t+1)/(2t)$. Let $\delta\ge0$ be such that $\PSW(t,\delta)$ holds, and
+assume that
+\begin{enumerate}
+\item[\textup{(i)}] $k-1+\delta<V$, or
+\item[\textup{(ii)}] $k-1+\delta=V$ and $D(t+1)$ is odd.
+\end{enumerate}
+Then H$(k,t;\beta)$ holds for some $\beta<1$; in case \textup{(i)} one can take $\beta=(k-1+\delta+V)/(2V)$.
+Consequently some $k$-majority tournament has no dominating set of size at most $t$, and $F(k')\ge t+1$ for every
+$k'\ge k$.
+\end{theorem}
+\begin{proof}
+(i) Put $\kappa=(k-1+\delta+V)/2$, so $k-1+\delta<\kappa<V$. Let $s$ be a type. Lemma~\ref{lem:borda}(a) gives
+$x\in\Delta_t$ with $Ax\ge V\one$; put $u=(\kappa/V)x$. Then $u\ge0$, $Au\ge\kappa\one$ and $\sum_ju_j=\kappa/V<1$.
+By Theorem~\ref{thm:round}, for every $p\in K_s$ the set $X(p)$ contains a vector of coordinate sum at most
+$\beta:=\kappa/V$.
+
+(ii) For each type $s$, Lemma~\ref{lem:borda}(b) gives $x_s\in\Delta_t$ with $V_s:=\min_j(A(s)x_s)_j>V$. There are
+finitely many types, so $V':=\min_sV_s>V$. Put $\kappa=(V+V')/2$, so $\kappa>V=k-1+\delta$ and $\kappa<V'$. For a
+type $s$ put $u=(\kappa/V_s)x_s$. Then $u\ge0$, $A(s)u\ge\kappa\one$ and $\sum_ju_j=\kappa/V_s\le\kappa/V'<1$. By
+Theorem~\ref{thm:round}, $X(p)$ contains a vector of coordinate sum at most $\beta:=\kappa/V'$ for every $p\in K_s$.
+
+In both cases H$(k,t;\beta)$ holds with $\beta<1$, and Proposition~\ref{prop:HtoF} gives the rest.
+\end{proof}
+
+Since $V-(k-1)=(2k+t-1)/(2t)$, the hypothesis reads $\delta\le(2k+t-1)/(2t)$, with strict inequality unless
+$D(t+1)$ is odd. For $(k,t)=(8,6)$ the threshold is $7/4$ and $D(t+1)=105$ is odd; for $(k,t)=(10,7)$ it is
+$13/7$ and $D(t+1)=152$ is even. In case (ii) the constant $\beta$ is not computed, since $V'$ is a minimum over
+all types. In neither case is the tournament explicit: the size of the net of Lemma~\ref{lem:netD} is not bounded
+here.
+
+\section{The property $\PSW$: reduction to finite statements}\label{sec:psw}
+
+This section proves $\PSW(t,1+\theta)$ from finitely many statements. The steps are: a description of deficits by
+\emph{lost sets} (Lemma~\ref{lem:loss}); a simpler property $W(t,\tau)$, which bounds all deficits by one
+potential and follows from an elementary inequality $C(t,\tau)$ (Lemma~\ref{lem:W}); the case $C(4,43/25)$, which is
+decided by a program (Proposition~\ref{prop:C4}) and serves families with at most four pseudo-items; and, for more
+pseudo-items, an induction over polytopes (Lemma~\ref{lem:ind}) whose remaining cases are the statements
+$\FP_t(N,\theta)$ of Definition~\ref{def:fp}, one for each $N$ with $5\le N\le t$.
+
+The notation for families is that of Section~\ref{sec:round}; in this section $t\ge1$ is any integer and $k$ plays
+no role.
+
+\subsection{Lost sets}
+For a family $(v_i)_{i\in I}$ and an outcome $\omega$ let
+\[
+\Lambda(\omega)=\{(i,m):\ i\in I,\ \omega_i<m\le n_i\}
+\]
+be the set of pseudo-items \emph{lost} by $\omega$ (the thresholds that $\omega$ does not reach). For a set $G$ of
+pseudo-items write $\ell(G)=\sum_{(i,m)\in G}\ell_{i,m}$. Let
+\[
+\Phi(\omega)=\sum_{i\in I}h_{i,\omega_i+1}
+\]
+be the \emph{potential} of $\omega$; it is the total weight $\sum_{(i,m)\in\Lambda(\omega)}w_{i,m}$ of the lost
+pseudo-items.
+
+\begin{lemma}[loss form]\label{lem:loss}
+For a family, an outcome $\omega$ and a cut set $G$:
+\begin{enumerate}
+\item[\textup{(a)}] $\df_G(\omega)=|\Lambda(\omega)\cap G|-\ell(G)$.
+\item[\textup{(b)}] The sets $\Lambda(\omega)$ are exactly the sets of the form
+$\bigcup_{i\in I}\{(i,m):b_i\le m\le n_i\}$ with $2\le b_i\le n_i+1$ for every $i$ (a top segment of the pseudo-items
+of each $i$, possibly empty); and $\Lambda(\omega)$ determines $\omega$ $(\omega_i=b_i-1)$.
+\item[\textup{(c)}] A finitely supported law of outcomes has $\Pr[\omega_i=m]=w_{i,m}$ for all $i$ and $m$ if and
+only if $\Pr[(i,m)\in\Lambda(\omega)]=\ell_{i,m}$ for every pseudo-item $(i,m)$.
+\item[\textup{(d)}] $\df_G(\omega)\le\Phi(\omega)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) $h_{i,m}-\one[\omega_i\ge m]=(1-\ell_{i,m})-(1-\one[m>\omega_i])=\one[(i,m)\in\Lambda(\omega)]-\ell_{i,m}$; sum over
+$G$. (b) $\{m:\omega_i<m\le n_i\}=\{m:\omega_i+1\le m\le n_i\}$ with $2\le\omega_i+1\le n_i+1$, and every
+$b_i\in\{2,\dots,n_i+1\}$ arises from $\omega_i=b_i-1$. (c) $\Pr[(i,m)\in\Lambda(\omega)]=\Pr[\omega_i\le m-1]$; the
+numbers $\Pr[\omega_i\le m']$ for $1\le m'\le n_i-1$ determine the law of $\omega_i$, and
+$\ell_{i,m}=\sum_{m'\le m-1}w_{i,m'}$. (d) By (a), $\df_G(\omega)=\sum_{(i,m)\in G}(\one[(i,m)\in\Lambda(\omega)]-\ell_{i,m})$.
+A term with $(i,m)$ lost has $m\ge\omega_i+1$ and equals $1-\ell_{i,m}=h_{i,m}\le h_{i,\omega_i+1}$; a term with
+$(i,m)$ not lost is $-\ell_{i,m}\le0\le h_{i,\omega_i+1}$. As $G$ has at most one pseudo-item for each $i$, and
+every $h_{i,\omega_i+1}\ge0$, the sum is at most $\Phi(\omega)$.
+\end{proof}
+
+\subsection{The property $W$ and the inequality $C$}
+
+\begin{definition}[$W(t,\tau)$]
+Let $t\ge1$ and $\tau\ge0$. $W(t,\tau)$ is the statement: for every family with $N\le t$ pseudo-items there is a
+finitely supported probability law on outcomes $\omega$ with $\Pr[\omega_i=m]=w_{i,m}$ for all $i$ and $m$, such
+that $\Phi(\omega)\le\tau$ for every $\omega$ in its support.
+\end{definition}
+
+\noindent By Lemma~\ref{lem:loss}(d), on the support of such a law $\df_G(\omega)\le\tau$ for \emph{every} cut set
+$G$ at once. In particular $W(t,\tau)$ implies $\PSW(t,\tau)$.
+
+For integers $N\ge1$ and $1\le q\le N$ and real $g$ put
+\[
+e(N,q,g)=\begin{cases}\dfrac{N}{2(N+1)}, & g<\dfrac{q}{N+1},\\[3mm]
+\dfrac12\Bigl(1-\dfrac{g^2}{q}-\dfrac{(1-g)^2}{N+1-q}\Bigr), & g\ge\dfrac{q}{N+1},\end{cases}
+\qquad E^*(N,g)=\max_{1\le q\le N}e(N,q,g).
+\]
+\textbf{Inequality $C(t,\tau)$.} For every $g\in[0,1)$, every integer $N_I\ge1$ and every nonempty finite multiset
+$(N_j)$ of positive integers with $N_I+\sum_jN_j\le t$,
+\[
+\frac{(\tau-g)^2}{N_I}>\sum_jE^*(N_j,g).
+\]
+
+\begin{lemma}\label{lem:W}
+If $\tau\ge1$ and $C(t,\tau)$ holds, then $W(t,\tau)$ holds.
+\end{lemma}
+
+\noindent\emph{Idea.} By separation, the law exists if a weighted covering problem can always be solved by a single
+outcome of potential at most $\tau$. A greedy choice of the pseudo-items of largest density (cost per weight) under
+the capacity $\tau$ solves it, provided that at every stage the weight taken so far dominates a quadratic
+quantity; the inequality $C(t,\tau)$ is exactly what this needs.
+
+\begin{proof}
+Fix a family with $N\le t$ pseudo-items. Give the pseudo-item $(i,m)$ the weight $w_{i,m}$; then $\Phi(\omega)$ is
+the total weight of $\Lambda(\omega)$. Let $\mathcal S$ be the set of outcomes $\omega$ with $\Phi(\omega)\le\tau$. It
+is nonempty ($\omega_i=n_i$ for all $i$ gives $\Phi=0$), and it is closed under raising: if $\omega\in\mathcal S$
+and $\omega'_i\ge\omega_i$ for all $i$, then $\omega'\in\mathcal S$, because $h_{i,m}$ is non-increasing in $m$.
+
+\step{M1}{reduction to a covering condition} For an outcome $\omega$ let $\chi(\omega)$ be the $0/1$ vector with
+entries $\chi(\omega)_{i,m}=\one[\omega_i=m]$ ($i\in I$, $1\le m\le n_i$), and let $w=(w_{i,m})$. A law on
+$\mathcal S$ with the required marginals exists iff $w\in\conv\{\chi(\omega):\omega\in\mathcal S\}$. This set is
+nonempty, closed and convex (Lemma~\ref{lem:closed}(i)), so by Lemma~\ref{lem:sep}, if $w$ were not in it there
+would be a vector $\zeta$ with $\zeta\cdot w>\max_{\omega\in\mathcal S}\zeta\cdot\chi(\omega)
+=\max_{\omega\in\mathcal S}\sum_i\zeta_{i,\omega_i}$. So it suffices to show
+\[
+\zeta\cdot w\le\max_{\omega\in\mathcal S}\sum_i\zeta_{i,\omega_i}\qquad\text{for every real }\zeta=(\zeta_{i,m}).
+\]
+Given $\zeta$, let $\zeta'_{i,m}=\max_{m'\ge m}\zeta_{i,m'}$. Then $\zeta'\ge\zeta$, so $\zeta'\cdot w\ge\zeta\cdot
+w$. For $\omega\in\mathcal S$ choose $\omega'_i\in\{\omega_i,\dots,n_i\}$ with
+$\zeta_{i,\omega'_i}=\zeta'_{i,\omega_i}$; then $\omega'\in\mathcal S$ and
+$\sum_i\zeta'_{i,\omega_i}=\sum_i\zeta_{i,\omega'_i}$. Hence
+$\max_{\mathcal S}\sum_i\zeta'_{i,\omega_i}\le\max_{\mathcal S}\sum_i\zeta_{i,\omega_i}$, and it suffices to prove
+the inequality for $\zeta'$, which is non-increasing in $m$. Put $\gamma_{i,m}=\zeta'_{i,m-1}-\zeta'_{i,m}\ge0$ for
+$2\le m\le n_i$. Then $\zeta'_{i,m}=\zeta'_{i,n_i}+\sum_{m'>m}\gamma_{i,m'}$, so
+\begin{align*}
+\zeta'\cdot w&=\sum_i\zeta'_{i,n_i}+\sum_{(i,m)}\gamma_{i,m}\sum_{m'<m}w_{i,m'}
+=\sum_i\zeta'_{i,n_i}+\sum_{(i,m)}\gamma_{i,m}\ell_{i,m},\\
+\sum_i\zeta'_{i,\omega_i}&=\sum_i\zeta'_{i,n_i}+\sum_{(i,m)\in\Lambda(\omega)}\gamma_{i,m},
+\end{align*}
+the sums over $(i,m)$ running over the pseudo-items. So it suffices to show:
+\begin{quote}
+$(*)$ for every $\gamma=(\gamma_{i,m})\ge0$ on the pseudo-items there is $\omega\in\mathcal S$ with
+\[
+\mathrm{gain}(\omega):=\sum_{(i,m)\in\Lambda(\omega)}\gamma_{i,m}\ \ge\ \mathrm{target}:=\sum_{(i,m)}\gamma_{i,m}\ell_{i,m}.
+\]
+\end{quote}
+
+\step{M2}{groups} Fix $\gamma\ge0$. For each $i\in I$ list the pseudo-items of $i$ from the top:
+$(i,n_i),(i,n_i-1),\dots,(i,2)$. A \emph{top segment} of a list is a nonempty initial part of it. For a nonempty
+set $\pi$ of pseudo-items of one $i$ put
+\[
+W_\pi=\sum_{(i,m)\in\pi}w_{i,m}>0,\qquad\gamma_\pi=\sum_{(i,m)\in\pi}\gamma_{i,m},\qquad\rho(\pi)=\gamma_\pi/W_\pi
+\]
+(the \emph{density} of $\pi$). Split the list of $i$ into \emph{groups} greedily: the first group is the longest
+among those top segments of the list that have the largest density; remove it and repeat with the rest of the
+list. Then:
+\begin{enumerate}
+\item[(G1)] every top segment $\pi'$ of a group $\pi$ has $\rho(\pi')\le\rho(\pi)$, because $\pi'$ was a top segment
+of the list that remained when $\pi$ was chosen;
+\item[(G2)] the density strictly decreases from each group $\pi$ to the next group $\pi'$ below it: otherwise
+$\pi\cup\pi'$ would be a top segment of the list that remained when $\pi$ was chosen, and its density, a weighted
+average of $\rho(\pi)$ and $\rho(\pi')\ge\rho(\pi)$, would be larger than $\rho(\pi)$, or equal to it with
+$\pi\cup\pi'$ longer than $\pi$; both contradict the choice of $\pi$.
+\end{enumerate}
+\emph{Bound for the target.} For a group $\pi$ of $i$ with lowest pseudo-item $(i,m_0)$ put
+$\mu_\pi=\sum_{(i,m)\in\pi}w_{i,m}\ell_{i,m}$. For $(i,m)\in\pi$ we have
+$\ell_{i,m}=\ell_{i,m_0}+\sum_{m_0<m'\le m}w_{i,m'-1}$, hence
+\[
+\sum_{(i,m)\in\pi}\gamma_{i,m}\ell_{i,m}=\ell_{i,m_0}\gamma_\pi+\sum_{(i,m')\in\pi,\ m'>m_0}w_{i,m'-1}\,\gamma_{\pi(m')},
+\]
+where $\pi(m')=\{(i,m)\in\pi:m\ge m'\}$ is a top segment of $\pi$. By (G1), $\gamma_{\pi(m')}\le\rho(\pi)W_{\pi(m')}$,
+and $\gamma_\pi=\rho(\pi)W_\pi$; the same identity with $w$ in place of $\gamma$ gives
+$\mu_\pi=\ell_{i,m_0}W_\pi+\sum w_{i,m'-1}W_{\pi(m')}$. Therefore
+$\sum_{(i,m)\in\pi}\gamma_{i,m}\ell_{i,m}\le\rho(\pi)\mu_\pi$, and summing over all groups of all $i$,
+\[
+\mathrm{target}\le\sum_\pi\rho(\pi)\mu_\pi .
+\]
+
+\step{M3}{first fit} List all groups of all $i\in I$ as $\pi^1,\dots,\pi^R$ by non-increasing density, ties broken
+arbitrarily; by (G2) the groups of each $i$ occur in this list from the top down. Process the groups in this order
+with a running total $Z$, initially $0$: the group $\pi^\nu$ is \emph{included} if every group of the same $i$
+above it is included and $Z+W_{\pi^\nu}\le\tau$, and then $W_{\pi^\nu}$ is added to $Z$; otherwise $\pi^\nu$ is
+\emph{rejected} and $Z$ is unchanged. For each $i$ the included groups form a top segment of the groups of $i$, so
+by Lemma~\ref{lem:loss}(b) the union of the included groups is $\Lambda(\omega)$ for an outcome $\omega$, and
+$\Phi(\omega)$ is the final value of $Z$, which is at most $\tau$: $\omega\in\mathcal S$.
+
+Let $Z_\nu$ be the total weight of the included groups among $\pi^1,\dots,\pi^\nu$, and
+$M_\nu=\sum_{\nu'\le\nu}\mu_{\pi^{\nu'}}$. Put $\rho_\nu=\rho(\pi^\nu)$, $\rho_{R+1}=0$ and
+$\lambda_\nu=\rho_\nu-\rho_{\nu+1}\ge0$. With $a_\nu=W_{\pi^\nu}\one[\pi^\nu\text{ included}]-\mu_{\pi^\nu}$, summation
+by parts gives
+\[
+\mathrm{gain}(\omega)-\mathrm{target}\ \ge\ \sum_\nu\rho_\nu a_\nu=\sum_\nu\lambda_\nu\sum_{\nu'\le\nu}a_{\nu'}
+=\sum_\nu\lambda_\nu(Z_\nu-M_\nu),
+\]
+where we used $\mathrm{gain}(\omega)=\sum_\nu\rho_\nu W_{\pi^\nu}\one[\pi^\nu\text{ included}]$ and (M2). So $(*)$
+follows once $Z_\nu\ge M_\nu$ for every $\nu$.
+
+\step{M4}{$Z_\nu\ge M_\nu$} Fix $\nu$, and let $\mathrm{Inc}$ and $\mathrm{Rej}$ be the sets of included and of
+rejected groups among $\pi^1,\dots,\pi^\nu$. Then
+\[
+Z_\nu-M_\nu=\sum_{\pi\in\mathrm{Inc}}(W_\pi-\mu_\pi)-\sum_{\pi\in\mathrm{Rej}}\mu_\pi,\qquad
+W_\pi-\mu_\pi=\sum_{(i,m)\in\pi}w_{i,m}h_{i,m}\ge0.
+\]
+If $\mathrm{Rej}=\emptyset$ we are done. Assume $\mathrm{Rej}\ne\emptyset$ and put $g=\tau-Z_\nu$; as $Z_\nu$ is at
+most the final value of $Z$, $g\ge0$.
+
+\emph{Rejected side.} Fix an $i$ that has a rejected group among $\pi^1,\dots,\pi^\nu$, and let $\pi^*$ be the
+highest one. The groups of $i$ above $\pi^*$ come earlier in the list and are not rejected, so they are included;
+hence $\pi^*$ was rejected because $Z'+W_{\pi^*}>\tau$, where $Z'\le Z_\nu$ was the running total at that moment.
+So
+\[
+b_i:=W_{\pi^*}>\tau-Z'\ge g .
+\]
+Every group of $i$ below $\pi^*$ is rejected. So the rejected groups of $i$ among $\pi^1,\dots,\pi^\nu$ are $\pi^*$
+and the groups of $i$ directly below it that occur among $\pi^1,\dots,\pi^\nu$; their pseudo-items are the
+$(i,m)$ with $m_1\le m\le m_2$ for some $m_1\le m_2$. Let $N_i=m_2-m_1+1$ be their number; the top $q_i=|\pi^*|$ of
+them form $\pi^*$. Put $\eta=\ell_{i,m_1}\ge0$. Since $\ell_{i,m}=\eta+\sum_{m_1\le m'<m}w_{i,m'}$,
+\[
+\sum_{m=m_1}^{m_2}w_{i,m}\ell_{i,m}=e_2(\eta,w_{i,m_1},\dots,w_{i,m_2}),
+\]
+the elementary symmetric polynomial of degree $2$ in these $N_i+1$ numbers, whose sum is
+$\sigma=\ell_{i,m_2+1}\le1$. Now $e_2=\frac12(\sigma^2-\text{sum of the squares})$. Split the $N_i+1$ numbers into the
+$q_i$ weights of $\pi^*$, with sum $b_i$, and the other $N_i+1-q_i\ge1$ numbers, with sum $\sigma-b_i$; a sum of
+squares of $q$ real numbers $y_1,\dots,y_q$ with sum $S$ is at least $S^2/q$, because
+$\sum_j(y_j-S/q)^2=\sum_jy_j^2-S^2/q$. So
+\[
+e_2\le\psi(\sigma):=\frac12\Bigl(\sigma^2-\frac{b_i^2}{q_i}-\frac{(\sigma-b_i)^2}{N_i+1-q_i}\Bigr).
+\]
+For $\sigma\ge b_i$ we have $\psi'(\sigma)=\sigma-(\sigma-b_i)/(N_i+1-q_i)\ge b_i\ge0$, and $b_i\le\sigma\le1$, so
+\[
+e_2\le\psi(1)=\varphi(b_i),\qquad\varphi(b):=\frac12\Bigl(1-\frac{b^2}{q_i}-\frac{(1-b)^2}{N_i+1-q_i}\Bigr).
+\]
+The function $\varphi$ is a concave quadratic with derivative $-b/q_i+(1-b)/(N_i+1-q_i)$, which vanishes at
+$b=q_i/(N_i+1)$, where $\varphi=N_i/(2(N_i+1))$. Recall $g<b_i\le1$. If $g<q_i/(N_i+1)$, then
+$\varphi(b_i)\le N_i/(2(N_i+1))=e(N_i,q_i,g)$. If $g\ge q_i/(N_i+1)$, then $\varphi$ is decreasing on $[g,1]$ and
+$\varphi(b_i)<\varphi(g)=e(N_i,q_i,g)$. In both cases the rejected groups of $i$ contribute at most
+$e(N_i,q_i,g)\le E^*(N_i,g)$ to $\sum_{\pi\in\mathrm{Rej}}\mu_\pi$.
+
+\emph{Included side.} Since $g<b_i\le1$ for some $i$, we have $g\in[0,1)$ and $Z_\nu=\tau-g>\tau-1\ge0$; so
+$\mathrm{Inc}\ne\emptyset$. For $\pi\in\mathrm{Inc}$, a group of $i$ with $q_\pi$ pseudo-items, we have
+$h_{i,m}\ge\sum_{(i,m')\in\pi,\ m'\ge m}w_{i,m'}$, so
+\[
+W_\pi-\mu_\pi\ \ge\sum_{\substack{(i,m),(i,m')\in\pi\\ m\le m'}}w_{i,m}w_{i,m'}
+=\frac12\Bigl(W_\pi^2+\sum_{(i,m)\in\pi}w_{i,m}^2\Bigr)\ \ge\ \frac12\Bigl(1+\frac1{q_\pi}\Bigr)W_\pi^2\ \ge\ \frac{W_\pi^2}{q_\pi}.
+\]
+Let $N_I=\sum_{\pi\in\mathrm{Inc}}q_\pi\ge1$. Since $Z_\nu=\sum_{\pi\in\mathrm{Inc}}W_\pi$,
+\[
+\sum_{\pi\in\mathrm{Inc}}\frac{W_\pi^2}{q_\pi}-\frac{Z_\nu^2}{N_I}
+=\sum_{\pi\in\mathrm{Inc}}q_\pi\Bigl(\frac{W_\pi}{q_\pi}-\frac{Z_\nu}{N_I}\Bigr)^2\ge0 .
+\]
+
+\emph{Combining.} The included and the rejected pseudo-items are distinct, so $N_I+\sum_iN_i\le N\le t$, where the
+sum runs over the $i$ with a rejection, and this multiset $(N_i)$ is nonempty. Therefore
+\[
+Z_\nu-M_\nu\ \ge\ \frac{Z_\nu^2}{N_I}-\sum_iE^*(N_i,g)=\frac{(\tau-g)^2}{N_I}-\sum_iE^*(N_i,g)>0
+\]
+by $C(t,\tau)$. This proves (M4), hence $(*)$, hence $W(t,\tau)$.
+\end{proof}
+
+\begin{lemma}[$C(t,\tau)$ from a grid]\label{lem:Cgrid}
+\textup{(i)} For every $N\ge1$ the function $E^*(N,\cdot)$ is non-increasing on $[0,1)$.
+
+\textup{(ii)} Let $\tau\ge1$ and $0=g_0<g_1<\dots<g_K=1$. If
+\[
+\frac{(\tau-g_{a+1})^2}{N_I}-\sum_jE^*(N_j,g_a)>0
+\]
+for every $a\in\{0,\dots,K-1\}$ and every pair $(N_I,(N_j))$ of an integer $N_I\ge1$ and a nonempty multiset of
+positive integers with $N_I+\sum_jN_j\le t$, then $C(t,\tau)$ holds.
+
+\textup{(iii)} For $t=4$ there are $10$ such pairs: $N_I=1$ with $(1)$, $(2)$, $(3)$, $(1,1)$, $(2,1)$, $(1,1,1)$;
+$N_I=2$ with $(1)$, $(2)$, $(1,1)$; and $N_I=3$ with $(1)$.
+\end{lemma}
+\begin{proof}
+(i) Fix $q$. For $g<q/(N+1)$, $e(N,q,g)$ is constant. At $g=q/(N+1)$ the second formula gives
+$\frac12(1-q/(N+1)^2-(N+1-q)/(N+1)^2)=N/(2(N+1))$, so $e(N,q,\cdot)$ is continuous there. For $g\ge q/(N+1)$ its
+derivative is $-g/q+(1-g)/(N+1-q)$, which is $0$ at $g=q/(N+1)$ and decreasing in $g$, hence $\le0$. So every
+$e(N,q,\cdot)$ is non-increasing, and so is their maximum. (ii) Let $g\in[0,1)$ and $g_a\le g<g_{a+1}$. Then
+$\tau-g\ge\tau-g_{a+1}\ge\tau-1\ge0$, so $(\tau-g)^2\ge(\tau-g_{a+1})^2$, and $E^*(N_j,g)\le E^*(N_j,g_a)$ by (i); hence
+$(\tau-g)^2/N_I-\sum_jE^*(N_j,g)$ is at least the number in the hypothesis, which is positive.
+(iii) $N_I\ge1$ and $\sum_jN_j\ge1$ force $N_I\le3$, and the multisets with sum at most $3$, $2$, $1$ are the ones
+listed.
+\end{proof}
+
+\begin{proposition}[computer-checked]\label{prop:C4}
+$C(4,43/25)$ holds.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:Cgrid}(ii) with $K=2000$ and $g_a=a/2000$ it suffices that the $10\times2000$ numbers
+$(43/25-g_{a+1})^2/N_I-\sum_jE^*(N_j,g_a)$ are positive, for the $10$ pairs of Lemma~\ref{lem:Cgrid}(iii) and
+$0\le a<2000$. The program \path{f8-lower/check/cfail.py} (Python, rational arithmetic only; run as
+\texttt{cfail.py 4 43 25 2000}) lists the pairs, computes each $E^*(N,g_a)$ exactly as the maximum of $e(N,q,g_a)$
+over $q$, and evaluates all $20{,}000$ numbers. Its output \path{f8-lower/check/expected/out_cfail_4_43_25.txt}
+reports $0$ failures; the least value is $143203/16000000$, at $N_I=2$, $(N_j)=(2)$, $g_a=1999/2000$.
+\end{proof}
+
+A second program, written separately (\path{f8-lower/check/second/cbridge.py}), decides $C(4,43/25)$ without a
+grid, by exact minimisation of the quadratic pieces. As a control, the first program run with $\tau=17/10$ reports
+$46$ failing numbers, all for $N_I=2$, $(N_j)=(2)$ and $g_a$ near $1$. This is a true failure of $C(4,17/10)$: for
+$g\to1$, $(17/10-g)^2/2\to49/200$ while $E^*(2,g)\ge e(2,2,g)\to1/4$. The same computation shows that $C(4,\tau)$
+requires $(\tau-1)^2\ge1/2$, that is, $\tau\ge1+1/\sqrt2=1.7071\ldots$; and $43/25=1.72$.
+
+\begin{corollary}\label{cor:W4}
+$W(4,43/25)$ holds. Hence every family with at most $4$ pseudo-items has a finitely supported law of outcomes
+$\omega$ with $\Pr[\omega_i=m]=w_{i,m}$ for all $i$, $m$ and with $\df_G(\omega)\le43/25$ for every cut set $G$ and
+every $\omega$ in its support.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:W} with Proposition~\ref{prop:C4} ($43/25\ge1$), and Lemma~\ref{lem:loss}(d).
+\end{proof}
+
+\subsection{Block structures and cells}
+A \emph{block structure} is a finite set $E$ of \emph{items} partitioned into \emph{blocks}, each block linearly
+ordered from bottom to top (a \emph{chain}). A \emph{top-segment set} is a set $L\subseteq E$ that meets every block
+in a top segment of its chain, possibly empty. A \emph{cut set} of $E$ is a subset with at most one item of each
+block. For $x\in\R^E$ and $G\subseteq E$ write $x(G)=\sum_{e\in G}x_e$, and let
+\[
+U(E)=\{x\in[0,1]^E:\ x\text{ is non-decreasing along every chain}\};
+\]
+the $0/1$ points of $U(E)$ are exactly the indicator vectors $\one_L$ of the top-segment sets $L$. For a set $Y$
+of top-segment sets, $\conv(Y)$ means $\conv\{\one_L:L\in Y\}$.
+
+The pseudo-items of a family form a block structure: the blocks are indexed by $I$, and the block of $i$ is the
+chain $(i,2)<\dots<(i,n_i)$. Its cut sets are the cut sets of the family, its top-segment sets are the lost sets
+$\Lambda(\omega)$ (Lemma~\ref{lem:loss}(b)), and the vector $\ell=(\ell_{i,m})$ lies in $U(E)$.
+
+Fix an integer $t\ge1$ and a real number $\theta\in(0,1)$. For cut sets $G_1,\dots,G_t$ of $E$ and $c\in\Z^t$ let
+$\mathrm{act}(c)=\{j:c_j<|G_j|\}$ (the \emph{active} indices) and
+\begin{align*}
+R_c&=\{x\in U(E):\ x(G_j)\le c_j-\theta\text{ for every }j\in\mathrm{act}(c)\},\\
+Y_c&=\{\text{top-segment sets }L:\ |L\cap G_j|\le c_j\text{ for }j=1,\dots,t\}.
+\end{align*}
+For $j\notin\mathrm{act}(c)$ the condition $|L\cap G_j|\le c_j$ holds for every $L$. Let $\CELL_t(E)$ be the
+statement: \emph{for all cut sets $G_1,\dots,G_t$ of $E$ (not necessarily distinct, possibly empty) and all
+$c\in\Z^t$, $R_c\subseteq\conv(Y_c)$.} It depends on $\theta$, which is fixed.
+
+\begin{lemma}[cells give $\PSW$]\label{lem:cellpsw}
+If $\CELL_t(E)$ holds for every block structure $E$ with at most $t$ items, then $\PSW(t,1+\theta)$ holds.
+\end{lemma}
+\begin{proof}
+Take a family with $N\le t$ pseudo-items and cut sets $G_1,\dots,G_t$, and let $E$ be its block structure. Put
+$c_j=\lceil\ell(G_j)+\theta\rceil$. Then $\ell(G_j)\le c_j-\theta$, so $\ell\in R_c$, and $c_j<\ell(G_j)+\theta+1$. By
+$\CELL_t(E)$, $\ell=\sum_L\lambda_L\one_L$ is a convex combination of finitely many $L\in Y_c$. By
+Lemma~\ref{lem:loss}(b),(c) this is a finitely supported law of outcomes (through their lost sets) with
+$\Pr[\omega_i=m]=w_{i,m}$, and by Lemma~\ref{lem:loss}(a) every outcome in it has
+$\df_{G_j}(\omega)=|L\cap G_j|-\ell(G_j)\le c_j-\ell(G_j)<1+\theta$.
+\end{proof}
+
+\begin{lemma}[trimming]\label{lem:trim}
+Let $E$ be a block structure and let $Y$ be the set of top-segment sets $L$ of $E$ with $|L\cap H_l|\le b_l$ for
+$l=1,\dots,r$, for some subsets $H_l\subseteq E$ and integers $b_l$. Let $z\in\conv(Y)$ and $x\in U(E)$ with
+$x\le z$. Then $x\in\conv(Y)$.
+\end{lemma}
+\begin{proof}
+Write $z=\sum_L\lambda_L\one_L$ with finitely many $L\in Y$, $\lambda_L>0$, $\sum\lambda_L=1$; this is the law of a
+random top-segment set $L$ with $\Pr[e\in L]=z_e$. We lower the marginals one block at a time. Fix a block with
+chain $e_1<\dots<e_n$, and let $\beta\in\{1,\dots,n+1\}$ be the index of the lowest item of $L$ in it ($\beta=n+1$ if
+$L$ misses the block); so $L$ meets the block in $\{e_m:m\ge\beta\}$ and $\Pr[\beta\le m]=z_{e_m}$. Put
+$F_z(m)=z_{e_m}$ and $F_x(m)=x_{e_m}$ for $m\le n$, and $F_z(n+1)=F_x(n+1)=1$. Both are non-decreasing functions
+from $\{1,\dots,n+1\}$ to $[0,1]$ with value $1$ at $n+1$, and $F_x\le F_z$. For $y\in[0,1)$ put
+$\beta_z(y)=\min\{m:y<F_z(m)\}$ and $\beta_x(y)=\min\{m:y<F_x(m)\}$; then $\beta_x(y)\ge\beta_z(y)$. For $y$ uniform
+on $[0,1)$, $\Pr[\beta_z(y)\le m]=F_z(m)$ and $\Pr[\beta_x(y)\le m]=F_x(m)$, and the pair
+$(\beta_z(y),\beta_x(y))$ takes finitely many values. Let $q_b(\cdot)$ be the conditional law of $\beta_x(y)$
+given $\beta_z(y)=b$, for the $b$ of positive probability. Now replace $L$ by the set $L'$ that equals $L$ outside
+the block and meets the block in $\{e_m:m\ge\beta'\}$, where $\beta'$ is drawn from $q_\beta(\cdot)$. Then
+$\beta'\ge\beta$, so $L'$ is a top-segment set contained in $L$, and $|L'\cap H_l|\le|L\cap H_l|\le b_l$: $L'\in
+Y$. The law of $L'$ is finitely supported, its marginals outside the block are those of $L$, and inside the block
+$\Pr[e_m\in L']=\Pr[\beta'\le m]=F_x(m)=x_{e_m}$. Doing this for every block in turn gives a finitely supported law
+on $Y$ with marginals $x$.
+\end{proof}
+
+\begin{lemma}[merging]\label{lem:merge}
+Let $G_1,\dots,G_t$ be cut sets of $E$, $c\in\Z^t$ and $y\in R_c$. Let $E_0=\{e:y_e=0\}$, $E_1=\{e:y_e=1\}$, and
+call a \emph{class} a maximal set of items of one block with one common value in $(0,1)$. Let $E'$ be the block
+structure with one item for each class, the classes of a block of $E$ forming a block of $E'$, ordered by their
+values. Let $G'_j$ be the set of classes that meet $G_j$, let $c'_j=c_j-|G_j\cap E_1|$, and let $y'_K$ be the
+common value of $y$ on the class $K$. Then:
+\begin{enumerate}
+\item[\textup{(a)}] $|E'|\le|E|$, with equality only if $E_0=E_1=\emptyset$ and every class is a single item;
+\item[\textup{(b)}] each $G'_j$ is a cut set of $E'$, and each class in $G'_j$ meets $G_j$ in exactly one item;
+\item[\textup{(c)}] $y'$ lies in the polytope $R'_{c'}$ defined for $E'$, $G'_1,\dots,G'_t$ and $c'$, and $y'$ has
+values in $(0,1)$ and is strictly increasing along the chains of $E'$;
+\item[\textup{(d)}] if $y'\in\conv(Y'_{c'})$, then $y\in\conv(Y_c)$.
+\end{enumerate}
+Here $R'_{c'}$ and $Y'_{c'}$ are defined as $R_c$ and $Y_c$, with $\mathrm{act}'(c')=\{j:c'_j<|G'_j|\}$.
+\end{lemma}
+\begin{proof}
+As $y$ is non-decreasing along chains, in each block $E_0$ is a bottom segment, $E_1$ a top segment, and each
+class a set of consecutive items between them. (a) The classes partition $E\setminus(E_0\cup E_1)$. (b) $G_j$ has at
+most one item in each block, and a class lies in one block. (c) By (b), $y(G_j)=|G_j\cap E_1|+y'(G'_j)$ and
+$|G_j|=|G_j\cap E_0|+|G_j\cap E_1|+|G'_j|$. If $j\in\mathrm{act}(c)$, then
+$y'(G'_j)=y(G_j)-|G_j\cap E_1|\le c'_j-\theta$, which is the condition for $j$ in $R'_{c'}$ if
+$j\in\mathrm{act}'(c')$; if $j\notin\mathrm{act}'(c')$ nothing is required. If $j\notin\mathrm{act}(c)$, then
+$c'_j\ge|G_j|-|G_j\cap E_1|\ge|G'_j|$, so $j\notin\mathrm{act}'(c')$. The last claim holds by the definition of
+classes. (d) For a top-segment set $L'$ of $E'$ let $\mathrm{lift}(L')$ be the union of $E_1$ and the classes in
+$L'$. It is a top-segment set of $E$, and by (b), $|\mathrm{lift}(L')\cap G_j|=|G_j\cap E_1|+|L'\cap G'_j|$; so
+$L'\in Y'_{c'}$ gives $\mathrm{lift}(L')\in Y_c$. If $y'=\sum\lambda_{L'}\one_{L'}$, then
+$\sum\lambda_{L'}\one_{\mathrm{lift}(L')}$ has the value $y'_K=y_e$ at an item $e$ of a class $K$, the value $1$ on
+$E_1$ and $0$ on $E_0$: it equals $y$.
+\end{proof}
+
+\begin{definition}[$\FP_t(N,\theta)$]\label{def:fp}
+Let $1\le N\le t$ and $0<\theta<1$. An \emph{instance} $(E,T,c_T)$ consists of
+\begin{itemize}
+\item a block structure $E$ with $N$ items;
+\item $N$ distinct cut sets $G_j$ $(j\in T)$ of $E$, each with $|G_j|\ge2$, whose $N\times N$ incidence matrix
+$M_T$ (the row of $j$ is the indicator vector of $G_j$) is nonsingular;
+\item integers $c_j$ with $1\le c_j\le|G_j|-1$ $(j\in T)$ such that the vector
+\[
+x=M_T^{-1}(c_T-\theta\one),
+\]
+the solution of $x(G_j)=c_j-\theta$ $(j\in T)$, satisfies $0<x_e<1$ for every item $e$ and is strictly increasing
+along every chain.
+\end{itemize}
+A cut set $H$ of $E$ is \emph{active} for the instance if $|H|\ge2$ and $c^*(H):=\lceil x(H)+\theta\rceil<|H|$. For
+a set $\mathcal H$ of active cut sets let
+\[
+Y(T,c_T;\mathcal H)=\{\text{top-segment sets }L:\ |L\cap G_j|\le c_j\ (j\in T),\ |L\cap H|\le c^*(H)\ (H\in\mathcal H)\}.
+\]
+$\FP_t(N,\theta)$ is the statement: \emph{for every instance with $N$ items and every set $\mathcal H$ of at most
+$t-N$ cut sets that are active for it, $x\in\conv Y(T,c_T;\mathcal H)$.}
+\end{definition}
+
+\noindent For $N=t$ the only choice is $\mathcal H=\emptyset$. Every $G_j$ with $j\in T$ is itself active, with
+$c^*(G_j)=c_j$, so an instance has at least $N$ active cut sets. Since $Y(T,c_T;\mathcal H)$ becomes smaller when
+$\mathcal H$ grows, it is enough to prove $x\in\conv Y(T,c_T;\mathcal H)$ for the sets $\mathcal H$ of exactly
+$t-N$ active cut sets, provided $t-N\le N$ (below, $t-N\le2$); and it is enough, though not necessary, to prove it
+for the single set $\mathcal H$ of all active cut sets.
+
+\begin{lemma}[induction]\label{lem:ind}
+Let $t\in\{6,7\}$ and $18/25<\theta<1$. Assume $W(4,43/25)$ and $\FP_t(N,\theta)$ for every $N$ with $5\le N\le t$. Then
+$\CELL_t(E)$ holds for every block structure $E$ with at most $t$ items; hence $\PSW(t,1+\theta)$ holds.
+\end{lemma}
+\begin{proof}
+The last assertion follows from the first by Lemma~\ref{lem:cellpsw}. We prove $\CELL_t(E)$ by induction on
+$|E|$. Fix cut sets $G_1,\dots,G_t$ of $E$ and $c\in\Z^t$.
+
+\emph{Base: $|E|\le4$.} Let $y\in R_c$, and form $E'$, $G'_j$, $c'$, $y'$ as in Lemma~\ref{lem:merge}; $|E'|\le4$. If
+$E'=\emptyset$, then $y=\one_L$ for the top-segment set $L=E_1$, and for $j\in\mathrm{act}(c)$ we have
+$|L\cap G_j|=y(G_j)\le c_j-\theta<c_j$; so $L\in Y_c$ and $y\in\conv(Y_c)$. Otherwise, for each block of $E'$, with
+classes of values $\alpha_1<\dots<\alpha_r$ (all in $(0,1)$), take the probability vector on the $r+1$ levels
+$1<\dots<r+1$ with weights $\alpha_1,\alpha_2-\alpha_1,\dots,\alpha_r-\alpha_{r-1},1-\alpha_r$, all positive. This
+is a family; its pseudo-item $(i,m)$ corresponds to the $(m-1)$-th class of the block $i$, so its block structure
+is $E'$, and $\ell_{i,m}=\alpha_{m-1}$, so its vector $\ell$ is $y'$. It has $|E'|\le4$ pseudo-items. By
+Corollary~\ref{cor:W4} there is a finitely supported law of outcomes with the required marginals and
+$\df_{G'_j}(\omega)\le43/25$ for every $j$. By Lemma~\ref{lem:loss} its lost sets $L'$ are top-segment sets of $E'$
+with $\Pr[K\in L']=y'_K$ and $|L'\cap G'_j|\le y'(G'_j)+43/25$. For $j\in\mathrm{act}'(c')$ we have
+$y'(G'_j)\le c'_j-\theta$ by Lemma~\ref{lem:merge}(c), so $|L'\cap G'_j|\le c'_j+43/25-\theta<c'_j+1$, hence
+$|L'\cap G'_j|\le c'_j$; for $j\notin\mathrm{act}'(c')$ this holds for every $L'$. So $y'\in\conv(Y'_{c'})$, and
+$y\in\conv(Y_c)$ by Lemma~\ref{lem:merge}(d).
+
+\emph{Step: $|E|=N$ with $5\le N\le t$}, assuming $\CELL_t$ for every block structure with fewer items. The set
+$R_c$ is bounded and defined by finitely many linear inequalities. If it is empty there is nothing to prove;
+otherwise, by Lemma~\ref{lem:vert}, every point of $R_c$ is a convex combination of vertices of $R_c$, and since
+$\conv(Y_c)$ is convex it suffices to show that every vertex $x$ of $R_c$ lies in $\conv(Y_c)$.
+
+\emph{Case A: $x$ has a coordinate equal to $0$ or $1$, or two equal coordinates in one block.} Apply
+Lemma~\ref{lem:merge} to $y=x$: $|E'|<N$ by (a) and $x'\in R'_{c'}$ by (c). By the induction hypothesis
+$x'\in\conv(Y'_{c'})$, so $x\in\conv(Y_c)$ by (d).
+
+\emph{Case B: $0<x_e<1$ for all $e$, and $x$ is strictly increasing along every chain.} Let
+$Z=\{j\in\mathrm{act}(c):x(G_j)=c_j-\theta\}$. If the indicator vectors of the $G_j$, $j\in Z$, did not span
+$\R^E$, there would be $d\ne0$ orthogonal to all of them; for small $\varepsilon>0$ both $x+\varepsilon d$ and
+$x-\varepsilon d$ would lie in $U(E)$ (every inequality that defines $U(E)$ is strict at $x$), satisfy the
+conditions of $Z$ with equality and the other active conditions, which are strict at $x$; so $x$ would be the
+midpoint of two distinct points of $R_c$ and not a vertex. So $Z$ contains a set $T$ of $N$ indices whose indicator
+vectors are linearly independent. The $G_j$ $(j\in T)$ are distinct and nonempty, and $M_T$ is nonsingular. For
+$j\in T$ we have $0<x(G_j)<|G_j|$, and $c_j=x(G_j)+\theta$ is an integer with $\theta<c_j<|G_j|+\theta$; as
+$0<\theta<1$, this gives $1\le c_j\le|G_j|$; as $j$ is active, $c_j\le|G_j|-1$, so $|G_j|\ge2$. Also
+$x=M_T^{-1}(c_T-\theta\one)$. Thus $(E,T,c_T)$ is an instance with $N$ items, and its vector is $x$.
+
+Now consider an index $j\notin T$. If $j\notin\mathrm{act}(c)$, its condition in $Y_c$ is void. If
+$j\in\mathrm{act}(c)$, then $x(G_j)\le c_j-\theta$, so the integer $c_j$ satisfies
+$c_j\ge\lceil x(G_j)+\theta\rceil=c^*(G_j)$; moreover $c^*(G_j)\ge1$ because $x(G_j)+\theta>0$, and
+$c^*(G_j)\le c_j\le|G_j|-1$. So $|G_j|\ge2$ and $c^*(G_j)<|G_j|$: $G_j$ is active for the instance. Let
+$\mathcal H=\{G_j:\ j\in\mathrm{act}(c),\ j\notin T\}$, a set of at most $t-N$ active cut sets. Then
+$Y(T,c_T;\mathcal H)\subseteq Y_c$: the indices in $T$ carry their own caps, an index $j\in\mathrm{act}(c)$ outside
+$T$ carries the cap $c^*(G_j)\le c_j$, and the other indices impose nothing. By $\FP_t(N,\theta)$,
+$x\in\conv Y(T,c_T;\mathcal H)\subseteq\conv(Y_c)$.
+\end{proof}
+
+The hypothesis $\theta>18/25$ is used only in the base case, as $43/25-\theta<1$. In the applications
+$43/25-3/4=97/100$ and $43/25-599/700=121/140$.
+
+\subsection{Certificates}
+The programs of Section~\ref{sec:finite} prove each membership $x\in\conv Y(T,c_T;\mathcal H)$ by exhibiting
+weights, and they check the following condition in exact arithmetic.
+
+\begin{lemma}[certificate]\label{lem:cert}
+Let $(E,T,c_T)$ be an instance with vector $x$ and $\mathcal H$ a set of active cut sets. Let $L_1,\dots,L_r$ be sets
+in $Y(T,c_T;\mathcal H)$ and $\lambda_1,\dots,\lambda_r\ge0$ with
+\[
+\sum_a\lambda_a\le1\qquad\text{and}\qquad\sum_{a:\,e\in L_a}\lambda_a\ge x_e\quad\text{for every item }e.
+\]
+Then $x\in\conv Y(T,c_T;\mathcal H)$.
+\end{lemma}
+\begin{proof}
+All caps $c_j$ and $c^*(H)$ are at least $1$, so the empty set lies in $Y=Y(T,c_T;\mathcal H)$. Give it the
+remaining weight $1-\sum_a\lambda_a$; then $z=\sum_a\lambda_a\one_{L_a}$ lies in $\conv(Y)$, and $x\le z$ with
+$x\in U(E)$. Lemma~\ref{lem:trim} gives $x\in\conv(Y)$.
+\end{proof}
+
+\section{The finite computations; proofs of Theorems~\ref{thm:f8} and~\ref{thm:f10}}\label{sec:finite}
+
+By Lemma~\ref{lem:ind} and Corollary~\ref{cor:W4}, $\PSW(6,7/4)$ follows from $\FP_6(5,3/4)$ and $\FP_6(6,3/4)$, and
+$\PSW(7,1299/700)$ follows from $\FP_7(N,599/700)$ for $N=5,6,7$. Each of these five statements concerns
+finitely many instances up to symmetry. This section says how the instances are enumerated without omission
+(Section~\ref{sec:sym}), states the results of the enumerations with their exact counts, programs and output files
+(Propositions~\ref{prop:fp6} and~\ref{prop:fp7}), and deduces the two theorems (Section~\ref{sec:proofs}). \textbf{The
+proofs of Propositions~\ref{prop:fp6} and~\ref{prop:fp7} are computations}: every decision in them is made in
+exact integer or rational arithmetic. Floating point is used only to propose quantities that are then checked
+exactly: the weights of Lemma~\ref{lem:cert} and, in one program, an inverse matrix.
+
+\subsection{Symmetry and complete enumeration}\label{sec:sym}
+An \emph{isomorphism} of block structures is a bijection of the items that maps blocks onto blocks and preserves
+the order of every chain. It maps cut sets to cut sets and top-segment sets to top-segment sets, and it permutes
+the coordinates of $\R^E$ accordingly. Hence it maps an instance $(E,T,c_T)$ with vector $x$ to an instance with
+the image cut sets, the same caps and the image vector; it maps active cut sets to active cut sets with the same
+value of $c^*$; and it preserves the truth of $x\in\conv Y(T,c_T;\mathcal H)$.
+
+\emph{Normal forms.} Every block structure with $N$ items is isomorphic to exactly one \emph{normal form}: the
+items are $0,\dots,N-1$, the blocks are consecutive ranges whose sizes form a partition of $N$, listed in
+non-increasing order, and every chain is ordered by increasing index. So the singleton blocks come last. We
+write a normal form by its partition, for example $(2,1^3)$. There are $7$, $11$ and $15$ partitions of $5$, $6$
+and $7$.
+
+\emph{Rows.} In a normal form $E$, a \emph{row} is a cut set with at least two items, and a \emph{row set} is a set
+of $N$ distinct rows with nonsingular incidence matrix. For a row set $T$, the cap vectors to consider are those in
+the box $\prod_{j\in T}\{1,\dots,|G_j|-1\}$ for which $(E,T,c_T)$ is an instance. If $\Gamma$ is a group of
+isomorphisms of $E$ onto itself, it is enough to treat one row set from each $\Gamma$-orbit of row sets, with all
+its cap vectors and all sets $\mathcal H$.
+
+\begin{lemma}\label{lem:twoblocks}
+A block structure with at most two blocks has no row set.
+\end{lemma}
+\begin{proof}
+With one block there is no row. With two blocks every row has exactly one item in each block, so the vector that
+is $1$ on the first block and $-1$ on the second is orthogonal to every row, and $N$ rows are linearly dependent.
+\end{proof}
+
+\noindent This disposes of the normal forms $(5)$, $(4,1)$, $(3,2)$; $(6)$, $(5,1)$, $(4,2)$, $(3,3)$; and $(7)$,
+$(6,1)$, $(5,2)$, $(4,3)$. The programs run on them all the same and report no row set.
+
+The two enumerations below use different reductions by symmetry.
+
+\begin{lemma}[canonical tuples]\label{lem:canon}
+Let $\Gamma$ be a group acting on a finite totally ordered set of rows. Write a set of $n$ rows as the increasing
+tuple $S=(s_1<\dots<s_n)$, and let $\mathrm{sort}(\gamma S)$ be the increasing tuple of the rows $\gamma s_1,\dots,
+\gamma s_n$. Call $S$ \emph{canonical} if no $\gamma\in\Gamma$ makes $\mathrm{sort}(\gamma S)$ lexicographically
+smaller than $S$. Then every $\Gamma$-orbit of $n$-sets of rows contains a canonical tuple, and if
+$(s_1,\dots,s_n)$ is canonical, so is $(s_1,\dots,s_{n-1})$.
+\end{lemma}
+\begin{proof}
+The lexicographically least member of an orbit is canonical. For the second claim suppose
+$P=(s_1,\dots,s_{n-1})$ is not canonical: some $\gamma$ gives $Q=\mathrm{sort}(\gamma P)=(q_1<\dots<q_{n-1})$
+smaller than $P$. Let $i$ be the first index with $q_i\ne s_i$; then $q_i<s_i$ and $q_l=s_l$ for $l<i$. The row
+$\gamma s_n$ differs from every $q_l$, and $\mathrm{sort}(\gamma S)$ is $Q$ with $\gamma s_n$ inserted, at
+position $p$, say. If $p>i$, then $\mathrm{sort}(\gamma S)$ agrees with $Q$ in the positions $1,\dots,i$; so it
+agrees with $S$ before $i$ and is smaller at $i$. If $p\le i$, it agrees with $S$ before $p$, and at position $p$
+it has $\gamma s_n<q_p\le s_p$. In both cases $\mathrm{sort}(\gamma S)<S$, a contradiction.
+\end{proof}
+
+\noindent Consequently a depth-first search that starts from the empty tuple and extends a tuple $P$ by every row
+$r$ larger than the last entry of $P$ such that $P$ with $r$ is linearly independent and canonical visits every
+canonical tuple of $N$ linearly independent rows: every prefix of such a tuple is independent and canonical.
+
+For the second reduction, code a row $G$ of a normal form by the integer $\sum_{e\in G}2^{N-1-e}$, so that the
+order of the codes is the lexicographic order of the $0/1$ rows read from item $0$. An ordered tuple
+$M=(r_0,\dots,r_{N-1})$ of distinct rows is an $N\times N$ matrix $(a_{ij})$, $a_{ij}=1$ iff item $j$ lies in
+$r_i$. Let $\Gamma_0$ be the group generated by the permutations of the $N$ positions of the tuple and the
+permutations of the items that lie in singleton blocks. The latter are isomorphisms of the normal form onto
+itself, and the former do not change the set of rows. Call $M$ \emph{doubly lexical} if
+\begin{enumerate}
+\item[(DL1)] $r_0<r_1<\dots<r_{N-1}$, and
+\item[(DL2)] for every two adjacent items $j$, $j+1$ in singleton blocks, the columns $j$ and $j+1$ are equal,
+or in the first row where they differ column $j$ has $0$ and column $j+1$ has $1$.
+\end{enumerate}
+Put $\mathrm{wt}(M)=\sum_{i,j}a_{ij}2^{(N-1-i)+(N-1-j)}=\sum_ir_i2^{N-1-i}$.
+
+\begin{lemma}[doubly lexical matrices]\label{lem:dl}
+\textup{(a)} In every $\Gamma_0$-orbit of tuples of $N$ distinct rows, every tuple of least $\mathrm{wt}$ is doubly
+lexical.
+
+\textup{(b)} If $M$ is doubly lexical, then for every $n\le N$ the prefix $(r_0,\dots,r_{n-1})$ is increasing, and
+for every two adjacent items $j$, $j+1$ in singleton blocks its columns $j$ and $j+1$ (restricted to the rows of the
+prefix) are equal or first differ with $0$ in column $j$ and $1$ in column $j+1$.
+
+\textup{(c)} Let $M$ have least $\mathrm{wt}$ in its orbit. For every transposition $g$ of two items in singleton
+blocks, the tuple obtained by applying $g$ to all rows of $M$ and sorting the rows increasingly has $\mathrm{wt}$ at
+least $\mathrm{wt}(M)$.
+\end{lemma}
+\begin{proof}
+(a) Let $M$ have least $\mathrm{wt}$. If (DL1) fails, then $r_i>r_{i+1}$ for some $i$, and exchanging these two
+rows changes $\mathrm{wt}$ by $(r_{i+1}-r_i)(2^{N-1-i}-2^{N-2-i})<0$. If (DL2) fails for $j$, $j+1$, let $i_0$ be the
+first row where the two columns differ; then $a_{i_0,j}=1$ and $a_{i_0,j+1}=0$. Exchanging the items $j$ and $j+1$
+changes $\mathrm{wt}$ by $-(2^{N-1-j}-2^{N-2-j})\,\Sigma$ with
+\[
+\Sigma=\sum_i(a_{ij}-a_{i,j+1})2^{N-1-i}\ \ge\ 2^{N-1-i_0}-\sum_{i>i_0}2^{N-1-i}\ \ge1 .
+\]
+Both exchanges are in $\Gamma_0$, and both lower $\mathrm{wt}$: a contradiction. (b) is immediate from the
+definition. (c) The tuple described is in the orbit of $M$.
+\end{proof}
+
+\noindent Linear independence, the property of consisting of rows, and nonsingularity are invariant under
+$\Gamma_0$. So, by (a) and (b), a depth-first search over increasing sequences of rows that appends a row only if
+the sequence stays linearly independent and keeps the property in (b) reaches, as a complete sequence of $N$ rows,
+at least one tuple of least $\mathrm{wt}$ from every $\Gamma_0$-orbit of nonsingular tuples; and by (c) such a
+tuple survives a filter that discards a complete sequence only when some transposition $g$ as in (c) gives a
+smaller $\mathrm{wt}$. Some orbits are then treated more than once, which does no harm.
+
+\subsection{The case $t=6$, $\theta=3/4$}
+
+\begin{proposition}[computer-checked]\label{prop:fp6}
+$\FP_6(5,3/4)$ and $\FP_6(6,3/4)$ hold.
+\end{proposition}
+\begin{proof}
+\emph{What is enumerated.} For $N=5$ and $N=6$, each of the $7$ and $11$ normal forms $E$ is treated with $\Gamma$
+the group of all isomorphisms of $E$ onto itself (the permutations of the items that map each block onto a block
+of the same size, the $a$-th item of a chain to the $a$-th item). The search described after
+Lemma~\ref{lem:canon} visits every canonical tuple of $N$ linearly independent rows; linear independence is
+decided by exact integer elimination, and canonicity by comparison with all of $\Gamma$. For each such tuple $T$
+and each cap vector $c_T$ in the box, $x=M_T^{-1}(c_T-\frac34\one)$ is computed by Gauss--Jordan elimination in
+rational arithmetic, and the conditions $0<x<1$ and strict increase along chains are tested exactly. For each
+instance found:
+\begin{itemize}
+\item if $N=6$, the membership $x\in\conv Y(T,c_T;\emptyset)$ is certified;
+\item if $N=5$, the value $c^*(H)$ is computed exactly for every cut set $H$ with at least two items, and
+$x\in\conv Y(T,c_T;\{H\})$ is certified for every active $H$, one at a time.
+\end{itemize}
+By the remark after Definition~\ref{def:fp} these are the sets $\mathcal H$ that have to be treated. To certify a
+membership, the program lists the top-segment sets that obey the caps, obtains weights $\lambda$ from a
+linear-programming solver, replaces each by a nearby non-negative rational number, divides by their sum, and
+checks $\sum_{a:\,e\in L_a}\lambda_a\ge x_e$ for every item $e$ in rational arithmetic. This is the condition of
+Lemma~\ref{lem:cert} with $\sum_a\lambda_a=1$. An instance whose check does not succeed is written to the output
+and is not counted as passed.
+
+\emph{Result.} No instance fails. The counts are in Table~\ref{tab:fp6}.
+
+\emph{Programs and outputs.} \path{f8-lower/check/fpN.py} (arguments $N$, the partition, $3/4$ and an output file)
+for all normal forms except $(1^6)$, and \path{f8-lower/check/fp6tl_th.py} for $(1^6)$. The complete outputs are
+in \path{f8-lower/check/expected/full/}, and their final lines, with the counts of Table~\ref{tab:fp6} and the
+numbers of failed or unverified instances (all $0$), in the files
+\path{f8-lower/check/expected/key_*_th34.txt}.
+\end{proof}
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l|rrrr||l|rrr}
+$N=5$ & row sets & pairs & instances & tests & $N=6$ & row sets & pairs & instances\\
+\hline
+$(1^5)$ & $515$ & $12{,}725$ & $71$ & $1468$ & $(1^6)$ & $37{,}333$ & $5{,}035{,}869$ & $4478$\\
+$(2,1^3)$ & $1059$ & $10{,}801$ & $15$ & $229$ & $(2,1^4)$ & $119{,}679$ & $6{,}875{,}271$ & $2387$\\
+$(2,2,1)$ & $287$ & $1027$ & $1$ & $11$ & $(2,2,1,1)$ & $70{,}142$ & $1{,}491{,}436$ & $239$\\
+$(3,1,1)$ & $84$ & $282$ & $0$ & $0$ & $(2,2,2)$ & $3976$ & $25{,}082$ & $5$\\
+$(3,2)$, $(4,1)$, $(5)$ & $0$ & $0$ & $0$ & $0$ & $(3,1^3)$ & $15{,}327$ & $279{,}186$ & $5$\\
+ & & & & & $(3,2,1)$ & $6582$ & $34{,}284$ & $0$\\
+ & & & & & $(4,1,1)$ & $382$ & $1712$ & $0$\\
+ & & & & & $(3,3)$, $(4,2)$, $(5,1)$, $(6)$ & $0$ & $0$ & $0$
+\end{tabular}
+\caption{The enumeration for $\FP_6(5,3/4)$ and $\FP_6(6,3/4)$. ``Row sets'': canonical tuples of $N$ linearly
+independent rows, one for each orbit of row sets. ``Pairs'': row sets with a cap vector in the box. ``Instances'':
+pairs that are instances. ``Tests'' ($N=5$): memberships certified, one for each instance and each active cut set. For $N=6$ there is one membership for each instance. All
+memberships were certified.}
+\label{tab:fp6}
+\end{table}
+
+\emph{Second program.} A program written separately from the statement of $\FP$
+(\path{f8-lower/check/second/fpenum.c} with \path{certify.py} and \path{verify.py}; C and the Python standard
+library only) enumerates all instances without using symmetry in the generation, groups them into orbits
+afterwards, decides each membership by a simplex method in rational arithmetic, and re-checks every certificate
+with an independent verifier. It finds $3684$, $66$ and $1$ labelled instances for $(1^5)$, $(2,1^3)$, $(2,2,1)$,
+in $71$, $15$ and $1$ orbits, and $2{,}277{,}152$, $48{,}532$, $840$, $14$ and $30$ labelled instances for
+$(1^6)$, $(2,1^4)$, $(2,2,1,1)$, $(2,2,2)$, $(3,1^3)$, in $4465$, $2386$, $239$, $5$ and $5$ orbits; none for the
+other normal forms; and no failure (\path{f8-lower/check/second/expected/out_fp_th3_4.txt}). The orbit counts for
+$(1^6)$ and $(2,1^4)$ are slightly smaller than the instance counts of Table~\ref{tab:fp6} because the first
+program counts a pair once for each cap vector, also when two cap vectors are exchanged by a symmetry of the row
+set.
+
+\subsection{The case $t=7$, $\theta=599/700$}
+
+\begin{proposition}[computer-checked]\label{prop:fp7}
+$\FP_7(5,599/700)$, $\FP_7(6,599/700)$ and $\FP_7(7,599/700)$ hold.
+\end{proposition}
+\begin{proof}
+\emph{What is enumerated.} For $N=5,6,7$, each of the $7$, $11$ and $15$ normal forms is treated with the group
+$\Gamma_0$ and the search and the filter described after Lemma~\ref{lem:dl}; linear independence is decided by
+exact integer elimination. The search is divided into units, one for each admissible choice of the first two
+rows, and the output records that all units were run. For each complete sequence $T$ that survives the filter (a
+\emph{matrix}), $\det M_T$ is computed by fraction-free integer elimination, and an integer matrix $\mathrm{adj}$
+with $M_T\,\mathrm{adj}=\det(M_T)\,I$ is obtained from a floating-point inverse by rounding and is then verified by
+this identity in integer arithmetic; the program stops if the identity fails. With $\theta=p/q$ and
+$d=q\,|\det M_T|$, the integer vector $y=\pm\,\mathrm{adj}\,(q\,c_T-p\,\one)$ satisfies $x=y/d$. For each cap vector in
+the box the conditions $0<y_e<d$ and $y_e<y_{e'}$ for consecutive items $e<e'$ of a chain are tested; a pair that
+passes is an instance. For each instance, $c^*(H)=\lceil(y(H)+p\,|\det M_T|)/d\rceil$ is computed by integer
+division for every cut set $H$ with at least two items, which gives the list of active cut sets. Then:
+\begin{itemize}
+\item if $N=7$, the membership $x\in\conv Y(T,c_T;\emptyset)$ is certified;
+\item if $N<7$, the program first tries to certify $x\in\conv Y(T,c_T;\mathcal H)$ for the set $\mathcal H$ of
+\emph{all} active cut sets, which suffices; if this does not succeed, it certifies
+$x\in\conv Y(T,c_T;\mathcal H)$ for every $\mathcal H$ consisting of one active cut set $(N=6)$, or of one or two
+active cut sets $(N=5)$; these include all sets of exactly $t-N$ active cut sets.
+\end{itemize}
+To certify a membership, the program lists the top-segment sets that obey the caps and are maximal with this
+property, obtains weights $\lambda_a$ from a floating-point simplex method, and replaces $\lambda_a$ by
+$\nu_a/2^{20}$ with the integer $\nu_a=\lceil\lambda_a(1+10^{-6})2^{20}\rceil$ (after forcing $0\le\lambda_a\le2$). It
+then checks, in integer arithmetic,
+\[
+\sum_a\nu_a\le2^{20}\qquad\text{and}\qquad d\sum_{a:\,e\in L_a}\nu_a\ \ge\ 2^{20}\,y_e\quad\text{for every item }e,
+\]
+which is the condition of Lemma~\ref{lem:cert}. An instance, or a choice of $\mathcal H$, for which this does not
+succeed is written to a failure file and counted as \texttt{unres} or \texttt{failcand}. All integers that occur
+fit in $64$ bits, since $|\det M_T|\le7^{7/2}<908$ and the entries of $\mathrm{adj}$ are at most $6^3$ in absolute
+value by Hadamard's inequality (the bounds are written out in \path{f10-lower/PROOF.md}, Lemma~4.6); the second of
+the two checks is carried out with $128$-bit integers.
+
+\emph{Result.} No instance fails: every final line reads \texttt{unres 0 failcand 0}, and the failure file is
+empty. In detail:
+\begin{itemize}
+\item $N=5$: $2353$ matrices, $28{,}267$ pairs of a matrix and a cap vector, $94$ instances: $78$ for $(1^5)$, $15$
+for $(2,1^3)$, $1$ for $(2,2,1)$. All $94$ are certified with all active cut sets at once.
+\item $N=6$: $369{,}198$ matrices, $17{,}923{,}728$ pairs, $9934$ instances: $6976$ for $(1^6)$, $2507$ for
+$(2,1^4)$, $432$ for $(2,2,1,1)$, $14$ for $(2,2,2)$, $5$ for $(3,1^3)$. Of these, $9759$ are certified with all
+active cut sets at once; the other $175$, all for $(1^6)$, are certified for every single active cut set, by
+$6930$ certificates.
+\item $N=7$: $147{,}471{,}153$ matrices, $41{,}091{,}521{,}508$ pairs, $4{,}380{,}644$ instances: $2{,}731{,}762$
+for $(1^7)$, $1{,}243{,}217$ for $(2,1^5)$, $362{,}647$ for $(2,2,1^3)$, $33{,}068$ for $(2,2,2,1)$, $8772$ for
+$(3,1^4)$, $1151$ for $(3,2,1,1)$, $26$ for $(3,2,2)$, $1$ for $(3,3,1)$, and none for the other seven normal
+forms. All are certified.
+\end{itemize}
+
+\emph{Programs and outputs.} \path{f10-lower/check/fpNx.c}, compiled by \path{f10-lower/check/build.sh} and run by
+\path{f10-lower/check/run_fp.sh} with $p/q=599/700$ for every partition. The $33$ complete outputs are
+\path{f10-lower/check/expected/full/k10_N*_prog_*.txt}; their final lines and the totals above are in
+\path{f10-lower/check/expected/summary_k10.txt}, and the failure file is
+\path{f10-lower/check/expected/full/k10_bad.txt} (empty).
+\end{proof}
+
+\emph{Second program.} A second program, written separately (\path{f10-lower/check/second/fp7.c}), uses the
+canonical tuples of Lemma~\ref{lem:canon} under the group of all isomorphisms, counts each orbit of instances once,
+and reconstructs every certificate in exact integer arithmetic; a verifier in rational arithmetic
+(\path{verify7.py}, no linear-programming solver) re-checks the certificates. In its units there are $87$,
+$7064$ and $2{,}529{,}587$ orbits of instances for $N=5,6,7$, from $1945$, $253{,}421$ and $82{,}793{,}925$ orbits of
+row sets; all pass (\path{f10-lower/check/second/expected/}). The two programs count in different units (the first
+treats some orbits several times), so the numbers of instances differ; both report no failure.
+
+\subsection{Proofs of Theorems~\ref{thm:f8} and~\ref{thm:f10}}\label{sec:proofs}
+
+\begin{corollary}\label{cor:psw}
+$\PSW(6,7/4)$ and $\PSW(7,1299/700)$ hold.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:ind} with $(t,\theta)=(6,3/4)$ and with $(t,\theta)=(7,599/700)$; both values of $\theta$ lie in
+$(18/25,1)$. Its hypotheses hold by Corollary~\ref{cor:W4} and Propositions~\ref{prop:fp6} and~\ref{prop:fp7}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:f8}]
+Let $k=8$, $D=15$, $t=6$ and $\delta=7/4$. Then $V=D(t+1)/(2t)=105/12=35/4$ and $k-1+\delta=7+7/4=35/4=V$, and
+$D(t+1)=105$ is odd. By Corollary~\ref{cor:psw}, $\PSW(6,7/4)$ holds, so case (ii) of
+Theorem~\ref{thm:criterion} applies ($t=6\le15$): some $8$-majority tournament has property $S_6$ and no
+dominating set of size at most $6$, and $F(k)\ge7$ for every $k\ge8$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:f10}]
+Let $k=10$, $D=19$, $t=7$ and $\delta=1299/700$. Then $V=D(t+1)/(2t)=152/14=76/7=7600/700$ and
+$k-1+\delta=9+1299/700=7599/700<V$. By Corollary~\ref{cor:psw}, $\PSW(7,1299/700)$ holds, so case (i) of
+Theorem~\ref{thm:criterion} applies ($t=7\le19$), with
+\[
+\beta=\frac{7599/700+7600/700}{2\cdot7600/700}=\frac{15199}{15200}:
+\]
+some $10$-majority tournament has property $S_7$ and no dominating set of size at most $7$, and $F(k)\ge8$ for
+every $k\ge10$.
+\end{proof}
+
+\begin{remark}[the choice of $\theta$, and controls]\label{rem:controls}
+For $(k,t)=(10,7)$ Theorem~\ref{thm:criterion} needs $\delta=1+\theta<13/7$, that is, $\theta<6/7=600/700$; and
+$\FP_7(7,\theta)$ is false for $\theta<3/4$. Indeed, take seven items in singleton blocks, $a_1,a_2,a_3$,
+$b_1,b_2,b_3$ and $z$, with $A=\{a_1,a_2,a_3\}$ and $B=\{b_1,b_2,b_3\}$, the seven rows $\{a\}\cup B\cup\{z\}$
+$(a\in A)$, $A\cup\{b,z\}$ $(b\in B)$ and $A\cup B$, and all caps equal to $3$. The equations $x(G_j)=3-\theta$ give
+$x=(3-\theta)/6$ on $A\cup B$ and $x=(3-\theta)/3$ on $z$, with $\sum_ex_e=4(3-\theta)/3$, which exceeds $3$ iff
+$\theta<3/4$. But every set $L$ that obeys the seven caps has at most $3$ items. If $z\notin L$, this is the cap
+of $A\cup B$. If $z\in L$ and $|L|\ge4$, then $|L\cap(A\cup B)|=3$; if $L$ contains some $a\in A$, the row
+$\{a\}\cup B\cup\{z\}$ gives $|L\cap B|\le1$, so $|L\cap A|\ge2$, and then $L$ contains no $b\in B$ (the row
+$A\cup\{b,z\}$ would have four items of $L$), so $L\supseteq A\cup\{z\}$ and every row $A\cup\{b,z\}$ has four
+items of $L$; if $L$ contains no $a$, then $L\supseteq B\cup\{z\}$ and every row $\{a\}\cup B\cup\{z\}$ has four
+items of $L$. The seven rows are linearly independent (in a vanishing linear combination, comparing the coefficients of the
+items shows that the three rows of the first kind have one coefficient $\alpha$, the three of the second kind
+$-\alpha$, and the last row both $2\alpha$ and $-2\alpha$), and $0<x<1$. So for $0<\theta<3/4$ this is an instance with
+$x\notin\conv Y(T,c_T;\emptyset)$, because every point of the hull has coordinate sum at most $3$.
+The value $\theta=599/700$ was chosen in the interval $[3/4,6/7)$.
+
+Similarly, for $t=6$ the theorem needs $\delta\le7/4$, and $\FP_6(n,\theta)$ is false for $0<\theta<(n-2)/n$,
+$n=5,6$: take $n$ items in singleton blocks, the $n$ sets of $n-1$ items as rows, and all caps $n-2$; then
+$x=(n-2-\theta)/(n-1)$ on every item, every set obeying the caps has at most $n-2$ items, and
+$\sum_ex_e=n(n-2-\theta)/(n-1)>n-2$ iff $\theta<(n-2)/n$.
+
+The programs were also run at values of $\theta$ where they must report failures, and they do: at $\theta=59/100$
+and $7/12$ the first program for $t=6$ reports the instance just described with $n=5$ as failing, and at
+$\theta=13/20$ the one with $n=6$; at $\theta=524/700$ the first program for $t=7$ reports exactly one failing
+instance among those of $(1^7)$, the instance with seven rows above, and at $\theta=499/700$ it reports $12$. The
+commands and the expected outputs are in the two files \path{RUN_IT_YOURSELF.md}.
+\end{remark}
+
+\begin{remark}[earlier, weaker bounds]\label{rem:earlier}
+The same method with the property $W$ in place of $\PSW$, that is, with Lemma~\ref{lem:W} applied directly at
+$t=6$ (with $\tau=25/12$) and at $t=7$ (with $\tau=7/3$) instead of Lemma~\ref{lem:ind}, gives $F(10)\ge7$ and
+$F(14)\ge8$. These two bounds were obtained first. They follow from Theorems~\ref{thm:f8} and~\ref{thm:f10} by
+monotonicity and are not presented here.
+\end{remark}
+
 \needspace{16\baselineskip}
 \section{Table of bounds}\label{sec:table}
 
-Table~\ref{tab:bounds} collects the bounds for $k\le7$.
+Table~\ref{tab:bounds} collects the upper and lower bounds for $k\le7$, and Table~\ref{tab:lower} the lower bounds
+for $3\le k\le16$.
 
 \begin{table}[H]
 \centering
@@ -632,17 +1784,49 @@ $5$ & $6$ & $4$ & $126$ & $160$ & $\mathbf{122}$\\
 $6$ & $6$ & $4$ & $462$ & $587$ & $\mathbf{183}$\\
 $7$ & $6$ & $4$ & $1716$ & $2177$ & $\mathbf{257}$
 \end{tabular}
-\caption{Bounds on $F(k)$. Bold: the smallest upper bound in the row among the three upper-bound columns. ``Published lower'' is to our knowledge (\cite{ABKKW} with monotonicity \cite[Section~5]{AiYi}); it does not include the computer-assisted bounds of this note. Lower bounds for
+\caption{Bounds on $F(k)$ for $k\le7$. Bold: the smallest upper bound in the row among the three upper-bound columns. ``Published lower'' is to our knowledge (\cite{ABKKW} with monotonicity \cite[Section~5]{AiYi}; for $k\le7$ the bound $\lfloor(k+1)/2\rfloor$ of \cite{AiYi1} is at most $4$); it does not include the computer-assisted bounds of this note. Lower bounds for
 $k\ge4$ use monotonicity \cite[Section~5]{AiYi}; the lower bounds $5$ and $6$ are computer-assisted. The last
 column is our evaluation of $\min\{K:\delta(K)<1/(4k-2)\}$; \cite{CRW} prints no values of $F(k)$.}
 \label{tab:bounds}
 \end{table}
 
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{l|cccccccccccccc}
+$k$ & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16\\
+\hline
+$\lfloor(k+1)/2\rfloor$ \cite[Corollary~2]{AiYi1} & 2 & 2 & 3 & 3 & 4 & 4 & 5 & 5 & 6 & 6 & 7 & 7 & 8 & 8\\
+$F(3)\ge4$ \cite{ABKKW}, with monotonicity & 4 & 4 & 4 & 4 & 4 & 4 & 4 & 4 & 4 & 4 & 4 & 4 & 4 & 4\\
+published before (the larger of the two) & 4 & 4 & 4 & 4 & 4 & 4 & 5 & 5 & 6 & 6 & 7 & 7 & 8 & 8\\
+\hline
+this note & \textbf{5} & \textbf{6} & \textbf{6} & \textbf{6} & \textbf{6} & \textbf{7} & \textbf{7} & \textbf{8} & \textbf{8} & \textbf{8} & \textbf{8} & \textbf{8} & 8 & 8
+\end{tabular}
+\caption{Explicit lower bounds on $F(k)$ for $3\le k\le16$. The last row is the largest of $F(3)\ge5$
+(Theorem~\ref{thm:f3}), $F(4)\ge6$ (Theorem~\ref{thm:f4}), $F(8)\ge7$ (Theorem~\ref{thm:f8}) and $F(10)\ge8$
+(Theorem~\ref{thm:f10}), each extended to larger $k$ by monotonicity \cite[Section~5]{AiYi}; all four are
+computer-assisted. Bold entries exceed the bound published before. For $k=15,16$ the two agree, and from $k=17$
+on $\lfloor(k+1)/2\rfloor\ge9$ is the larger. The theorem $F(k)=\Theta(k\log k)$ of \cite{AiYi} has unspecified
+constants and gives no explicit value; the construction of \cite[Theorem~9]{ABKKW} has property $S_t$ for
+$k=3t\lceil\log_2t\rceil$, which is $k=54$ for $t=6$ and $k=63$ for $t=7$.}
+\label{tab:lower}
+\end{table}
+
 \section*{Credit and AI assistance}
 The problem, the simplex-net method and the case split of Section~\ref{sec:f4} are from \cite{ABKKW}; ABMTs, the
 domination scheme, the case skeleton of Theorem~\ref{thm:B}, the base case and the 2-product are from
-\cite{Fidler}; monotonicity of $F$ is from \cite{AiYi}. The removal of Fidler's $+1$, the profile $P_{800}$ and the
-census are new.
+\cite{Fidler}; monotonicity of $F$ is from \cite{AiYi}, and the explicit bound $\lfloor(k+1)/2\rfloor$ from
+\cite{AiYi1}. The removal of Fidler's $+1$, the profile $P_{800}$ and the census are new.
+
+In Sections~\ref{sec:method}--\ref{sec:finite}, the simplex-net method is again that of \cite[proof of
+Theorem~3]{ABKKW}. The fractional inequality of Lemma~\ref{lem:borda}(a), and the idea of rounding a fractional
+choice by a random one with the same marginals, are from Lin, Qin, Wang and Xia \cite[proof of Lemma~4.6]{LQWX},
+whose rounding is by independent choices and applies for large numbers of voters. The dimension count for
+vertices used in Theorem~\ref{thm:round} and the coupling of two distribution functions in Lemma~\ref{lem:trim}
+are standard tools. The strict form of the fractional bound (Lemma~\ref{lem:borda}(b)), the property
+$\PSW$, the rounding theorem with a loss bounded for every outcome, the reduction to the finite statements
+$C(4,43/25)$ and $\FP_t(N,\theta)$, and the computations are new.
 
 The arguments, programs and text of this note were developed with Claude (Anthropic), running in an automated
 workflow set up and directed by the author, and were re-checked there by separate review passes and separately
@@ -651,6 +1835,8 @@ written programs. The mathematical claims and their presentation remain the auth
 \begin{thebibliography}{9}
 \bibitem{AiYi} J.~Ai, X.~Yi, The maximum domination number of $k$-majority tournaments, arXiv:2607.23148v2
 (2026).
+\bibitem{AiYi1} J.~Ai, X.~Yi, A linear lower bound for dominating sets in $k$-majority tournaments,
+arXiv:2607.23148v1 (2026); the first version of \cite{AiYi}.
 \bibitem{ABKKW} N.~Alon, G.~Brightwell, H.~A.~Kierstead, A.~V.~Kostochka, P.~Winkler, Dominating sets in
 $k$-majority tournaments, \emph{J. Combin. Theory Ser. B} 96 (2006) 374--387. Preprint version dated June 9,
 2004 (quoted in Section~1).
@@ -658,6 +1844,8 @@ $k$-majority tournaments, \emph{J. Combin. Theory Ser. B} 96 (2006) 374--387. Pr
 arXiv:2504.20372v3 (2025); SODA 2026.
 \bibitem{Fidler} D.~Fidler, A recurrence for bounds on dominating sets in $k$-majority tournaments,
 \emph{Electron. J. Combin.} 18 (2011) \#P166.
+\bibitem{LQWX} Y.~Lin, S.~Qin, K.~Wang, L.~Xia, Winning in the limit: average-case committee selection with many
+candidates, arXiv:2602.04815v1 (2026).
 \end{thebibliography}
 
 \clearpage
@@ -671,5 +1859,75 @@ Each tuple $(a_0,\dots,a_4)$ stands for its five cyclic rotations.
 
 }
 
+\section{Three facts about convex sets}\label{app:convex}
+
+The following standard facts are used in Sections~\ref{sec:method} and~\ref{sec:psw}. We include proofs, from
+three facts of analysis and linear algebra: a continuous real function on a nonempty closed and bounded subset of
+$\R^n$ attains its minimum; every bounded sequence in $\R^n$ has a convergent subsequence; and a system of $e$
+homogeneous linear equations in more than $e$ unknowns has a nonzero solution.
+
+\begin{lemma}[separation]\label{lem:sep}
+Let $C\subseteq\R^n$ be nonempty, closed and convex, and let $w\in\R^n\setminus C$. Then there is $a\in\R^n$ with
+$a\cdot w>\sup_{c\in C}a\cdot c$.
+\end{lemma}
+\begin{proof}
+Pick $c_1\in C$ and put $\rho=|c_1-w|$. The set $\{c\in C:|c-w|\le\rho\}$ is nonempty, closed and bounded, so
+$c\mapsto|c-w|^2$ attains its minimum on it at some $c_0$; points of $C$ outside this set are farther from $w$, so
+$|c-w|\ge|c_0-w|$ for every $c\in C$. Put $a=w-c_0$; $a\ne0$ because $w\notin C$. For $c\in C$ and $0<\lambda\le1$
+the point $c_0+\lambda(c-c_0)$ lies in $C$, so $|a-\lambda(c-c_0)|^2\ge|a|^2$, that is,
+$-2\lambda\,a\cdot(c-c_0)+\lambda^2|c-c_0|^2\ge0$. Dividing by $\lambda$ and letting $\lambda\to0$ gives
+$a\cdot(c-c_0)\le0$. Hence $a\cdot c\le a\cdot c_0=a\cdot w-|a|^2$ for every $c\in C$, and $|a|^2>0$.
+\end{proof}
+
+\begin{lemma}[two closed convex sets]\label{lem:closed}
+\textup{(i)} The convex hull of a finite nonempty subset of $\R^n$ is nonempty, convex and closed.
+
+\textup{(ii)} For a real $t\times t$ matrix $A$, the set $\{Ax-z:\ x\in\Delta_t,\ z\in\R^t,\ z\ge0\}$ is nonempty,
+convex and closed.
+\end{lemma}
+\begin{proof}
+(i) The hull of $\{e_1,\dots,e_M\}$ is the image of $\Delta_M$ under the linear map
+$\lambda\mapsto\sum_m\lambda_me_m$. If a sequence of such images converges, pass to a subsequence along which
+$\lambda$ converges, to a point of $\Delta_M$ because $\Delta_M$ is closed and bounded; the limit is the image of
+that point. (ii) The set is the image of a convex set under a linear map. If $Ax^{(r)}-z^{(r)}\to w$, pass to a
+subsequence with $x^{(r)}\to x\in\Delta_t$; then $z^{(r)}=Ax^{(r)}-(Ax^{(r)}-z^{(r)})\to Ax-w$, a limit of vectors
+$\ge0$, so $z:=Ax-w\ge0$ and $w=Ax-z$.
+\end{proof}
+
+A point $v$ of a set $Q\subseteq\R^n$ is a \emph{vertex} of $Q$ if it is not the midpoint of two distinct points
+of $Q$.
+
+\begin{lemma}[vertices]\label{lem:vert}
+Let $Q=\{x\in\R^n:\ a_l\cdot x\le b_l\text{ for }l=1,\dots,m\}$ be bounded (an equation counts as two
+inequalities). Then every point of $Q$ is a convex combination of finitely many vertices of $Q$.
+\end{lemma}
+\begin{proof}
+For $x\in Q$ let $I(x)=\{l:a_l\cdot x=b_l\}$ and $N(x)=\{d\in\R^n:a_l\cdot d=0\text{ for every }l\in I(x)\}$; we use
+induction on $\dim N(x)$. If $N(x)=\{0\}$, then $x$ is a vertex: if $x=(y+z)/2$ with $y,z\in Q$, then for
+$l\in I(x)$ the numbers $a_l\cdot y\le b_l$ and $a_l\cdot z\le b_l$ have average $b_l$, so both equal $b_l$; hence
+$y-z\in N(x)$ and $y=z$. If $N(x)$ contains some $d\ne0$, let $\Lambda=\{\lambda\ge0:x+\lambda d\in Q\}$. It
+contains all small $\lambda>0$ (the inequalities in $I(x)$ remain equalities along $d$, and the others are strict
+at $x$), and it is bounded and closed, as $Q$ is. Let $\lambda_+=\max\Lambda>0$ and $y=x+\lambda_+d$. Some
+$l\notin I(x)$ lies in $I(y)$, since otherwise $y+\varepsilon d\in Q$ for small $\varepsilon>0$. For that $l$,
+$a_l\cdot x<b_l=a_l\cdot y$, so $a_l\cdot d\ne0$; as $I(y)\supseteq I(x)\cup\{l\}$, the space $N(y)$ is contained in
+$N(x)$ and does not contain $d$, so $\dim N(y)<\dim N(x)$. In the same way, with $-d$, we get
+$z=x-\lambda_-d\in Q$ with $\lambda_->0$ and $\dim N(z)<\dim N(x)$. Now
+$x=(\lambda_-y+\lambda_+z)/(\lambda_++\lambda_-)$ is a convex combination of $y$ and $z$, and each of these is a
+convex combination of finitely many vertices of $Q$ by induction.
+\end{proof}
+
+\begin{lemma}[dimension count]\label{lem:relint}
+Let $P=\prod_{i\in I}\Delta(S_i)$ be a product of simplices, where $\Delta(S_i)$ is the set of probability vectors
+on a finite nonempty set $S_i$. Let $w\in P$ have all coordinates positive, and let $w$ satisfy $e$ given linear
+equations. If $\sum_{i\in I}(|S_i|-1)>e$, then $w$ is the midpoint of two distinct points of $P$ that satisfy the
+same $e$ equations.
+\end{lemma}
+\begin{proof}
+Consider the vectors $d$ with coordinates indexed like those of $w$, with zero sum on every $S_i$ and satisfying
+the homogeneous parts of the $e$ equations: these are $|I|+e$ homogeneous equations in $\sum_i|S_i|$ unknowns. As
+$\sum_i|S_i|-|I|-e\ge1$, there is such a $d\ne0$. For every real $\lambda$ the point $w+\lambda d$ satisfies the $e$
+equations, and for small $\lambda>0$ both $w+\lambda d$ and $w-\lambda d$ lie in $P$, because the coordinates of $w$
+are positive.
+\end{proof}
 
 \end{document}

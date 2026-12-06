@@ -1,0 +1,13 @@
+# fp7 structure 2,2,1,1,1 N=7 theta=599/700 NX=0 mode=ord rows=64 tops=72 group=12 worker=0/1 certsample=1
+# split_nodes_total 259 (prefix length 2)
+PROG split_nodes_done 25 of_seen 25 instance_orbits 58880 pass 58880 fail 0 undecided 0
+PROG split_nodes_done 50 of_seen 50 instance_orbits 66156 pass 66156 fail 0 undecided 0
+PROG split_nodes_done 75 of_seen 75 instance_orbits 123657 pass 123657 fail 0 undecided 0
+PROG split_nodes_done 100 of_seen 100 instance_orbits 141569 pass 141569 fail 0 undecided 0
+PROG split_nodes_done 125 of_seen 125 instance_orbits 144458 pass 144458 fail 0 undecided 0
+PROG split_nodes_done 150 of_seen 150 instance_orbits 176019 pass 176019 fail 0 undecided 0
+PROG split_nodes_done 175 of_seen 175 instance_orbits 180989 pass 180989 fail 0 undecided 0
+PROG split_nodes_done 200 of_seen 200 instance_orbits 181543 pass 181543 fail 0 undecided 0
+PROG split_nodes_done 225 of_seen 225 instance_orbits 182829 pass 182829 fail 0 undecided 0
+PROG split_nodes_done 250 of_seen 250 instance_orbits 182856 pass 182856 fail 0 undecided 0
+DONE structure 2,2,1,1,1 theta=599/700 NX=0 mode=ord worker=0/1 nodes 34086386 nonsingular_rowsets 28603069 c_leaves 1520954 valid_seen 182860 instance_orbits 182856 labelled_orbit_sum 2121123 pass 182856 fail 0 undecided 0 pass_allatonce 0 extra_tests 0 extra_fail 0 no_eligible 0 lp_calls 182856 adj_fallback 0

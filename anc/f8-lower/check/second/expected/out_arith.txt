@@ -1,0 +1,8 @@
+k=5 D=9 c_6=20/21 D(t+1)=63 odd=True  (k-1+delta)/k*c_6 at delta=(2k+5)/12: 1  threshold (2k+5)/12=5/4
+k=6 D=11 c_6=72/77 D(t+1)=77 odd=True  (k-1+delta)/k*c_6 at delta=(2k+5)/12: 1  threshold (2k+5)/12=17/12
+k=7 D=13 c_6=12/13 D(t+1)=91 odd=True  (k-1+delta)/k*c_6 at delta=(2k+5)/12: 1  threshold (2k+5)/12=19/12
+k=8 D=15 c_6=32/35 D(t+1)=105 odd=True  (k-1+delta)/k*c_6 at delta=(2k+5)/12: 1  threshold (2k+5)/12=7/4
+k=9 D=17 c_6=108/119 D(t+1)=119 odd=True  (k-1+delta)/k*c_6 at delta=(2k+5)/12: 1  threshold (2k+5)/12=23/12
+k=10 D=19 c_6=120/133 D(t+1)=133 odd=True  (k-1+delta)/k*c_6 at delta=(2k+5)/12: 1  threshold (2k+5)/12=25/12
+k=8: delta=7/4 theta=3/4 bridge 43/25 < 7/4: True ; k=9: delta=23/12 theta=11/12 bridge 15/8 < 23/12: True
+O_n lower bound 2-2/n at n=6: 5/3 (< 7/4: True)

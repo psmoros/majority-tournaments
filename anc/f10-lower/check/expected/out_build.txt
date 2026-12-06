@@ -1,0 +1,13 @@
+check/fpNx.c:64:12: warning: unused function 'cmpint' [-Wunused-function]
+   64 | static int cmpint(const void*a,const void*b){ return *(const int*)a-*(const int*)b; }
+      |            ^~~~~~
+1 warning generated.
+check/fpNx.c:64:12: warning: unused function 'cmpint' [-Wunused-function]
+   64 | static int cmpint(const void*a,const void*b){ return *(const int*)a-*(const int*)b; }
+      |            ^~~~~~
+1 warning generated.
+check/fpNx.c:64:12: warning: unused function 'cmpint' [-Wunused-function]
+   64 | static int cmpint(const void*a,const void*b){ return *(const int*)a-*(const int*)b; }
+      |            ^~~~~~
+1 warning generated.
+BUILD OK Apple clang version 17.0.0 (clang-1700.6.4.2)

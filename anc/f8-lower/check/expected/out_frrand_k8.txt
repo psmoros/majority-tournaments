@@ -1,0 +1,1 @@
+k=8: 1000 random strict types, certificate/bound failures 0, max FR 5744/6295 (0.912470) < c_6 = 32/35 (0.914286)

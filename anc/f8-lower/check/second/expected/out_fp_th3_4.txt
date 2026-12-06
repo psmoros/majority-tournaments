@@ -1,0 +1,54 @@
+structure 1,1,1,1,1 theta=3/4 rows=26 group=120 mode=prune nonsingular_rowsets 45805 c_leaves 3684 valid_labelled 3684 canonical 71 orbit_sum 3684 orbit_check OK fallback 0 rowset_orbit_c_pairs 71 nonsingular_rowset_orbits 0
+certify structure 1,1,1,1,1 theta 3/4 instances 71 in_conv 71 not_in_conv 0 single_E_checks 104 single_E_sep 0
+verify structure 1,1,1,1,1 theta 3/4 instances 71 verified_in_conv 71 verified_not_in_conv 0 (separating vectors checked 0)
+structure 2,1,1,1 theta=3/4 rows=18 group=6 mode=prune nonsingular_rowsets 5778 c_leaves 298 valid_labelled 66 canonical 15 orbit_sum 66 orbit_check OK fallback 0 rowset_orbit_c_pairs 15 nonsingular_rowset_orbits 1059
+certify structure 2,1,1,1 theta 3/4 instances 15 in_conv 15 not_in_conv 0 single_E_checks 0 single_E_sep 0
+verify structure 2,1,1,1 theta 3/4 instances 15 verified_in_conv 15 verified_not_in_conv 0 (separating vectors checked 0)
+structure 2,2,1 theta=3/4 rows=12 group=2 mode=prune nonsingular_rowsets 556 c_leaves 40 valid_labelled 1 canonical 1 orbit_sum 1 orbit_check OK fallback 0 rowset_orbit_c_pairs 1 nonsingular_rowset_orbits 287
+certify structure 2,2,1 theta 3/4 instances 1 in_conv 1 not_in_conv 0 single_E_checks 0 single_E_sep 0
+verify structure 2,2,1 theta 3/4 instances 1 verified_in_conv 1 verified_not_in_conv 0 (separating vectors checked 0)
+structure 3,1,1 theta=3/4 rows=10 group=2 mode=prune nonsingular_rowsets 162 c_leaves 12 valid_labelled 0 canonical 0 orbit_sum 0 orbit_check OK fallback 0 rowset_orbit_c_pairs 0 nonsingular_rowset_orbits 84
+certify structure 3,1,1 theta 3/4 instances 0 in_conv 0 not_in_conv 0 single_E_checks 0 single_E_sep 0
+verify structure 3,1,1 theta 3/4 instances 0 verified_in_conv 0 verified_not_in_conv 0 (separating vectors checked 0)
+structure 3,2 theta=3/4 rows=6 group=1 mode=prune nonsingular_rowsets 0 c_leaves 0 valid_labelled 0 canonical 0 orbit_sum 0 orbit_check OK fallback 0 rowset_orbit_c_pairs 0 nonsingular_rowset_orbits 0
+certify structure 3,2 theta 3/4 instances 0 in_conv 0 not_in_conv 0 single_E_checks 0 single_E_sep 0
+verify structure 3,2 theta 3/4 instances 0 verified_in_conv 0 verified_not_in_conv 0 (separating vectors checked 0)
+structure 4,1 theta=3/4 rows=4 group=1 mode=prune nonsingular_rowsets 0 c_leaves 0 valid_labelled 0 canonical 0 orbit_sum 0 orbit_check OK fallback 0 rowset_orbit_c_pairs 0 nonsingular_rowset_orbits 0
+certify structure 4,1 theta 3/4 instances 0 in_conv 0 not_in_conv 0 single_E_checks 0 single_E_sep 0
+verify structure 4,1 theta 3/4 instances 0 verified_in_conv 0 verified_not_in_conv 0 (separating vectors checked 0)
+structure 5 theta=3/4 rows=0 group=1 mode=prune nonsingular_rowsets 0 c_leaves 0 valid_labelled 0 canonical 0 orbit_sum 0 orbit_check OK fallback 0 rowset_orbit_c_pairs 0 nonsingular_rowset_orbits 0
+certify structure 5 theta 3/4 instances 0 in_conv 0 not_in_conv 0 single_E_checks 0 single_E_sep 0
+verify structure 5 theta 3/4 instances 0 verified_in_conv 0 verified_not_in_conv 0 (separating vectors checked 0)
+structure 1,1,1,1,1,1 theta=3/4 rows=57 group=720 mode=prune nonsingular_rowsets 23351907 c_leaves 2277152 valid_labelled 2277152 canonical 4465 orbit_sum 2277152 orbit_check OK fallback 0 rowset_orbit_c_pairs 4478 nonsingular_rowset_orbits 0
+certify structure 1,1,1,1,1,1 theta 3/4 instances 4465 in_conv 4465 not_in_conv 0 single_E_checks 0 single_E_sep 0
+verify structure 1,1,1,1,1,1 theta 3/4 instances 4465 verified_in_conv 4465 verified_not_in_conv 0 (separating vectors checked 0)
+structure 2,1,1,1,1 theta=3/4 rows=41 group=24 mode=prune nonsingular_rowsets 2697579 c_leaves 164538 valid_labelled 48532 canonical 2386 orbit_sum 48532 orbit_check OK fallback 0 rowset_orbit_c_pairs 2387 nonsingular_rowset_orbits 119679
+certify structure 2,1,1,1,1 theta 3/4 instances 2386 in_conv 2386 not_in_conv 0 single_E_checks 0 single_E_sep 0
+verify structure 2,1,1,1,1 theta 3/4 instances 2386 verified_in_conv 2386 verified_not_in_conv 0 (separating vectors checked 0)
+structure 2,2,1,1 theta=3/4 rows=29 group=4 mode=prune nonsingular_rowsets 276152 c_leaves 10316 valid_labelled 840 canonical 239 orbit_sum 840 orbit_check OK fallback 0 rowset_orbit_c_pairs 239 nonsingular_rowset_orbits 70142
+certify structure 2,2,1,1 theta 3/4 instances 239 in_conv 239 not_in_conv 0 single_E_checks 0 single_E_sep 0
+verify structure 2,2,1,1 theta 3/4 instances 239 verified_in_conv 239 verified_not_in_conv 0 (separating vectors checked 0)
+structure 2,2,2 theta=3/4 rows=20 group=6 mode=prune nonsingular_rowsets 23356 c_leaves 756 valid_labelled 14 canonical 5 orbit_sum 14 orbit_check OK fallback 0 rowset_orbit_c_pairs 5 nonsingular_rowset_orbits 3976
+certify structure 2,2,2 theta 3/4 instances 5 in_conv 5 not_in_conv 0 single_E_checks 0 single_E_sep 0
+verify structure 2,2,2 theta 3/4 instances 5 verified_in_conv 5 verified_not_in_conv 0 (separating vectors checked 0)
+structure 3,1,1,1 theta=3/4 rows=25 group=6 mode=prune nonsingular_rowsets 88669 c_leaves 2989 valid_labelled 30 canonical 5 orbit_sum 30 orbit_check OK fallback 0 rowset_orbit_c_pairs 5 nonsingular_rowset_orbits 15327
+certify structure 3,1,1,1 theta 3/4 instances 5 in_conv 5 not_in_conv 0 single_E_checks 0 single_E_sep 0
+verify structure 3,1,1,1 theta 3/4 instances 5 verified_in_conv 5 verified_not_in_conv 0 (separating vectors checked 0)
+structure 3,2,1 theta=3/4 rows=17 group=1 mode=prune nonsingular_rowsets 6582 c_leaves 264 valid_labelled 0 canonical 0 orbit_sum 0 orbit_check OK fallback 0 rowset_orbit_c_pairs 0 nonsingular_rowset_orbits 6582
+certify structure 3,2,1 theta 3/4 instances 0 in_conv 0 not_in_conv 0 single_E_checks 0 single_E_sep 0
+verify structure 3,2,1 theta 3/4 instances 0 verified_in_conv 0 verified_not_in_conv 0 (separating vectors checked 0)
+structure 3,3 theta=3/4 rows=9 group=2 mode=prune nonsingular_rowsets 0 c_leaves 0 valid_labelled 0 canonical 0 orbit_sum 0 orbit_check OK fallback 0 rowset_orbit_c_pairs 0 nonsingular_rowset_orbits 0
+certify structure 3,3 theta 3/4 instances 0 in_conv 0 not_in_conv 0 single_E_checks 0 single_E_sep 0
+verify structure 3,3 theta 3/4 instances 0 verified_in_conv 0 verified_not_in_conv 0 (separating vectors checked 0)
+structure 4,1,1 theta=3/4 rows=13 group=2 mode=prune nonsingular_rowsets 756 c_leaves 32 valid_labelled 0 canonical 0 orbit_sum 0 orbit_check OK fallback 0 rowset_orbit_c_pairs 0 nonsingular_rowset_orbits 382
+certify structure 4,1,1 theta 3/4 instances 0 in_conv 0 not_in_conv 0 single_E_checks 0 single_E_sep 0
+verify structure 4,1,1 theta 3/4 instances 0 verified_in_conv 0 verified_not_in_conv 0 (separating vectors checked 0)
+structure 4,2 theta=3/4 rows=8 group=1 mode=prune nonsingular_rowsets 0 c_leaves 0 valid_labelled 0 canonical 0 orbit_sum 0 orbit_check OK fallback 0 rowset_orbit_c_pairs 0 nonsingular_rowset_orbits 0
+certify structure 4,2 theta 3/4 instances 0 in_conv 0 not_in_conv 0 single_E_checks 0 single_E_sep 0
+verify structure 4,2 theta 3/4 instances 0 verified_in_conv 0 verified_not_in_conv 0 (separating vectors checked 0)
+structure 5,1 theta=3/4 rows=5 group=1 mode=prune nonsingular_rowsets 0 c_leaves 0 valid_labelled 0 canonical 0 orbit_sum 0 orbit_check OK fallback 0 rowset_orbit_c_pairs 0 nonsingular_rowset_orbits 0
+certify structure 5,1 theta 3/4 instances 0 in_conv 0 not_in_conv 0 single_E_checks 0 single_E_sep 0
+verify structure 5,1 theta 3/4 instances 0 verified_in_conv 0 verified_not_in_conv 0 (separating vectors checked 0)
+structure 6 theta=3/4 rows=0 group=1 mode=prune nonsingular_rowsets 0 c_leaves 0 valid_labelled 0 canonical 0 orbit_sum 0 orbit_check OK fallback 0 rowset_orbit_c_pairs 0 nonsingular_rowset_orbits 0
+certify structure 6 theta 3/4 instances 0 in_conv 0 not_in_conv 0 single_E_checks 0 single_E_sep 0
+verify structure 6 theta 3/4 instances 0 verified_in_conv 0 verified_not_in_conv 0 (separating vectors checked 0)

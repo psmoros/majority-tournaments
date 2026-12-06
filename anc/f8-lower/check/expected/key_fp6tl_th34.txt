@@ -1,0 +1,2 @@
+DONE part 0/1 stats {'prefix3': 174, 'mine': 174, 'M6': 37333, 'pairs': 5035869, 'valid': 4478, 'passed': 4478, 'unverified': 0}
+BAD_or_UNVERIFIED_lines 0

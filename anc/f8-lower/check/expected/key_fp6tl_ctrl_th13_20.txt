@@ -1,0 +1,2 @@
+DONE part 172/174 stats {'prefix3': 174, 'mine': 1, 'M6': 2, 'pairs': 9216, 'valid': 4, 'passed': 3, 'unverified': 1}
+BAD_or_UNVERIFIED_lines 1

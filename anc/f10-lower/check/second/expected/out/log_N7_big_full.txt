@@ -1,0 +1,2 @@
+rc=0 02:27:42 DONE structure 2,1,1,1,1,1 theta=599/700 NX=0 mode=ord worker=0/1 nodes 36365534 nonsingular_rowsets 31979710 c_leaves 2912953 valid_seen 1066888 instance_orbits 1066680 labelled_orbit_sum 119368190 p
+rc=0 02:29:03 DONE structure 2,2,1,1,1 theta=599/700 NX=0 mode=ord worker=0/1 nodes 34086386 nonsingular_rowsets 28603069 c_leaves 1520954 valid_seen 182860 instance_orbits 182856 labelled_orbit_sum 2121123 pass 18

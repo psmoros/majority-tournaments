@@ -1,0 +1,16 @@
+K4 pairs: delta=149/100 x=254999/1000000: max allowed |L| = 1, E|Lambda| = 254999/250000, PS-W fails here: True
+K4 pairs: delta=3/2 x=249999/1000000: max allowed |L| = 1, E|Lambda| = 249999/250000, PS-W fails here: False
+K4 pairs: delta=7/4 x=124999/1000000: max allowed |L| = 1, E|Lambda| = 124999/250000, PS-W fails here: False
+K4 pairs: delta=23/12 x=124997/3000000: max allowed |L| = 1, E|Lambda| = 124997/750000, PS-W fails here: False
+O4 3-subsets: delta=149/100 x=1509997/3000000: max allowed |L| = 2, E|Lambda| = 1509997/750000, PS-W fails here: True
+O4 3-subsets: delta=3/2 x=499999/1000000: max allowed |L| = 2, E|Lambda| = 499999/250000, PS-W fails here: False
+O4 3-subsets: delta=7/4 x=1249997/3000000: max allowed |L| = 2, E|Lambda| = 1249997/750000, PS-W fails here: False
+O4 3-subsets: delta=23/12 x=3249991/9000000: max allowed |L| = 2, E|Lambda| = 3249991/2250000, PS-W fails here: False
+O5 4-subsets: delta=159/100 x=602499/1000000: max allowed |L| = 3, E|Lambda| = 602499/200000, PS-W fails here: True
+O5 4-subsets: delta=8/5 x=599999/1000000: max allowed |L| = 3, E|Lambda| = 599999/200000, PS-W fails here: False
+O5 4-subsets: delta=7/4 x=562499/1000000: max allowed |L| = 3, E|Lambda| = 562499/200000, PS-W fails here: False
+O5 4-subsets: delta=23/12 x=1562497/3000000: max allowed |L| = 3, E|Lambda| = 1562497/600000, PS-W fails here: False
+O6 5-subsets: delta=497/300 x=2005997/3000000: max allowed |L| = 4, E|Lambda| = 2005997/500000, PS-W fails here: True
+O6 5-subsets: delta=5/3 x=1999997/3000000: max allowed |L| = 4, E|Lambda| = 1999997/500000, PS-W fails here: False
+O6 5-subsets: delta=7/4 x=649999/1000000: max allowed |L| = 4, E|Lambda| = 1949997/500000, PS-W fails here: False
+O6 5-subsets: delta=23/12 x=1849997/3000000: max allowed |L| = 4, E|Lambda| = 1849997/500000, PS-W fails here: False

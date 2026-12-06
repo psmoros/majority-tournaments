@@ -1,0 +1,67 @@
+summary.txt -- second program for F(10) >= 8, (k,t) = (10,7), theta = 599/700 (written by the session that wrote the second program; "my" below is that session).
+Program: ../fp7.c (orderly generation + exact certificates), ../verify7.py (Fractions re-check), ../cdec.py.
+Every number below is copied from out_compare_599_700.txt, out/*.txt DONE lines, out_verify_*.txt,
+out_control_74object.txt, out_cdec_*.txt (all in this folder).
+
+UNIT. "instance orbit" = orbit of an instance (row set, caps c) under the block-structure group Gamma (item permutations
+mapping each block onto a block of the same size, a-th item to a-th item), counted exactly once (row set canonical under
+Gamma by the prefix-closed bitset test; c lexicographically least under the row-set stabiliser). "labelled" = sum of
+orbit sizes |Gamma|/|Stab| = number of labelled valid instances. Domain: x = M^{-1}(c - theta 1) in (0,1)^N, strictly
+increasing along chains, 1 <= c_j <= |G_j| - 1, N distinct cut sets with >= 2 items and nonsingular M.
+
+(c) FP*(5, 599/700) with 2 extra rows -- COMPLETE (all 7 block structures)
+    nonsingular row-set orbits 1,945; instance orbits 87 ((1^5) 71, (2,1^3) 15, (2,2,1) 1, others 0); labelled 3,751
+    pass 87 (all 87 with EVERY eligible further cut set imposed at once, which implies every pair E1 <= E2), fail 0,
+    undecided 0. Fractions re-check: 87/87 instances, 87 P certificates (out_verify_N5_N6.txt).
+(b) FP*(6, 599/700) with 1 extra row -- COMPLETE (all 11 block structures)
+    nonsingular row-set orbits 253,421; instance orbits 7,064 ((1^6) 4,431, (2,1^4) 2,384, (2,2,1,1) 239, (2,2,2) 5,
+    (3,1^3) 5, others 0); labelled 2,319,176. pass 7,064, fail 0, undecided 0. 6,958 pass all at once; the other 106
+    (all in (1^6)) pass every single further set E: 4,092 single-E tests, 0 failures.
+    Fractions re-check: 7,064/7,064 instances (8,417 P certificates for (1^6)).
+(a) FP*(7, 599/700) -- COMPLETE (all 15 block structures)
+    nonsingular row-set orbits 82,793,925; instance orbits 2,529,587; labelled 5,780,390,776.
+      (1^7) 1,264,735 | (2,1^5) 1,066,680 | (2,2,1^3) 182,856 | (3,1^4) 8,321 | (2,2,2,1) 5,830 | (3,2,1,1) 1,151 |
+      (3,2,2) 13 | (3,3,1) 1 | (4,1^3), (4,2,1), (5,1,1): 0 (nonsingular row sets exist, no valid caps) |
+      (4,3), (5,2), (6,1), (7): no nonsingular row set.
+    pass 2,529,587, fail 0, undecided 0 (exact integer check in fp7.c of every certificate; adj_fallback 0).
+    Fractions re-check (verify7.py) of EVERY N = 7 certificate: 2,529,587 instances, 2,529,587 passed, 0 failures,
+    0 coverage problems: (1^7) 632,368 + 632,367, (2,1^5) 3 x 355,560, (2,2,1^3) 182,856, (3,1^4) 8,321,
+    (2,2,2,1) 5,830, (3,2,1,1) 1,151, (3,2,2) 13, (3,3,1) 1 (out_verify_N7_small.txt, out_verify_N7_big.txt,
+    out_verify_N7_total.txt).
+(d) C(4, 43/25) -- 10 cases x 2000 cells, failures 0, least cell value 143203/16000000 at N_I = 2, (N_j) = (2),
+    g_a = 1999/2000. Control C(4, 17/10): 46 failing cells, all in case (2, (2)). Base-step arithmetic at t = 7:
+    43/25 - 599/700 = 121/140 < 1.
+
+Failures at theta = 599/700: 0 in (a), (b), (c). No dual certificates needed.
+
+Enumeration cross-checks:
+  - labelled mode (every N-subset of independent rows, no symmetry pruning, instance canonicity over all of Gamma)
+    agrees on instance orbits and labelled counts for every N = 5 and N = 6 structure that has a nonsingular row set (4 + 7), and for the N = 7
+    structures (5,1,1), (4,2,1), (3,3,1), (3,2,2), (4,1^3), (3,2,1,1), (2,2,2,1), (3,1^4) (out_compare_599_700.txt).
+  - theta = 3/4 regression against the F(8) >= 7 proof (../../../../f8-lower/PROOF.md): row-set orbits (1^5) 515, (2,1^3) 1059, (2,2,1) 287,
+    (3,1,1) 84, (1^6) 37333; (row-set orbit, valid c) pairs (1^5) 71, (1^6) 4478 = PROOF.md's "instances"; exact
+    instance orbits (1^6) at 3/4: 4465 (13 pairs are stabiliser duplicates).
+
+Controls:
+  - 7/4 object (items A = {0,1,2}, B = {3,4,5}, z = 6; rows masks 121 122 124 79 87 103 63; caps all 3):
+    theta = 524/700: x = 3152/8400 on A u B, 6304/8400 on z; FAIL with exact dual w = (1,...,1)/3, w.x = 25216/25200 > 1.
+    theta = 525/700 = 3/4: member, P certificate of total weight 25200/25200 = 1 exactly.
+    Exact threshold (proved in this line): w.x(theta) = 4(3 - theta)/9 > 1 iff theta < 3/4; for theta >= 3/4 the certificate
+    at 3/4 covers x(theta) <= x(3/4) (x decreases in theta, caps unchanged), so the failure threshold is exactly 3/4.
+    theta = 599/700: member (total weight 1 with coverage = x + slack).
+  - full (1^7) run at theta = 524/700: see the CONTROL line at the end.
+
+Reconciliation with the first program, ../../fpNx.c (read only after the counts above were final):
+  The first program reports 94 / 9,934 / 4,380,644 "valid instances" counted over doubly lexical matrices after a filter,
+  redundant across orbits, with only row and singleton-column permutations as symmetry. My counts:
+  exact instance orbits 87 / 7,064 / 2,529,587; (row-set orbit, valid c) pairs 87 / 7,078 / 2,531,206; labelled
+  3,751 / 2,319,176 / 5,780,390,776. Each of the first program's counts lies between my orbit count and my labelled count.
+  Anchor: the first program's two-level N = 6 validation count "4444 valid caps" at theta = 11/12 equals my (row-set orbit,
+  valid c) pair count for (1^6) at 11/12 (4444; exact instance orbits 4431), so its unit is per row-set class and c,
+  without dedup under the stabiliser; the rest of the excess comes from its redundant cover (several matrices per
+  orbit, no swaps of equal-size multi-item blocks). Both programs report 0 failures.
+
+CONTROL (full structure (1^7), theta = 524/700; out/ctl_N7_1111111_th524_700.txt):
+  nonsingular row-set orbits 7,973,383; instance orbits 1,411,613; pass 1,411,612; fail 1; undecided 0.
+  The failing orbit: rows 31 47 79 115 117 121 126, caps 3 (z = item 0, A = {1,2,3}, B = {4,5,6}: the 7/4 object),
+  dual w = (1,...,1)/3; re-checked by verify7.py: 1 verified failure (out_verify_ctl524.txt).

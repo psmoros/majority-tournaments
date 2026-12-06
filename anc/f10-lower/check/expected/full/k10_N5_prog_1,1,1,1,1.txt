@@ -1,0 +1,21 @@
+START N=5 t=7 sizes=1,1,1,1,1 theta=599/700 minw=2 rows=26 units=19 lo=0 hi=19
+UNIT 0 done rows 3 5 filtered 734 matrices 307 pairs 2678 valid 35 cert 0 unres 0 failcand 0 allcert 35 extrachecks 0 minslack 9 nodes 1233 elapsed 0
+UNIT 1 done rows 3 7 filtered 990 matrices 456 pairs 5692 valid 35 cert 0 unres 0 failcand 0 allcert 35 extrachecks 0 minslack 9 nodes 1733 elapsed 0
+UNIT 2 done rows 3 12 filtered 1131 matrices 482 pairs 6143 valid 39 cert 0 unres 0 failcand 0 allcert 39 extrachecks 0 minslack 9 nodes 1960 elapsed 0
+UNIT 3 done rows 3 13 filtered 1379 matrices 557 pairs 8555 valid 52 cert 0 unres 0 failcand 0 allcert 52 extrachecks 0 minslack 9 nodes 2385 elapsed 0
+UNIT 4 done rows 3 15 filtered 1498 matrices 561 pairs 8879 valid 53 cert 0 unres 0 failcand 0 allcert 53 extrachecks 0 minslack 9 nodes 2556 elapsed 0
+UNIT 5 done rows 3 28 filtered 1498 matrices 561 pairs 8879 valid 53 cert 0 unres 0 failcand 0 allcert 53 extrachecks 0 minslack 9 nodes 2558 elapsed 0
+UNIT 6 done rows 3 29 filtered 1498 matrices 561 pairs 8879 valid 53 cert 0 unres 0 failcand 0 allcert 53 extrachecks 0 minslack 9 nodes 2561 elapsed 0
+UNIT 7 done rows 3 31 filtered 1498 matrices 561 pairs 8879 valid 53 cert 0 unres 0 failcand 0 allcert 53 extrachecks 0 minslack 9 nodes 2562 elapsed 0
+UNIT 8 done rows 7 9 filtered 2083 matrices 561 pairs 8879 valid 53 cert 0 unres 0 failcand 0 allcert 53 extrachecks 0 minslack 9 nodes 3286 elapsed 0
+UNIT 9 done rows 7 11 filtered 2412 matrices 631 pairs 13123 valid 75 cert 0 unres 0 failcand 0 allcert 75 extrachecks 0 minslack 9 nodes 3800 elapsed 0
+UNIT 10 done rows 7 15 filtered 2475 matrices 645 pairs 14581 valid 75 cert 0 unres 0 failcand 0 allcert 75 extrachecks 0 minslack 9 nodes 3913 elapsed 0
+UNIT 11 done rows 7 24 filtered 2475 matrices 645 pairs 14581 valid 75 cert 0 unres 0 failcand 0 allcert 75 extrachecks 0 minslack 9 nodes 3919 elapsed 0
+UNIT 12 done rows 7 25 filtered 2475 matrices 645 pairs 14581 valid 75 cert 0 unres 0 failcand 0 allcert 75 extrachecks 0 minslack 9 nodes 3933 elapsed 0
+UNIT 13 done rows 7 27 filtered 2475 matrices 645 pairs 14581 valid 75 cert 0 unres 0 failcand 0 allcert 75 extrachecks 0 minslack 9 nodes 3940 elapsed 0
+UNIT 14 done rows 7 31 filtered 2475 matrices 645 pairs 14581 valid 75 cert 0 unres 0 failcand 0 allcert 75 extrachecks 0 minslack 9 nodes 3941 elapsed 0
+UNIT 15 done rows 15 17 filtered 2579 matrices 645 pairs 14581 valid 75 cert 0 unres 0 failcand 0 allcert 75 extrachecks 0 minslack 9 nodes 4082 elapsed 0
+UNIT 16 done rows 15 19 filtered 2655 matrices 645 pairs 14581 valid 75 cert 0 unres 0 failcand 0 allcert 75 extrachecks 0 minslack 9 nodes 4192 elapsed 0
+UNIT 17 done rows 15 23 filtered 2668 matrices 647 pairs 15148 valid 78 cert 0 unres 0 failcand 0 allcert 78 extrachecks 0 minslack 9 nodes 4221 elapsed 0
+UNIT 18 done rows 15 31 filtered 2668 matrices 647 pairs 15148 valid 78 cert 0 unres 0 failcand 0 allcert 78 extrachecks 0 minslack 9 nodes 4222 elapsed 0
+DONE lo=0 hi=19 filtered 2668 matrices 647 pairs 15148 valid 78 cert 0 unres 0 failcand 0 allcert 78 extrachecks 0 minslack 9 nodes 4222 elapsed 0

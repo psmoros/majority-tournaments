@@ -1,0 +1,10 @@
+c_7 = 35/38  V = D(t+1)/(2t) = 76/7  D(t+1) = 152 (even)
+threshold: (k-1+delta) c_7/k < 1 iff delta < 13/7 = 1.8571428571428572
+theta = 599/700  delta = 1299/700  delta < 13/7: True  13/7 - delta = 1/700
+(k-1+delta) c_7 / k = 7599/7600 < 1: True
+kappa = 15199/1400  k-1+delta = 7599/700  k/c_7 = 76/7  kappa > k-1+delta: True
+beta = kappa/V = sum u = 15199/15200 = 0.9999342105263158  beta < 1: True
+bridge W(4, 43/25): 43/25 - theta = 121/140 < 1: True  (needs theta > 18/25 = 18/25 )
+route lower bound 7/4 (object of Section 4 remark): True  margin delta - 7/4 = 37/350 ; 13/7 - 7/4 = 3/28
+controls: theta = 499/700 and 524/700 lie below 3/4 = 525/700: True True
+ARITH10 OK
